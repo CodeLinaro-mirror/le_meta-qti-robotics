@@ -16,6 +16,7 @@ DEPENDS   += "system-core"
 DEPENDS   += "glib-2.0"
 DEPENDS   += "virtual/kernel"
 DEPENDS   += "camera-server"
+DEPENDS   += "chicdk"
 
 EXTRA_OECONF = " --with-core-includes=${WORKSPACE}/vendor/qcom/opensource/robotics-oss/camera-frameworks/camera-server/include/"
 
