@@ -7,6 +7,7 @@ ${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 
 FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
 SRC_URI   =  "file://camera-frameworks/camera-bridge/"
+SRC_URI   =+ "file://camera-frameworks/camera-server/include/"
 SRC_DIR   =  "${WORKSPACE}/vendor/qcom/opensource/robotics-oss/camera-frameworks/camera-bridge/"
 S         =  "${WORKDIR}/camera-frameworks/camera-bridge/"
 
@@ -16,8 +17,8 @@ DEPENDS   += "system-core"
 DEPENDS   += "glib-2.0"
 DEPENDS   += "virtual/kernel"
 DEPENDS   += "camera-server"
-
-EXTRA_OECONF = " --with-core-includes=${WORKSPACE}/vendor/qcom/opensource/robotics-oss/camera-frameworks/camera-server/include/"
+DEPENDS   += "chicdk"
+DEPENDS   += "binder"
 
 EXTRA_OECMAKE = "\
     -DCMAKE_CROSSCOMPILING:BOOL=True \

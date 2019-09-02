@@ -28,7 +28,7 @@
 [Unit]
 Description= Camera Server Service
 SourcePath=/usr/bin/cameraserver
-Requires=servicemanager.service logd.service
+Wants=servicemanager.service logd.service
 After=servicemanager.service logd.service
 
 [Service]
