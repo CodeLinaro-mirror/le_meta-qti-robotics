@@ -13,6 +13,6 @@ PACKAGES = ' \
 '
 
 RDEPENDS_packagegroup-qti-gst-ros2 = ' \
-    ${@bb.utils.contains("COMBINED_FEATURES", "qti-gst-ros2", "gst-ros2sink", "", d)} \
+    ${@bb.utils.contains("COMBINED_FEATURES", "qti-gst-ros2", "gst-ros2sink gst-ros2node", "", d)} \
 '
 
