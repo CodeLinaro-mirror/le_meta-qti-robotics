@@ -17,6 +17,7 @@ DEPENDS += "llvm-arm-toolchain-native"
 DEPENDS += "glib-2.0"
 DEPENDS += "gstreamer1.0"
 DEPENDS += "python3-pyparsing"
+DEPENDS += "ros2-dashing"
 
 FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
 SRC_URI   =  "file://gst-ros2node/"
