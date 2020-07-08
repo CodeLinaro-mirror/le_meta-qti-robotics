@@ -35,22 +35,26 @@ EXTRA_OECMAKE  += "-DCPU:STRING=64"
 EXTRA_OECMAKE  += "-DCMAKE_CROSSCOMPILING:BOOL=True"
 EXTRA_OECMAKE  += "-DCMAKE_C_COMPILER:STRING=${OECMAKE_C_COMPILER}"
 
+export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}"
+do_configure_prepend() {
+    echo "PYTHONPATH=${PYTHONPATH}"
+}
+
 do_install_append() {
     install -d ${D}/data/misc/ros2/
     install -d ${D}/${INSTALL_LIBDIR}/
+
     if [ -d "${WORKDIR}/gst-ros2node/config/" ];then
         cp -rf ${WORKDIR}/gst-ros2node/config/*.xml ${D}/data/misc/ros2/
     fi
     if [ -d "${D}/usr/share/" ];then
         mv ${D}/usr/share/ ${D}/${DASHING_DIR}/
+        rm -rf ${D}/usr
     fi
 }
 
 FILES_${PN} += "\
     ${DASHING_DIR}/* \
-    /usr/lib/* \
-    /usr/bin/* \
-    /usr/include/* \
     /data/* "
 
 SOLIBS = ".so*"
