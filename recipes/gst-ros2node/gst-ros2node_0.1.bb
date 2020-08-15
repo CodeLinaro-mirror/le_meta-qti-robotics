@@ -12,6 +12,7 @@ OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
 OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
 
 # Dependencies.
+DEPENDS += "virtual/kernel"
 DEPENDS += "system-core-headers"
 DEPENDS += "llvm-arm-toolchain-native"
 DEPENDS += "glib-2.0"
@@ -25,6 +26,7 @@ S         =  "${WORKDIR}/gst-ros2node/"
 
 DASHING_DIR    := "/opt/ros/dashing"
 INSTALL_LIBDIR := "/opt/ros/dashing/lib"
+EXTRA_OECMAKE  += "-DKERNEL_INCDIR=${STAGING_KERNEL_BUILDDIR}"
 EXTRA_OECMAKE  += "-DGST_VERSION_REQUIRED=1.14.4"
 EXTRA_OECMAKE  += "-DSYSROOT_INCDIR=${STAGING_INCDIR}"
 EXTRA_OECMAKE  += "-DSYSROOT_LIBDIR=${STAGING_LIBDIR}"
@@ -36,6 +38,8 @@ EXTRA_OECMAKE  += "-DCMAKE_CROSSCOMPILING:BOOL=True"
 EXTRA_OECMAKE  += "-DCMAKE_C_COMPILER:STRING=${OECMAKE_C_COMPILER}"
 
 export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}"
+
+do_configure[depends] += "virtual/kernel:do_shared_workdir"
 do_configure_prepend() {
     echo "PYTHONPATH=${PYTHONPATH}"
 }
@@ -48,7 +52,7 @@ do_install_append() {
         cp -rf ${WORKDIR}/gst-ros2node/config/*.xml ${D}/data/misc/ros2/
     fi
     if [ -d "${D}/usr/share/" ];then
-        mv ${D}/usr/share/ ${D}/${DASHING_DIR}/
+        cp -rf ${D}/usr/share/ ${D}/${DASHING_DIR}/
         rm -rf ${D}/usr
     fi
 }
