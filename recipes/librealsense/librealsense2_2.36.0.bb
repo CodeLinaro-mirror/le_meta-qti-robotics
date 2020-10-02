@@ -21,7 +21,7 @@ EXTRA_OECMAKE += " \
 
 OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target_qrb5165-rb5 = "BOTH"
 
-DEPENDS = "udev libusb1"
+DEPENDS = "udev libusb1 ccache-native"
 
 RDEPENDS_${PN}-tests += "${PN}"
 
