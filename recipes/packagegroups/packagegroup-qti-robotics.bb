@@ -17,6 +17,7 @@ RDEPENDS_packagegroup-qti-robotics = ' \
     ${@bb.utils.contains("COMBINED_FEATURES", "qti-gst-ros2", "packagegroup-qti-gst-ros2", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "librealsense2", "librealsense2 librealsense2-tests", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "imu-client", "sensors-client", "", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "ros2", "imud imu-ros2node", "", d)} \
 '
 
 RDEPENDS_packagegroup-qti-gst-ros2 = ' \
