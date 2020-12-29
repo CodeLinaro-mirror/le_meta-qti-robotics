@@ -6,9 +6,16 @@ iSECTION = "multimedia"
 LICENSE  = "BSD"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=3775480a712fc46a69647678acb234cb"
 
-TARGET_SYS               = "aarch64-linux-gnu"
-APPEND_FLAGS             = "-target ${TARGET_SYS} "
-APPEND_FLAGS            += "-I ${STAGING_INCDIR}/c++ "
+def config_target_sys(d):
+    if d.getVar('PRODUCT', True) == 'ubuntu':
+        return "aarch64-linux-gnu"
+    else:
+        return "${TARGET_ARCH}${TARGET_VENDOR}${@['-' + d.getVar('TARGET_OS'), ''][d.getVar('TARGET_OS') == ('' or 'custom')]}"
+
+TARGET_SYS = "${@config_target_sys(d)}"
+
+APPEND_FLAGS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
+                "-target ${TARGET_SYS} -I ${STAGING_INCDIR}/c++ ", "", d)}'
 OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
 OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
 
@@ -24,7 +31,8 @@ SRC_URI   =  "file://gst-ros2sink/"
 S         =  "${WORKDIR}/gst-ros2sink/"
 
 # Install directries.
-INSTALL_LIBDIR := "/usr/lib/${TARGET_SYS}/gstreamer-1.0"
+INSTALL_LIBDIR := '${@bb.utils.contains("PRODUCT", "ubuntu", \
+                  "${libdir}/${TARGET_SYS}/gstreamer-1.0", "${libdir}/gstreamer-1.0", d)}'
 
 EXTRA_OECMAKE += "-DGST_VERSION_REQUIRED=1.14.4"
 EXTRA_OECMAKE += "-DSYSROOT_INCDIR=${STAGING_INCDIR}"
