@@ -19,6 +19,7 @@ RDEPENDS_packagegroup-qti-robotics = ' \
     ${@bb.utils.contains("DISTRO_FEATURES", "imu-client", "sensors-client", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "ros2", "imud imu-ros2node", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "ros2", "packagegroup-ros-foxy", "", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "vslam", "vslam", "", d)} \
 '
 
 RDEPENDS_packagegroup-qti-gst-ros2 = ' \
