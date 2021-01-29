@@ -5,9 +5,16 @@ iSECTION = "multimedia"
 LICENSE  = "BSD"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=3775480a712fc46a69647678acb234cb"
 
-TARGET_SYS               = "aarch64-linux-gnu"
-APPEND_FLAGS             = "-target ${TARGET_SYS} "
-APPEND_FLAGS            += "-I ${STAGING_INCDIR}/c++ "
+def config_target_sys(d):
+    if d.getVar('PRODUCT', True) == 'ubuntu':
+        return "aarch64-linux-gnu"
+    else:
+        return "${TARGET_ARCH}${TARGET_VENDOR}${@['-' + d.getVar('TARGET_OS'), ''][d.getVar('TARGET_OS') == ('' or 'custom')]}"
+
+TARGET_SYS = "${@config_target_sys(d)}"
+
+APPEND_FLAGS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
+                "-target ${TARGET_SYS} -I ${STAGING_INCDIR}/c++ ", "", d)}'
 OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
 OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
 
@@ -18,15 +25,35 @@ DEPENDS += "llvm-arm-toolchain-native"
 DEPENDS += "glib-2.0"
 DEPENDS += "gstreamer1.0"
 DEPENDS += "python3-pyparsing"
-DEPENDS += "ros2-dashing"
 DEPENDS += "liblog"
+DEPENDS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
+      "" ,\
+      "gstreamer1.0-plugins-base  poco", d)}'
+
+DEPENDS += '${@bb.utils.contains("PRODUCT", "ubuntu", "ros2-dashing", \
+   "ament-cmake-native \
+    rclcpp \
+    sensor-msgs \
+    geometry-msgs \
+    rosidl-adapter \
+    rcl-logging-noop \
+    message-filters \
+    ament-index-cpp \
+    class-loader \
+    rosidl-generator-c \
+    console-bridge-vendor \
+    image-transport", d)} \
+'
 
 FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
 SRC_URI   =  "file://gst-ros2node/"
 S         =  "${WORKDIR}/gst-ros2node/"
 
-DASHING_DIR    := "/opt/ros/dashing"
-INSTALL_LIBDIR := "/opt/ros/dashing/lib"
+DASHING_DIR    := '${@bb.utils.contains("PRODUCT", "ubuntu", \
+    "/opt/ros/dashing", "/usr/", d)}'
+INSTALL_LIBDIR := '${@bb.utils.contains("PRODUCT", "ubuntu", \
+    "/opt/ros/dashing/lib", "/usr/lib", d)}'
+
 EXTRA_OECMAKE  += "-DKERNEL_INCDIR=${STAGING_KERNEL_BUILDDIR}"
 EXTRA_OECMAKE  += "-DGST_VERSION_REQUIRED=1.14.4"
 EXTRA_OECMAKE  += "-DSYSROOT_INCDIR=${STAGING_INCDIR}"
@@ -38,6 +65,14 @@ EXTRA_OECMAKE  += "-DCPU:STRING=64"
 EXTRA_OECMAKE  += "-DENABLE_LIBLOG:BOOL=True"
 EXTRA_OECMAKE  += "-DCMAKE_CROSSCOMPILING:BOOL=True"
 EXTRA_OECMAKE  += "-DCMAKE_C_COMPILER:STRING=${OECMAKE_C_COMPILER}"
+EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
+                  "-DROS_FOXY:BOOL=False", "-DROS_FOXY:BOOL=True", d)}'
+EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
+                  "-DGNU:BOOL=True", "-DGNU:BOOL=False", d)}'
+
+EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
+    "-DDASHING_NATIVE_DIR=${RECIPE_SYSROOT}/${DASHING_DIR}", \
+    "-DDASHING_NATIVE_DIR=${RECIPE_SYSROOT_NATIVE}/${DASHING_DIR}", d)}'
 
 export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}"
 
@@ -53,9 +88,12 @@ do_install_append() {
     if [ -d "${WORKDIR}/gst-ros2node/config/" ];then
         cp -rf ${WORKDIR}/gst-ros2node/config/*.xml ${D}/data/misc/ros2/
     fi
-    if [ -d "${D}/usr/share/" ];then
-        cp -rf ${D}/usr/share/ ${D}/${DASHING_DIR}/
-        rm -rf ${D}/usr
+
+    if [ ${@bb.utils.contains("PRODUCT", "ubuntu", "1", "0", d)} == "1" ]; then
+        if [ -d "${D}/usr/share/" ];then
+            cp  -rf ${D}/usr/share/ ${D}/${DASHING_DIR}/
+            rm -rf ${D}/usr
+        fi
     fi
 }
 
