@@ -20,6 +20,7 @@ RDEPENDS_packagegroup-qti-robotics = ' \
     ${@bb.utils.contains("DISTRO_FEATURES", "ros2", "imud imu-ros2node", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "ros2", "packagegroup-ros-foxy", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "vslam", "vslam", "", d)} \
+    ${@bb.utils.contains("MACHINE_FEATURES", "tdk-sensors", "tdk-chx01-get-data-app tdk-hvc4223f-scripts tdk-thermistor-app", "", d)} \
 '
 
 RDEPENDS_packagegroup-qti-gst-ros2 = ' \
