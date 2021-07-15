@@ -20,6 +20,7 @@ EXTRA_OECMAKE += " \
     -DBUILD_GLSL_EXTENSIONS=OFF "
 
 OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target_qrb5165-rb5 = "BOTH"
+OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target_qrbx210-rbx = "BOTH"
 
 DEPENDS = "udev libusb1 ccache-native"
 
