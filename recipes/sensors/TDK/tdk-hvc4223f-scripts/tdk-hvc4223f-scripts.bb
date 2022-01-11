@@ -6,7 +6,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 # Sources declaration
-SRC_URI = "git://github.com/InvenSenseInc/tdk_robotics_rbx_apps.git;protocol=git;nobranch=1"
+SRC_URI = "git://github.com/InvenSenseInc/tdk_robotics_rbx_apps.git;protocol=https;nobranch=1"
 # SRCREV = "${AUTOREV}"
 SRCREV = "TDK-Robotics-RB5-0.1-test3"
 SRC_URI[md5sum] = "4bccc33cf6f1435e378611a013f01dbe"
