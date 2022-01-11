@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig
-SRC_URI = "git://github.com/IntelRealSense/librealsense.git;tag=v${PV}"
+SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;tag=v${PV}"
 
 S = "${WORKDIR}/git"
 
