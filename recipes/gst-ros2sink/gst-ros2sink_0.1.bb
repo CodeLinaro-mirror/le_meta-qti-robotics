@@ -1,7 +1,7 @@
 inherit cmake pkgconfig
 
 SUMMARY  = "QTI open-source GStreamer Plug-in for ROS2"
-HOMEPAGE = "https://www.codeaurora.org/"
+HOMEPAGE = "https://www.codelinaro.org/"
 iSECTION = "multimedia"
 LICENSE  = "BSD"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=3775480a712fc46a69647678acb234cb"
