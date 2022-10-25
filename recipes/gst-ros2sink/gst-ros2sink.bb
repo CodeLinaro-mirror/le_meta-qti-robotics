@@ -16,17 +16,20 @@ TARGET_SYS = "${@config_target_sys(d)}"
 
 APPEND_FLAGS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
                 "-target ${TARGET_SYS} -I ${STAGING_INCDIR}/c++ ", "", d)}'
-OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
-OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
+OECMAKE_C_FLAGS:append   = "${APPEND_FLAGS}"
+OECMAKE_CXX_FLAGS:append = "${APPEND_FLAGS}"
 
 # Dependencies.
 DEPENDS += "system-core-headers"
 DEPENDS += "llvm-arm-toolchain-native"
 DEPENDS += "glib-2.0"
-DEPENDS += "gstreamer1.0"
-DEPENDS += "gstreamer1.0-plugins-base"
+DEPENDS += "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '', '\
+    gstreamer1.0 \
+    gstreamer1.0-plugins-base \
+    ', d)}"
 
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
+SOURCEPATH = "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '${WORKSPACE}', '${WORKSPACEROOT}/layers/src', d)}"
+FILESPATH =+ "${SOURCEPATH}/vendor/qcom/opensource/robotics-oss:"
 SRC_URI   =  "file://gst-ros2sink/"
 S         =  "${WORKDIR}/gst-ros2sink/"
 
@@ -48,11 +51,11 @@ EXTRA_OECMAKE += "-DCPU:STRING=64"
 EXTRA_OECMAKE += "-DCMAKE_CROSSCOMPILING:BOOL=True"
 EXTRA_OECMAKE += "-DCMAKE_C_COMPILER:STRING=${OECMAKE_C_COMPILER}"
 
-do_install_append() {
+do_install:append() {
     install -d ${D}/${INSTALL_LIBDIR}/
 }
 
-FILES_${PN} += " \
+FILES:${PN} += " \
   ${INSTALL_LIBDIR}/* \
   /usr/bin/* "
 

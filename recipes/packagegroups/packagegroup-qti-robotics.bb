@@ -6,13 +6,6 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup
 
-PROVIDES = "${PACKAGES}"
-
-PACKAGES = ' \
-    packagegroup-qti-robotics \
-    ${@bb.utils.contains("COMBINED_FEATURES", "qti-gst-ros2", "packagegroup-qti-gst-ros2", "", d)} \
-'
-
 RDEPENDS_packagegroup-qti-robotics = ' \
     ${@bb.utils.contains("COMBINED_FEATURES", "qti-gst-ros2", "packagegroup-qti-gst-ros2", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "librealsense2", "librealsense2 librealsense2-tests", "", d)} \

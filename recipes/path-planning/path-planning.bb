@@ -6,11 +6,9 @@ inherit cmake
 PR = "r0"
 PV = "1.0"
 
-
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
-S = "${WORKDIR}/navigation-stack/path-planning/"
-#SRC_DIR = "${WORKSPACE}/vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning/"
-SRC_URI = "file://navigation-stack/path-planning"
+S = "${WORKDIR}/vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning"
+FILESPATH =+ "${TOPDIR}/layers/src:"
+SRC_URI = "file://vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning/"
 
 FILES_${PN} += "/data/pathplan/*"
 
@@ -19,6 +17,5 @@ PACKAGES = "${PN}"
 do_install() {
     dest=/data/pathplan/
     install -d ${D}${dest}
-#    install -m 755 ${WORKDIR}/navigation-stack/path-planning/* -D ${D}${dest}
     cp -rf ${S}/* ${D}${dest}
 }

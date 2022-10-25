@@ -7,6 +7,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=3775480a712fc46a
 def get_ros_version(d):
     if bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', '1', '0', d) == "1":
         return "foxy"
+    if bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy-sdk', '1', '0', d) == "1":
+        return "foxy"
     if bb.utils.contains('DISTRO_FEATURES', 'ros2-dashing', '1', '0', d) == "1":
         return "dashing"
     return "unknown"
@@ -17,6 +19,7 @@ def get_ros_package(d):
     if get_ros_version(d) == "dashing":
         return "ros2-dashing"
     return "unknown"
+
 ROS_VERSION = "${@get_ros_version(d)}"
 ROS_PACKAGE = "${@get_ros_package(d)}"
 
@@ -30,15 +33,19 @@ TARGET_SYS = "${@config_target_sys(d)}"
 
 APPEND_FLAGS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
                 "-target ${TARGET_SYS} -I ${STAGING_INCDIR}/c++ ", "", d)}'
-OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
-OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
+OECMAKE_C_FLAGS:append   = "${APPEND_FLAGS}"
+OECMAKE_CXX_FLAGS:append = "${APPEND_FLAGS}"
 
 # Dependencies.
-DEPENDS += "virtual/kernel"
+DEPENDS += '${@bb.utils.contains("WITHIN_EXT_SDK", "1", "", "virtual/kernel", d)}'
 DEPENDS += "system-core-headers"
 DEPENDS += "llvm-arm-toolchain-native"
 DEPENDS += "glib-2.0"
-DEPENDS += "gstreamer1.0"
+DEPENDS += "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '', '\
+    gstreamer1.0 \
+    gstreamer1.0-plugins-base \
+    ', d)}"
+
 DEPENDS += "python3-pyparsing"
 DEPENDS += "liblog"
 
@@ -48,7 +55,6 @@ DEPENDS += '${@bb.utils.contains("ROS_VERSION", "dashing",\
     rclcpp \
     ament-cmake \
     poco \
-    gstreamer1.0-plugins-base \
     sensor-msgs \
     geometry-msgs \
     rosidl-adapter \
@@ -61,7 +67,10 @@ DEPENDS += '${@bb.utils.contains("ROS_VERSION", "dashing",\
     image-transport", d)} \
 '
 
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
+RDEPENDS:${PN} += "gst-ros2sink"
+
+SOURCEPATH = "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '${WORKSPACE}', '${WORKSPACEROOT}/layers/src', d)}"
+FILESPATH =+ "${SOURCEPATH}/vendor/qcom/opensource/robotics-oss:"
 SRC_URI   =  "file://gst-ros2node/"
 S         =  "${WORKDIR}/gst-ros2node/"
 
@@ -72,7 +81,10 @@ INSTALL_LIBDIR := '${@bb.utils.contains("PRODUCT", "ubuntu", \
 
 EXTRA_OECMAKE  += "-DROS_VERSION=${ROS_VERSION}"
 EXTRA_OECMAKE  += "-DROS_DIR=${RECIPE_SYSROOT}/${ROS_DIR}"
-EXTRA_OECMAKE  += "-DKERNEL_INCDIR=${STAGING_KERNEL_BUILDDIR}"
+EXTRA_OECMAKE  += "${@bb.utils.contains('WITHIN_EXT_SDK', '1', \
+    '-DKERNEL_INCDIR=${STAGING_DIR}/${MACHINE}/usr/include/linux-msm', \
+    '-DKERNEL_INCDIR=${STAGING_KERNEL_BUILDDIR}', \
+    d)}"
 EXTRA_OECMAKE  += "-DGST_VERSION_REQUIRED=1.14.4"
 EXTRA_OECMAKE  += "-DSYSROOT_INCDIR=${STAGING_INCDIR}"
 EXTRA_OECMAKE  += "-DSYSROOT_LIBDIR=${STAGING_LIBDIR}"
@@ -94,12 +106,12 @@ EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
 
 export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}:${RECIPE_SYSROOT}/opt/ros/${ROS_VERSION}/lib/python3.8/site-packages"
 
-do_configure[depends] += "virtual/kernel:do_shared_workdir"
-do_configure_prepend() {
+do_configure[depends] += "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '', 'virtual/kernel:do_shared_workdir', d)}"
+do_configure:prepend() {
     echo "PYTHONPATH=${PYTHONPATH}"
 }
 
-do_install_append() {
+do_install:append() {
     install -d ${D}/data/misc/ros2/
     install -d ${D}/${INSTALL_LIBDIR}/
 
@@ -115,7 +127,7 @@ do_install_append() {
     fi
 }
 
-FILES_${PN} += "\
+FILES:${PN} += "\
     ${ROS_DIR}/* \
     /data/* "
 
