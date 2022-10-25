@@ -4,6 +4,21 @@ SUMMARY  = "QTI open-source ROS2 node based on Gstreamer"
 iSECTION = "multimedia"
 LICENSE  = "BSD"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=3775480a712fc46a69647678acb234cb"
+def get_ros_version(d):
+    if bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', '1', '0', d) == "1":
+        return "foxy"
+    if bb.utils.contains('DISTRO_FEATURES', 'ros2-dashing', '1', '0', d) == "1":
+        return "dashing"
+    return "unknown"
+
+def get_ros_package(d):
+    if get_ros_version(d) == "foxy":
+        return "ros2-foxy"
+    if get_ros_version(d) == "dashing":
+        return "ros2-dashing"
+    return "unknown"
+ROS_VERSION = "${@get_ros_version(d)}"
+ROS_PACKAGE = "${@get_ros_package(d)}"
 
 def config_target_sys(d):
     if d.getVar('PRODUCT', True) == 'ubuntu':
@@ -26,13 +41,14 @@ DEPENDS += "glib-2.0"
 DEPENDS += "gstreamer1.0"
 DEPENDS += "python3-pyparsing"
 DEPENDS += "liblog"
-DEPENDS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
-      "" ,\
-      "gstreamer1.0-plugins-base  poco", d)}'
 
-DEPENDS += '${@bb.utils.contains("PRODUCT", "ubuntu", "ros2-dashing", \
+DEPENDS += '${@bb.utils.contains("ROS_VERSION", "dashing",\
+   "ros2-dashing",\
    "ament-cmake-native \
     rclcpp \
+    ament-cmake \
+    poco \
+    gstreamer1.0-plugins-base \
     sensor-msgs \
     geometry-msgs \
     rosidl-adapter \
@@ -49,11 +65,13 @@ FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
 SRC_URI   =  "file://gst-ros2node/"
 S         =  "${WORKDIR}/gst-ros2node/"
 
-DASHING_DIR    := '${@bb.utils.contains("PRODUCT", "ubuntu", \
-    "/opt/ros/dashing", "/usr/", d)}'
+ROS_DIR    := '${@bb.utils.contains("PRODUCT", "ubuntu", \
+    "/opt/ros/${ROS_VERSION}", "/usr/", d)}'
 INSTALL_LIBDIR := '${@bb.utils.contains("PRODUCT", "ubuntu", \
-    "/opt/ros/dashing/lib", "/usr/lib", d)}'
+    "/opt/ros/${ROS_VERSION}/lib", "/usr/lib", d)}'
 
+EXTRA_OECMAKE  += "-DROS_VERSION=${ROS_VERSION}"
+EXTRA_OECMAKE  += "-DROS_DIR=${RECIPE_SYSROOT}/${ROS_DIR}"
 EXTRA_OECMAKE  += "-DKERNEL_INCDIR=${STAGING_KERNEL_BUILDDIR}"
 EXTRA_OECMAKE  += "-DGST_VERSION_REQUIRED=1.14.4"
 EXTRA_OECMAKE  += "-DSYSROOT_INCDIR=${STAGING_INCDIR}"
@@ -71,10 +89,10 @@ EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
                   "-DGNU:BOOL=True", "-DGNU:BOOL=False", d)}'
 
 EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
-    "-DDASHING_NATIVE_DIR=${RECIPE_SYSROOT}/${DASHING_DIR}", \
-    "-DDASHING_NATIVE_DIR=${RECIPE_SYSROOT_NATIVE}/${DASHING_DIR}", d)}'
+    "-DROS_NATIVE_DIR=${RECIPE_SYSROOT}/${ROS_DIR}", \
+    "-DROS_NATIVE_DIR=${RECIPE_SYSROOT_NATIVE}/${ROS_DIR}", d)}'
 
-export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}"
+export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}:${RECIPE_SYSROOT}/opt/ros/${ROS_VERSION}/lib/python3.8/site-packages"
 
 do_configure[depends] += "virtual/kernel:do_shared_workdir"
 do_configure_prepend() {
@@ -91,14 +109,14 @@ do_install_append() {
 
     if [ ${@bb.utils.contains("PRODUCT", "ubuntu", "1", "0", d)} == "1" ]; then
         if [ -d "${D}/usr/share/" ];then
-            cp  -rf ${D}/usr/share/ ${D}/${DASHING_DIR}/
+            cp  -rf ${D}/usr/share/ ${D}/${ROS_DIR}/
             rm -rf ${D}/usr
         fi
     fi
 }
 
 FILES_${PN} += "\
-    ${DASHING_DIR}/* \
+    ${ROS_DIR}/* \
     /data/* "
 
 SOLIBS = ".so*"
