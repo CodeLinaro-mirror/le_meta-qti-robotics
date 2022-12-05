@@ -11,4 +11,6 @@ RDEPENDS_packagegroup-qti-robotics = ' \
     path-planning \
     vslam \
     follow-me \
+    imu-ros2node \
+    gst-ros2node \
 '
