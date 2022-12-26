@@ -7,7 +7,7 @@ PR = "r0"
 PV = "1.0"
 
 S = "${WORKDIR}/vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning"
-FILESPATH =+ "${TOPDIR}/layers/src:"
+FILESPATH =+ '${@bb.utils.contains("WITHIN_EXT_SDK", "1", "${TOPDIR}/layers/src:", "${WORKSPACEROOT}/layers/src:", d)}'
 SRC_URI = "file://vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning/"
 
 FILES_${PN} += "/data/pathplan/*"
