@@ -15,11 +15,11 @@ RDEPENDS_packagegroup-qti-robotics = ' \
 python do_copy_files_to_artifact() {
     import subprocess
 
-    artifacts_dir = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts')
-    if not os.path.exists(artifacts_dir):
-        bb.utils.mkdirhier(artifacts_dir)
+    files_dir = os.path.join(d.getVar('DEPLOY_DIR'), 'oss_files')
+    if not os.path.exists(files_dir):
+        bb.utils.mkdirhier(files_dir)
     scripts = os.path.join(d.getVar('THISDIR'), 'files', '*')
-    copy_cmd = "cp -r {} {}/".format(scripts, artifacts_dir)
+    copy_cmd = "cp -r {} {}/".format(scripts, files_dir)
     subprocess.call(copy_cmd, shell=True)
 }
 
