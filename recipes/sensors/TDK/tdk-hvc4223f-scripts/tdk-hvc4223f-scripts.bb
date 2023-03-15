@@ -18,10 +18,10 @@ S = "${WORKDIR}/git/tdk-hvc4223f-scripts/files"
 # Package versioning
 PV = "1.0"
 PR = "r0"
-PV_append = "+git${SRCPV}"
+PV:append = "+git${SRCPV}"
 
 # Package declaration
-FILES_${PN} = "${datadir}/tdk/motor_controller/"
+FILES:${PN} = "${datadir}/tdk/motor_controller/"
 
 do_install() {
     # create the /usr/share/tdk/motor_controller folder in the rootfs with default permissions

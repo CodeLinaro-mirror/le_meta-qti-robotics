@@ -27,10 +27,10 @@ LDFLAGS += "-lm -L${WORKDIR} -L${S} -Wl,-Bstatic -lInvnAlgoRangeFinder -Wl,-Bdyn
 # Package versioning
 PV = "1.0"
 PR = "r0"
-PV_append = "+git${SRCPV}"
+PV:append = "+git${SRCPV}"
 
 # Package declaration
-FILES_${PN} = " \
+FILES:${PN} = " \
     ${prefix}/local/bin/tdk-chx01-get-data-app \
     ${datadir}/tdk/ \
 "
