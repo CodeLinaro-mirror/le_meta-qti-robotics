@@ -16,8 +16,8 @@ TARGET_SYS = "${@config_target_sys(d)}"
 
 APPEND_FLAGS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
                 "-target ${TARGET_SYS} -I ${STAGING_INCDIR}/c++ ", "", d)}'
-OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
-OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
+OECMAKE_C_FLAGS:append   = "${APPEND_FLAGS}"
+OECMAKE_CXX_FLAGS:append = "${APPEND_FLAGS}"
 
 # Dependencies.
 DEPENDS += "system-core-headers"
@@ -51,11 +51,11 @@ EXTRA_OECMAKE += "-DCPU:STRING=64"
 EXTRA_OECMAKE += "-DCMAKE_CROSSCOMPILING:BOOL=True"
 EXTRA_OECMAKE += "-DCMAKE_C_COMPILER:STRING=${OECMAKE_C_COMPILER}"
 
-do_install_append() {
+do_install:append() {
     install -d ${D}/${INSTALL_LIBDIR}/
 }
 
-FILES_${PN} += " \
+FILES:${PN} += " \
   ${INSTALL_LIBDIR}/* \
   /usr/bin/* "
 

@@ -1,16 +1,16 @@
 DESCRIPTION = "path-planning module"
-LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/BSD;md5=3775480a712fc46a69647678acb234cb"
-LICENSE = "BSD"
+LICENSE = "BSD-3-Clause"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 inherit cmake
 
 PR = "r0"
 PV = "1.0"
 
 S = "${WORKDIR}/vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning"
-FILESPATH =+ '${@bb.utils.contains("WITHIN_EXT_SDK", "1", "${TOPDIR}/layers/src:", "${WORKSPACEROOT}/layers/src:", d)}'
+FILESPATH = "${TOPDIR}/workspace/src:"
 SRC_URI = "file://vendor/qcom/opensource/robotics-oss/navigation-stack/path-planning/"
 
-FILES_${PN} += "/data/pathplan/*"
+FILES:${PN} += "/data/pathplan/*"
 
 PACKAGES = "${PN}"
 

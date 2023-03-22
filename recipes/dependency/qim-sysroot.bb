@@ -11,7 +11,7 @@ SRC_URI = "file://opkg.conf"
 SRC_URI =+ "file://packages.zip"
 
 PACKAGES = "${PN}"
-FILES_${PN} = "/"
+FILES:${PN} = "/"
 
 do_install() {
     rm -rf ${D}/*

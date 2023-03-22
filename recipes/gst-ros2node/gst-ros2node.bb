@@ -33,8 +33,8 @@ TARGET_SYS = "${@config_target_sys(d)}"
 
 APPEND_FLAGS += '${@bb.utils.contains("PRODUCT", "ubuntu", \
                 "-target ${TARGET_SYS} -I ${STAGING_INCDIR}/c++ ", "", d)}'
-OECMAKE_C_FLAGS_append   = "${APPEND_FLAGS}"
-OECMAKE_CXX_FLAGS_append = "${APPEND_FLAGS}"
+OECMAKE_C_FLAGS:append   = "${APPEND_FLAGS}"
+OECMAKE_CXX_FLAGS:append = "${APPEND_FLAGS}"
 
 # Dependencies.
 DEPENDS += '${@bb.utils.contains("WITHIN_EXT_SDK", "1", "", "virtual/kernel", d)}'
@@ -67,7 +67,7 @@ DEPENDS += '${@bb.utils.contains("ROS_VERSION", "dashing",\
     image-transport", d)} \
 '
 
-RDEPENDS_${PN} += "gst-ros2sink"
+RDEPENDS:${PN} += "gst-ros2sink"
 
 SOURCEPATH = "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '${WORKSPACE}', '${WORKSPACEROOT}/layers/src', d)}"
 FILESPATH =+ "${SOURCEPATH}/vendor/qcom/opensource/robotics-oss:"
@@ -107,11 +107,11 @@ EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
 export PYTHONPATH = "${RECIPE_SYSROOT}${PYTHON_SITEPACKAGES_DIR}:${RECIPE_SYSROOT}/opt/ros/${ROS_VERSION}/lib/python3.8/site-packages"
 
 do_configure[depends] += "${@bb.utils.contains('WITHIN_EXT_SDK', '1', '', 'virtual/kernel:do_shared_workdir', d)}"
-do_configure_prepend() {
+do_configure:prepend() {
     echo "PYTHONPATH=${PYTHONPATH}"
 }
 
-do_install_append() {
+do_install:append() {
     install -d ${D}/data/misc/ros2/
     install -d ${D}/${INSTALL_LIBDIR}/
 
@@ -127,7 +127,7 @@ do_install_append() {
     fi
 }
 
-FILES_${PN} += "\
+FILES:${PN} += "\
     ${ROS_DIR}/* \
     /data/* "
 

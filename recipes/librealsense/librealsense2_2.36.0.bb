@@ -7,7 +7,9 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig
-SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;tag=v${PV}"
+
+SRCREV = "f7cdf6e8961e1709f6d864bdb33095c00a671ca7"
+SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;"
 
 S = "${WORKDIR}/git"
 
@@ -19,26 +21,33 @@ EXTRA_OECMAKE += " \
     -DBUILD_GRAPHICAL_EXAMPLES=OFF \
     -DBUILD_GLSL_EXTENSIONS=OFF "
 
-OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target_qrb5165-rb5 = "BOTH"
+OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM:class-target_qrb5165-rb5 = "BOTH"
 
 DEPENDS = "udev libusb1 ccache-native"
 
-RDEPENDS_${PN}-tests += "${PN}"
+RDEPENDS:${PN}-tests += "${PN}"
 
 PACKAGES =+ "${PN}-tests"
 
-FILES_${PN} = "${libdir}/${PN}.so.* \
+FILES:${PN} = "${libdir}/${PN}.so.* \
        ${sysconfdir}/udev/rules.d/* "
 
-FILES_${PN}-tests = "${bindir}/rs-color \
+FILES:${PN}-tests = "${bindir}/rs-color \
        ${bindir}/rs-depth \
        ${bindir}/rs-distance \
        ${bindir}/rs-save-to-disk \
        ${bindir}/rs-enumerate-devices \
        ${bindir}/rs-pose \
+       ${bindir}/rs-hello-realsense \
+       ${bindir}/rs-pose-predict \
+       ${bindir}/rs-pose-and-image \
+       ${bindir}/rs-convert \
+       ${bindir}/rs-terminal \
+       ${bindir}/rs-record \
+       ${bindir}/rs-fw-update \
        ${bindir}/rs-fw-logger "
 
-do_install_append() {
+do_install:append() {
     install -d "${D}${sysconfdir}/udev/rules.d"
     install -m 0644 ${S}/config/99-realsense-libusb.rules ${D}${sysconfdir}/udev/rules.d/99-${PN}-libusb.rules
 }
