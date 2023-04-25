@@ -10,7 +10,7 @@ python do_populate_artifacts(){
     import subprocess
     import shutil
 
-    populate_artifacts_list = ['librealsense2-2.36_2.36.0-r0_armv8a.ipk', 'path-planning_1.0-r0_armv8a.ipk', 'packagegroup-qti-robotics_1.0-r0_kalama.ipk']
+    populate_artifacts_list = ['librealsense2-2.53_2.53.1-r0_armv8a.ipk', 'path-planning_1.0-r0_armv8a.ipk', 'packagegroup-qti-robotics_1.0-r0_kalama.ipk']
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
     #copy artifacts packages to deploy

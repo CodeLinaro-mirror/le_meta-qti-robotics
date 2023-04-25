@@ -1,4 +1,4 @@
-SUMMARY = "Library for Intel Realsense D435i"
+SUMMARY = "Library for Intel Realsense D435i/D445"
 HOMEPAGE = "https://github.com/IntelRealSense/librealsense"
 SECTION = "libs"
 
@@ -6,10 +6,9 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
-inherit cmake pkgconfig
+inherit cmake pkgconfig ccache
 
-SRCREV = "f7cdf6e8961e1709f6d864bdb33095c00a671ca7"
-SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;"
+SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;branch=master;rev=23b0904ba126e87327bc2908c1a5f79342eae867"
 
 S = "${WORKDIR}/git"
 
@@ -51,3 +50,5 @@ do_install:append() {
     install -d "${D}${sysconfdir}/udev/rules.d"
     install -m 0644 ${S}/config/99-realsense-libusb.rules ${D}${sysconfdir}/udev/rules.d/99-${PN}-libusb.rules
 }
+
+INSANE_SKIP:${PN} += "installed-vs-shipped"
