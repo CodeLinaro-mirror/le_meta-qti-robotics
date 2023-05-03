@@ -27,10 +27,10 @@ LDFLAGS += "-lm"
 # Package versioning
 PV = "1.0"
 PR = "r0"
-PV_append = "+git${SRCPV}"
+PV:append = "+git${SRCPV}"
 
 # Package declaration
-FILES_${PN} = "${prefix}/local/bin/tdk-thermistor-app"
+FILES:${PN} = "${prefix}/local/bin/tdk-thermistor-app"
 
 do_install() {
     # install tdk-thermistor-app application into /usr/local/bin folder with default permissions

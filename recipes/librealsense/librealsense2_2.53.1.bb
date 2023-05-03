@@ -1,4 +1,4 @@
-SUMMARY = "Library for Intel Realsense D435i"
+SUMMARY = "Library for Intel Realsense D435i/D455"
 HOMEPAGE = "https://github.com/IntelRealSense/librealsense"
 SECTION = "libs"
 
@@ -6,8 +6,8 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
-inherit cmake pkgconfig
-SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;tag=v${PV}"
+inherit cmake pkgconfig ccache
+SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;branch=master;rev=23b0904ba126e87327bc2908c1a5f79342eae867"
 
 S = "${WORKDIR}/git"
 
@@ -19,26 +19,29 @@ EXTRA_OECMAKE += " \
     -DBUILD_GRAPHICAL_EXAMPLES=OFF \
     -DBUILD_GLSL_EXTENSIONS=OFF "
 
-OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target_qrb5165-rb5 = "BOTH"
+OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target:qrb5165-rb5 = "BOTH"
 
 DEPENDS = "udev libusb1 ccache-native"
 
-RDEPENDS_${PN}-tests += "${PN}"
+RDEPENDS:${PN}-tests += "${PN}"
 
 PACKAGES =+ "${PN}-tests"
 
-FILES_${PN} = "${libdir}/${PN}.so.* \
+FILES:${PN} = "${libdir}/${PN}.so.* \
        ${sysconfdir}/udev/rules.d/* "
 
-FILES_${PN}-tests = "${bindir}/rs-color \
+FILES:${PN}-tests = "${bindir}/rs-color \
        ${bindir}/rs-depth \
        ${bindir}/rs-distance \
        ${bindir}/rs-save-to-disk \
        ${bindir}/rs-enumerate-devices \
        ${bindir}/rs-pose \
-       ${bindir}/rs-fw-logger "
+       ${bindir}/rs-fw-logger \
+       ${bindir}/rs-fw-update "
 
-do_install_append() {
+do_install:append() {
     install -d "${D}${sysconfdir}/udev/rules.d"
     install -m 0644 ${S}/config/99-realsense-libusb.rules ${D}${sysconfdir}/udev/rules.d/99-${PN}-libusb.rules
 }
+
+INSANE_SKIP:${PN} += "installed-vs-shipped"
