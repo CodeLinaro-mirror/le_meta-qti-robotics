@@ -2,7 +2,7 @@ LICENSE = "BSD-3-Clause"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-do_populate_artifacts[depends] +=  'librealsense2:do_package path-planning:do_package packagegroup-qti-robotics:do_package'
+do_populate_artifacts[depends] +=  'librealsense2:do_package_write_ipk path-planning:do_package_write_ipk packagegroup-qti-robotics:do_package_write_ipk'
 
 INCRIMANTAL_ARTIFACTS = "robotics_function_sdk"
 
@@ -23,34 +23,36 @@ python do_populate_artifacts(){
         if os.path.isfile(file_full_path):
             bb.utils.copyfile(file_full_path, os.path.join(ipk_dir_oss, pkg))
 
-        #copy artifacts to artifacts-oss, tar all oss files
-        artifacts_dir = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts')
-        artifacts_dir_oss = os.path.join(d.getVar('DEPLOY_DIR'),'artifacts_oss')
-        shutil.copytree(artifacts_dir, artifacts_dir_oss, True)
-        bb.note("copy to artifacts_oss dir is %s" % artifacts_dir_oss)
+    #copy artifacts to artifacts-oss, tar all oss files
+    artifacts_dir = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts')
+    artifacts_dir_oss = os.path.join(d.getVar('DEPLOY_DIR'),'artifacts_oss')
+    shutil.copytree(artifacts_dir, artifacts_dir_oss, True)
+    bb.note("copy to artifacts_oss dir is %s" % artifacts_dir_oss)
 
-        #remove all prop files
-        remove_file_prop = artifacts_dir_oss + '/packages_prop'
-        if os.path.exists(remove_file_prop):
-            oe.path.remove(remove_file_prop)
-            bb.note("remove file %s" % remove_file_prop)
-        Incrimantal_artifacts_oss ="robotics_function_sdk_oss"
+    #remove all prop files
+    remove_file_prop = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts_oss', 'packages_prop')
+    remove_prop_tar = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts_oss', 'robotics_function_sdk_prop.tar.gz')
+    if os.path.exists(remove_file_prop):
+        oe.path.remove(remove_file_prop)
+    if os.path.exists(remove_prop_tar):
+        oe.path.remove(remove_prop_tar)
+    Incrimantal_artifacts_oss ="robotics_function_sdk_oss"
 
-        #excute tar -zcvf command
-        cmd = ['tar', '-czf', tarball_file_oss, '-C', d.getVar('DEPLOY_DIR'), '--transform', 's/^artifacts/{}/'.format(Incrimantal_artifacts_oss), 'artifacts_oss']
-        ret = subprocess.call(cmd)
-        if ret != 0:
-            bb.error('Failed to run %s!' % cmd)
+    #excute tar -zcvf command
+    cmd = ['tar', '-czf', tarball_file_oss, '-C', d.getVar('DEPLOY_DIR'), '--transform', 's/^artifacts_oss/{}/'.format(Incrimantal_artifacts_oss), 'artifacts_oss']
+    ret = subprocess.call(cmd)
+    if ret != 0:
+        bb.error('Failed to run %s!' % cmd)
 
-        #copy oss tarball files to artifacts
-        bb.utils.movefile(tarball_file_oss, os.path.join(d.getVar('DEPLOY_DIR'),'artifacts', 'robotics_function_sdk_oss.tar.gz'))
-        oe.path.remove(artifacts_dir_oss)
-        populate_artifacts_dir=os.path.join(d.getVar('TOPDIR'), 'function_sdk','qirf_sdk')
-        if not os.path.exists(populate_artifacts_dir):
-             bb.utils.mkdirhier(populate_artifacts_dir)
+    #copy oss tarball files to artifacts
+    bb.utils.movefile(tarball_file_oss, os.path.join(d.getVar('DEPLOY_DIR'),'artifacts', 'robotics_function_sdk_oss.tar.gz'))
+    oe.path.remove(artifacts_dir_oss)
+    populate_artifacts_dir=os.path.join(d.getVar('TOPDIR'), 'function_sdk','qirf_sdk')
+    if not os.path.exists(populate_artifacts_dir):
+        bb.utils.mkdirhier(populate_artifacts_dir)
         bb.note("populate_artifacts_dir is %s" % populate_artifacts_dir)
-        copy_cmd = "cp {} {}/".format(tarball_file_oss, populate_artifacts_dir)
-        subprocess.call(copy_cmd, shell=True)
+    copy_cmd = "cp {} {}/".format(tarball_file_oss, populate_artifacts_dir)
+    subprocess.call(copy_cmd, shell=True)
 }
 
 python do_install() {
