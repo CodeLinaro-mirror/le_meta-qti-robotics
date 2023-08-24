@@ -10,7 +10,7 @@ python do_populate_artifacts(){
     import subprocess
     import shutil
 
-    populate_artifacts_list = ['librealsense2-2.53_2.53.1-r0_arm64.deb', 'path-planning_1.0-r0_arm64.deb', 'packagegroup-qti-robotics_1.0-r0_arm64.deb']
+    populate_artifacts_list = ['librealsense2-2.53_2.53.1-r0_arm64.deb', 'path-planning_1.0-r0_arm64.deb', 'librealsense2-tests_2.53.1-r0_arm64.deb']
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
     #copy artifacts packages to deploy
