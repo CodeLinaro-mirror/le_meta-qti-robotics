@@ -11,9 +11,12 @@ PR = "r0"
 PV = "1.0"
 
 
-FILESPATH =+ "${WORKSPACE}/../external:"
+FILESPATH =+ "${WORKSPACE}/external:"
 S = "${WORKDIR}/nuttx"
+#S += "${WORKDIR}/nuttx-apps"
+
 SRC_URI = "file://nuttx"
+SRC_URI += "file://nuttx-apps"
 
 FILES_${PN} += "/"
 
@@ -22,15 +25,14 @@ CFLAGS = " "
 LDFLAGS = " "
 
 do_compile(){
-   cd nuttx
    make distclean
-   sh ./tools/configure.sh -l qcomf427:nsh
+   sh ./tools/configure.sh -l qtif427:nsh
    /usr/bin/make
 }
 
 
 do_install() {
-    dest=/data/misc/nuttx
+    dest=/data/misc/mcb/
     install -d ${D}${dest}
-    install -m 755 ${WORKDIR}/nuttx/nuttx_qcomamr/nuttx/nuttx.bin -D ${D}${dest}
+    install -m 755 ${WORKDIR}/nuttx/nuttx.bin -D ${D}${dest}
 }
