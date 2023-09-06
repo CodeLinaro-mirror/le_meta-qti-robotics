@@ -9,9 +9,9 @@ RDEPENDS:${PN} += " \
     rclpy \
 "
 
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss/robot-control:"
-S = "${WORKDIR}/qti_robot_keyboard"
+FILESPATH =+ "${TOPDIR}/workspace/src/vendor/qcom/opensource/robotics-oss/robot-control/:"
 SRC_URI = "file://qti_robot_keyboard/"
+S = "${WORKDIR}/qti_robot_keyboard"
 
 ROS_BUILD_TYPE = "ament_python"
 

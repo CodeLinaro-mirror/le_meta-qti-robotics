@@ -11,9 +11,9 @@ DEPENDS += " \
 
 FILES:${PN} += "/data/"
 
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss/robot-control:"
-S = "${WORKDIR}/qti_robot_urdf"
+FILESPATH =+ "${TOPDIR}/workspace/src/vendor/qcom/opensource/robotics-oss/robot-control/:"
 SRC_URI = "file://qti_robot_urdf/"
+S = "${WORKDIR}/qti_robot_urdf"
 
 ROS_BUILD_TYPE = "ament_cmake"
 

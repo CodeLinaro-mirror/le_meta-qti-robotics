@@ -26,9 +26,9 @@ RDEPENDS:${PN} += " \
     joint-state-publisher \
 "
 
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss/robot-control:"
-S = "${WORKDIR}/qti_robot_amr_ctrl"
+FILESPATH =+ "${TOPDIR}/workspace/src/vendor/qcom/opensource/robotics-oss/robot-control/:"
 SRC_URI = "file://qti_robot_amr_ctrl/"
+S = "${WORKDIR}/qti_robot_amr_ctrl"
 
 ROS_BUILD_TYPE = "ament_cmake"
 
