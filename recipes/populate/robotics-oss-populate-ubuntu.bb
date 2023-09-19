@@ -2,7 +2,14 @@ LICENSE = "BSD-3-Clause-Clear"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-do_populate_artifacts[depends] +=  'librealsense2:do_package_write_deb path-planning:do_package_write_deb packagegroup-qti-robotics:do_package_write_deb'
+do_populate_artifacts[depends] +=  ' \
+    librealsense2:do_package_write_deb \
+    path-planning:do_package_write_deb \
+    qti-robot-amr-ctrl:do_package_write_deb \
+    qti-robot-keyboard:do_package_write_deb \
+    qti-robot-urdf:do_package_write_deb \
+    rplidar-ros2:do_package_write_deb \
+'
 
 INCRIMANTAL_ARTIFACTS = "robotics_function_sdk"
 
@@ -10,7 +17,17 @@ python do_populate_artifacts(){
     import subprocess
     import shutil
 
-    populate_artifacts_list = ['librealsense2-2.53_2.53.1-r0_arm64.deb', 'path-planning_1.0-r0_arm64.deb', 'packagegroup-qti-robotics_1.0-r0_arm64.deb']
+    populate_artifacts_list = [ \
+    'librealsense2-2.53_2.53.1-r0_arm64.deb', \
+    'librealsense2-tests_2.53.1-r0_arm64.deb', \
+    'path-planning_1.0-r0_arm64.deb', \
+    'qti-robot-amr-ctrl_1.0.0-1-r0_arm64.deb', \
+    'qti-robot-amr-ctrl-dev_1.0.0-1-r0_arm64.deb', \
+    'qti-robot-keyboard_1.0.0-1-r0_arm64.deb', \
+    'qti-robot-keyboard-dev_1.0.0-1-r0_arm64.deb', \
+    'qti-robot-urdf_1.0.0-1-r0_arm64.deb', \
+    'rplidar-ros2_2.1.2-1-r0_arm64.deb', 'rplidar-ros2-dev_2.1.2-1-r0_arm64.deb']
+
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
     #copy artifacts packages to deploy
