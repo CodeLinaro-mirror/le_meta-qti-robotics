@@ -1,4 +1,4 @@
-inherit ros_distro_foxy
+inherit ${@bb.utils.contains("BASEMACHINE", "qcs6490", "ros_distro_foxy", "ros_distro_humble", d)}
 inherit ros_superflore_generated
 
 LICENSE = "BSD-3-Clause-Clear"
