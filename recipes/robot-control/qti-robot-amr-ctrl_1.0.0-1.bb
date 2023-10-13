@@ -21,10 +21,12 @@ DEPENDS += " \
     joint-state-publisher \
 "
 
-RDEPENDS:${PN} += " \
+ROS_EXEC_DEPENDS = " \
     rosidl-default-runtime \
     joint-state-publisher \
 "
+
+RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "${ROS_EXEC_DEPENDS}", "", d)}"
 
 FILESPATH =+ "${TOPDIR}/workspace/src/vendor/qcom/opensource/robotics-oss/robot-control/:"
 SRC_URI = "file://qti_robot_amr_ctrl/"
@@ -33,3 +35,6 @@ S = "${WORKDIR}/qti_robot_amr_ctrl"
 ROS_BUILD_TYPE = "ament_cmake"
 
 inherit ros_${ROS_BUILD_TYPE}
+
+do_package_qa[noexec] = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "0", "1", d)}"
+PACKAGEFUNCS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "", "read_shlibdeps", d)}"

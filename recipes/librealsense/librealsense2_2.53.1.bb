@@ -24,7 +24,7 @@ OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM:class-target_qrb5165-rb5 = "BOTH"
 
 DEPENDS = "udev libusb1 ccache-native"
 
-RDEPENDS:${PN}-tests += "${PN}"
+RDEPENDS:${PN} += ""
 
 PACKAGES =+ "${PN}-tests"
 
@@ -52,3 +52,4 @@ do_install:append() {
 }
 
 INSANE_SKIP:${PN} += "installed-vs-shipped"
+PACKAGEFUNCS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "", "read_shlibdeps", d)}"
