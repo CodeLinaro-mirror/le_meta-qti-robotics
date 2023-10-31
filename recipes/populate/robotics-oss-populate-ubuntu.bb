@@ -12,6 +12,7 @@ do_populate_artifacts[depends] +=  ' \
     realsense2-description:do_package_write_deb \
     realsense2-camera-msgs:do_package_write_deb \
     realsense2-camera:do_package_write_deb \
+    ncnn:do_package_write_deb \
 '
 
 INCRIMANTAL_ARTIFACTS = "robotics_function_sdk"
@@ -36,7 +37,8 @@ python do_populate_artifacts(){
     'realsense2-camera-msgs_4.51.1-r0_arm64.deb', \
     'realsense2-camera-msgs-dev_4.51.1-r0_arm64.deb', \
     'realsense2-camera_4.51.1-r0_arm64.deb', \
-    'realsense2-camera-dev_4.51.1-r0_arm64.deb']
+    'realsense2-camera-dev_4.51.1-r0_arm64.deb', \
+    'ncnn_1.0-r0_arm64.deb']
 
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
