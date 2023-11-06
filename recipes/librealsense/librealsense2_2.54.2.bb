@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
-SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;branch=master;rev=23b0904ba126e87327bc2908c1a5f79342eae867"
+SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;branch=master;rev=2dbaaf5964490cb02f811cf2ed38c8a893f5c027"
 
 S = "${WORKDIR}/git"
 
@@ -17,7 +17,9 @@ EXTRA_OECMAKE += " \
     -DBUILD_EXAMPLES=ON \
     -DFORCE_RSUSB_BACKEND=ON \
     -DBUILD_GRAPHICAL_EXAMPLES=OFF \
-    -DBUILD_GLSL_EXTENSIONS=OFF "
+    -DBUILD_GLSL_EXTENSIONS=OFF \
+    -DBUILD_WITH_OPENMP=true \
+    -DCMAKE_BUILD_TYPE=Release"
 
 OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target:qrb5165-rb5 = "BOTH"
 
@@ -43,3 +45,5 @@ do_install:append() {
     install -d "${D}${sysconfdir}/udev/rules.d"
     install -m 0644 ${S}/config/99-realsense-libusb.rules ${D}${sysconfdir}/udev/rules.d/99-${PN}-libusb.rules
 }
+
+INSANE_SKIP:${PN} += "installed-vs-shipped"
