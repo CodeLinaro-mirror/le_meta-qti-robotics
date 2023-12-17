@@ -7,15 +7,15 @@ SRC_URI =+ "file://install.sh"
 SRC_URI =+ "file://uninstall.sh"
 
 # The path infos of qirf content
-SAMPLES_PATH = "${TOPDIR}/workspace/src/vendor/qcom/opensource/robotics-oss"
 TOOLCHAIN_PATH = "${TOPDIR}/SDK"
 SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 
 PKG_LISTS = " \
   librealsense2-2.54_2.54.2-r0_armv8-2a.ipk \
   librealsense2-tests_2.54.2-r0_armv8-2a.ipk \
+  ${@bb.utils.contains('DISTRO_FEATURES', 'ros2-humble', 'rplidar-ros2_2.1.2-1-r0_armv8-2a.ipk', '', d)} \
 "
 
 # The name and version of qirf SDK artifact
 SDK_PN = "qirf_sdk"
-PV = "1.0.0"
+PV = "2.0.0"
