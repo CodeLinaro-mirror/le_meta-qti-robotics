@@ -12,8 +12,18 @@ SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 
 PKG_LISTS = " \
   librealsense2-2.54_2.54.2-r0_armv8-2a.ipk \
+  librealsense2-dev_2.54.2-r0_armv8-2a.ipk \
   librealsense2-tests_2.54.2-r0_armv8-2a.ipk \
-  ${@bb.utils.contains('DISTRO_FEATURES', 'ros2-humble', 'rplidar-ros2_2.1.2-1-r0_armv8-2a.ipk', '', d)} \
+  ${@bb.utils.contains('DISTRO_FEATURES', 'ros2-humble', \
+  'rplidar-ros2_2.1.2-1-r0_armv8-2a.ipk \
+  rplidar-ros2-dev_2.1.2-1-r0_armv8-2a.ipk \
+  realsense2-camera-msgs_4.51.1-1-r0_armv8-2a.ipk \
+  realsense2-camera-msgs-dev_4.51.1-1-r0_armv8-2a.ipk \
+  realsense2-camera_4.51.1-1-r0_armv8-2a.ipk \
+  realsense2-camera-dev_4.51.1-1-r0_armv8-2a.ipk \
+  nav2-bringup_1.1.5-1-r0_armv8-2a.ipk \
+  nav2-bringup-dev_1.1.5-1-r0_armv8-2a.ipk' \
+  , '', d)} \
 "
 
 # The name and version of qirf SDK artifact
