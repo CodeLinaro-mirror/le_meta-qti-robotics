@@ -54,5 +54,8 @@ ROS_BUILD_TYPE = "ament_cmake"
 
 inherit ros_${ROS_BUILD_TYPE}
 
+FILES:${PN}:prepend = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "", "${datadir}/rplidar_ros", d)}"
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "", "${libdir}/*", d)}"
+
 do_package_qa[noexec] = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "0", "1", d)}"
 PACKAGEFUNCS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "", "read_shlibdeps", d)}"
