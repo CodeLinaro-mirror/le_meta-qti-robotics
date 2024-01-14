@@ -22,7 +22,13 @@ PKG_LISTS = " \
   realsense2-camera_4.51.1-1-r0_armv8-2a.ipk \
   realsense2-camera-dev_4.51.1-1-r0_armv8-2a.ipk \
   nav2-bringup_1.1.5-1-r0_armv8-2a.ipk \
-  nav2-bringup-dev_1.1.5-1-r0_armv8-2a.ipk' \
+  nav2-bringup-dev_1.1.5-1-r0_armv8-2a.ipk \
+  auto-explore_1.0-r0_armv8-2a.ipk \
+  follow-me_1.0-r0_armv8-2a.ipk \
+  mono-vslam_1.0-r0_armv8-2a.ipk \
+  depth-vslam_1.0-r0_armv8-2a.ipk \
+  stereo-vslam_1.0-r0_armv8-2a.ipk \
+  voxel-map_1.0-r0_armv8-2a.ipk' \
   , '', d)} \
 "
 
