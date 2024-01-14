@@ -22,4 +22,6 @@ PACKAGES = "${PN}"
 EXTRA_OECMAKE += " -DNCNN_DISABLE_RTTI=OFF"
 
 do_package_qa[noexec] = "1"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
+
 PACKAGEFUNCS:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "", "read_shlibdeps", d)}"
