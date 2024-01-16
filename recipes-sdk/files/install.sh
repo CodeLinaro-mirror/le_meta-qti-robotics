@@ -6,7 +6,7 @@
 SDK_NAME="QIRF_SDK"
 
 FOUND_PKGS=""
-PKG_LIST_DIR="/opt/qcom/qirf-sdk"
+PKG_LIST_DIR="/opt/qcom/qirf-sdk/data/"
 PKG_LIST_FILE="$PKG_LIST_DIR/$SDK_NAME.list"
 
 ALL_PKGS="\
