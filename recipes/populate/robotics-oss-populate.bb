@@ -6,6 +6,8 @@ do_populate_artifacts[depends] +=  ' \
     librealsense2:do_package_write_ipk \
     path-planning:do_package_write_ipk \
     rplidar-ros2:do_package_write_ipk \
+    ncnn:do_package_write_ipk \
+    gst-ros2node:do_package_write_ipk \
 '	
 
 INCRIMANTAL_ARTIFACTS = "robotics_function_sdk"
@@ -18,8 +20,8 @@ python do_populate_artifacts(){
     'librealsense2-2.53_2.53.1-r0_aarch64.ipk', \
     'librealsense2-tests_2.53.1-r0_aarch64.ipk', \
     'path-planning_1.0-r0_aarch64.ipk', \
-    'rplidar-ros2_2.1.2-1-r0_aarch64.ipk', \
-    'rplidar-ros2-dev_2.1.2-1-r0_aarch64.ipk']
+    'ncnn_1.0-r0_aarch64.ipk', \
+    'gst-ros2node_0.1-r0_aarch64.ipk']
 
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
