@@ -1,18 +1,18 @@
 inherit ros_distro_humble
 inherit ros_component
 
-DESCRIPTION = "imu ros2 node"
+DESCRIPTION = "QRB ROS IMU Node"
 
 HOMEPAGE         = "http://support.cdmatech.com"
 LICENSE          = "BSD-3-Clause-Clear"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 FILESPATH =+ "${WORKSPACE}/robotics/robot-sensor:"
-SRC_URI   =  "file://imu-ros2node/"
-S         =  "${WORKDIR}/imu-ros2node/"
+SRC_URI   =  "file://qrb_ros_imu/"
+S         =  "${WORKDIR}/qrb_ros_imu/"
 
-ROS_CN = "imu-ros2node"
-ROS_BPN = "imu-ros2node"
+ROS_CN = "qrb_ros_imu"
+ROS_BPN = "qrb_ros_imu"
 
 ROS_BUILD_DEPENDS = " \
     rclcpp \
