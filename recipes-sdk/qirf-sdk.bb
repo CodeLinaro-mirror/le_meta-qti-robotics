@@ -30,6 +30,7 @@ PKG_LISTS = " \
   stereo-vslam_1.0-r0_armv8-2a.ipk \
   voxel-map_1.0-r0_armv8-2a.ipk \
   dfs_1.0-r0_armv8-2a.ipk \
+  qrb-ros-imu_1.0-r0_armv8-2a.ipk \
   vio_1.0-r0_armv8-2a.ipk' \
   , '', d)} \
 "
