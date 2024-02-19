@@ -1,0 +1,28 @@
+# This patch file is from Qualcomm Innovation Center, Inc. and is provided    #
+# under the following license:                                                #
+# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.    #
+# SPDX-License-Identifier: BSD-3-Clause-Clear                                 #
+###############################################################################
+From 02c0b9487bac31efd1632b078afc860b8fe8d927 Mon Sep 17 00:00:00 2001
+From: jionzhao <quic_jionzhao@quicinc.com>
+Date: Fri, 23 Feb 2024 09:28:35 +0800
+Subject: [PATCH] Modify cmake version to fit ubuntu20 build
+
+Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7b8b338..065d690 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.18)
++cmake_minimum_required(VERSION 3.16)
+ if (POLICY CMP0122)
+   cmake_policy(SET CMP0122 NEW)
+ endif()
+-- 
+2.25.1
+
