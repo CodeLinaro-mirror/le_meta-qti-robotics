@@ -3,12 +3,10 @@ LICENSE = "BSD-3-Clause-Clear"
 
 inherit fsdk-base fsdk-package
 
-SRC_URI =+ "file://install.sh"
-SRC_URI =+ "file://uninstall.sh"
-
 # The path infos of qirf content
 TOOLCHAIN_PATH = "${TOPDIR}/SDK"
-SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
+SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh \
+              ${FILE_DIRNAME}/files/*install.sh"
 
 PKG_LISTS = " \
   qirf-librealsense2_2.54.2-r0_armv8-2a.ipk \
@@ -17,6 +15,7 @@ PKG_LISTS = " \
   qirf-realsense2-camera_4.51.1-1-r0_armv8-2a.ipk \
   qirf-realsense2-camera-msgs_4.51.1-1-r0_armv8-2a.ipk \
   qirf-nav2-bringup_1.1.5-1-r0_armv8-2a.ipk \
+  qirf-qrb-ros-imu_1.0-r0_armv8-2a.ipk \
   ', '', d)} \
 "
 
