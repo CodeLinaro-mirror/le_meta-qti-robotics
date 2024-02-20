@@ -19,6 +19,14 @@ PKG_LISTS = " \
   ', '', d)} \
 "
 
+# Add the dependence for generate sdk
+do_generate_robotics_sdk[depends] += "librealsense2:do_package_write_ipk"
+do_generate_robotics_sdk[depends] += "rplidar-ros2:do_package_write_ipk"
+do_generate_robotics_sdk[depends] += "realsense2-camera:do_package_write_ipk"
+do_generate_robotics_sdk[depends] += "realsense2-camera-msgs:do_package_write_ipk"
+do_generate_robotics_sdk[depends] += "nav2-bringup:do_package_write_ipk"
+do_generate_robotics_sdk[depends] += "qrb-ros-imu:do_package_write_ipk"
+
 # The name and version of qirf SDK artifact
 SDK_PN = "qirf-sdk"
 PV = "2.0.0"
