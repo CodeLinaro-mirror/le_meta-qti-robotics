@@ -1,5 +1,5 @@
 inherit ros_distro_humble
-inherit ros_component
+inherit ros_component robotics-package
 
 SUMMARY  = "QTI open-source ROS2 node based on qmmf"
 iSECTION = "multimedia"
@@ -98,6 +98,6 @@ EXTRA_OECMAKE  += "-DCMAKE_C_COMPILER:STRING=${OECMAKE_C_COMPILER}"
 EXTRA_OECMAKE  += '${@bb.utils.contains("PRODUCT", "ubuntu", \
                   "-DGNU:BOOL=True", "-DGNU:BOOL=False", d)}'
 
+PACKAGES = "qirf-${PN}"
 ROS_BUILD_TYPE = "ament_cmake"
-
 inherit ros_${ROS_BUILD_TYPE}
