@@ -17,6 +17,7 @@ PKG_LISTS = " \
   qirf-nav2-bringup_1.1.5-1-r0_armv8-2a.ipk \
   qirf-qrb-ros-imu_1.0-r0_armv8-2a.ipk \
   qirf-qrb-ros-camera_1.0-r0_armv8-2a.ipk \
+  qirf-qrb-ros-battery_0.1-r0_armv8-2a.ipk \
   ', '', d)} \
 "
 
