@@ -3,18 +3,19 @@
 # Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.    #
 # SPDX-License-Identifier: BSD-3-Clause-Clear                                 #
 ###############################################################################
-From 02c0b9487bac31efd1632b078afc860b8fe8d927 Mon Sep 17 00:00:00 2001
+
+From a9a6fd6c5374ebcf1d4f543b65a5e89085af66f8 Mon Sep 17 00:00:00 2001
 From: jionzhao <quic_jionzhao@quicinc.com>
 Date: Fri, 23 Feb 2024 09:28:35 +0800
 Subject: [PATCH] Modify cmake version to fit ubuntu20 build
 
 Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
 ---
- CMakeLists.txt | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ CMakeLists.txt | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 7b8b338..065d690 100644
+index 7b8b338..82625c8 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -1,4 +1,4 @@
@@ -23,6 +24,14 @@ index 7b8b338..065d690 100644
  if (POLICY CMP0122)
    cmake_policy(SET CMP0122 NEW)
  endif()
+@@ -186,7 +186,6 @@ if(BUILD_DOCUMENTATION AND DOXYGEN_FOUND)
+         COMMENT "Generating API documentation with Doxygen"
+         VERBATIM)
+ 
+-    install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/html DESTINATION share/doc/${PROJECT_NAME})
+ endif()
+ 
+ 
 -- 
 2.25.1
 
