@@ -26,6 +26,10 @@ RDEPENDS_packagegroup-qti-robotics = ' \
     ${@bb.utils.contains("DISTRO_FEATURES", "vslam", "mcb-flash", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "auto-explore", "mcb-flash", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "auto-explore", "nuttx", "", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "auto-explore", "lebai-sdk", "", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "vslam", "lebai-sdk", "", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "vslam", "lebai-sdk-dev", "", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "auto-explore", "lebai-sdk-dev", "", d)} \
 '
 
 RDEPENDS_packagegroup-qti-gst-ros2 = ' \
