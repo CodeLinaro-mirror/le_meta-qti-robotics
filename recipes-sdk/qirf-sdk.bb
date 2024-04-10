@@ -21,6 +21,20 @@ PKG_LISTS = " \
   ', '', d)} \
 "
 
+# Add the runtime dependence for qirf sdk
+RDEPENDS:qirf-sdk = " \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ros2-humble', ' \
+    qirf-librealsense2 \
+    qirf-rplidar-ros2 \
+    qirf-realsense2-camera \
+    qirf-realsense2-camera-msgs \
+    qirf-nav2-bringup \
+    qirf-qrb-ros-imu \
+    qirf-qrb-ros-camera \
+    qirf-qrb-ros-battery \
+    ', '', d)} \
+"
+
 # Add the dependence for generate sdk
 do_generate_robotics_sdk[depends] += "librealsense2:do_package_write_ipk"
 do_generate_robotics_sdk[depends] += "rplidar-ros2:do_package_write_ipk"
@@ -34,4 +48,3 @@ do_generate_robotics_sdk[depends] += "qrb-ros-battery:do_package_write_ipk"
 # The name and version of qirf SDK artifact
 SDK_PN = "qirf-sdk"
 PV = "2.0.0"
-
