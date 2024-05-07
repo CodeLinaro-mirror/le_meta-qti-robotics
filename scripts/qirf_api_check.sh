@@ -11,8 +11,8 @@ QIRF_SRC_DIR2="$(pwd)/../../../../../sources/robotics/robot-camera"
 qirf_package_list=()
 
 qirf_test_list=" \
-    qrb-ros-imu \
-    qrb-ros-camera \
+    qrb_ros_imu \
+    qrb_ros_camera \
 "
 IFS=' ' read -r -a qirf_array <<< "$qirf_test_list"
 
@@ -27,8 +27,8 @@ qirf_api_check() {
 
     for dir in "${qirf_package_list[@]}"; do
         cd $dir || exit 1
-        # BUILD_TESTS_ONLY=ON, build test case only
-        colcon build --cmake-args -DBUILD_TESTS_ONLY=ON
+        # BUILD_TESTING=ON, build test case only
+        colcon build --cmake-args -DBUILD_TESTING=ON
         if [ $? -ne 0 ]; then
             echo "Error building test code in $dir. Exiting."
             exit 1
@@ -44,7 +44,7 @@ qirf_api_check() {
 }
 
 start_sanity_check() {
-    echo "Compile QIRF Test, and check APIs..."
+    echo "Compile QIRF Oss Test, and check APIs..."
     for package_xml in $(find $QIRF_SRC_DIR1 -name "package.xml"); do
         qirf_package_dir=$(dirname $package_xml)
         qirf_last_name=$(basename "$qirf_package_dir")
@@ -71,3 +71,4 @@ start_sanity_check() {
 
 start_sanity_check
 echo "Compile QIRF OSS Successfully!"
+
