@@ -23,7 +23,15 @@ ERROR(){
 
 qirf_api_check() {
     # ros environment Host setup
-    source /opt/ros/humble/setup.sh
+    if [ -d "/opt/ros/foxy" ]; then
+        echo "ROS Foxy detected."
+        source /opt/ros/foxy/setup.sh
+    elif [ -d "/opt/ros/humble" ]; then
+        echo "ROS Humble detected."
+        source /opt/ros/humble/setup.sh
+    else
+        echo "No supported ROS version detected."
+    fi    
 
     for dir in "${qirf_package_list[@]}"; do
         cd $dir || exit 1

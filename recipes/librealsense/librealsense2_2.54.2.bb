@@ -21,8 +21,6 @@ EXTRA_OECMAKE += " \
     -DBUILD_WITH_OPENMP=true \
     -DCMAKE_BUILD_TYPE=Release"
 
-OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target:qrb5165-rb5 = "BOTH"
-
 DEPENDS = "udev libusb1 ccache-native"
 
 RDEPENDS:${PN}-tests += "${PN}"
@@ -47,3 +45,4 @@ do_install:append() {
 }
 
 INSANE_SKIP:${PN} += "installed-vs-shipped"
+PACKAGEFUNCS:remove = "${@bb.utils.contains('BASEMACHINE', 'qcm6490', 'read_shlibdeps', '', d)}"

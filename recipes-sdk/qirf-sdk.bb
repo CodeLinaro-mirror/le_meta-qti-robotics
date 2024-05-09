@@ -13,9 +13,9 @@ SETUP_PATH = "${FILE_DIRNAME}/files/qirf-setup.sh \
 
 # Add the packages into qirf sdk
 PKG_LISTS = "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-librealsense2_2.54.2-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-rplidar-ros2_2.1.2-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-rplidar-ros2_2.1.2-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-realsense2-camera_4.51.1-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-realsense2-camera-msgs_4.51.1-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera-msgs_4.51.1-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-nav2-bringup_1.1.5-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-imu_1.0-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-camera_0.1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
@@ -32,10 +32,9 @@ RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-r
 
 # Add the dependence for generate sdk
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'librealsense2:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'rplidar-ros2:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
+do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'rplidar-ros2:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'realsense2-camera:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'realsense2-camera-msgs:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
+do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'realsense2-camera-msgs:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'nav2-bringup:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qrb-ros-imu:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qrb-ros-camera:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-
