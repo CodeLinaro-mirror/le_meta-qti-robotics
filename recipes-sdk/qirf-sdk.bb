@@ -11,15 +11,17 @@ PV = "2.0.0"
 SETUP_PATH = "${FILE_DIRNAME}/files/qirf-setup.sh \
               ${FILE_DIRNAME}/files/*install.sh"
 
+# ROBOTICS_ARCH default with PACKAGE_ARCH, debain : aarch64 -> arm64
+# IMAGE_PKGTYPE : debian : deb , yocto default : ipk
 # Add the packages into qirf sdk
-PKG_LISTS = "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-librealsense2_2.54.2-r0_armv8-2a.${IMAGE_PKGTYPE}', 'qirf-librealsense2_2.54.2-r0_arm64.deb', d)}"
-PKG_LISTS = "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-libqrchal_1.0-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-rplidar-ros2_2.1.2-1-r0_armv8-2a.${IMAGE_PKGTYPE}', 'qirf-rplidar-ros2_2.1.2-1-r0_arm64.deb', d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-realsense2-camera_4.51.1-1-r0_armv8-2a.${IMAGE_PKGTYPE}', 'qirf-realsense2-camera_4.51.1-1-r0_arm64.deb', d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-realsense2-camera-msgs_4.51.1-1-r0_armv8-2a.${IMAGE_PKGTYPE}', 'qirf-realsense2-camera-msgs_4.51.1-1-r0_arm64.deb', d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-nav2-bringup_1.1.5-1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-imu_1.0-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-camera_0.1-r0_armv8-2a.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS = "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-librealsense2_2.54.2-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS = "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-libqrchal_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-rplidar-ros2_2.1.2-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera_4.51.1-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera-msgs_4.51.1-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-nav2-bringup_1.1.5-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-imu_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-camera_0.1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
 
 # Add the runtime dependence for qirf sdk
 RDEPENDS:qirf-sdk = "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-librealsense2', "", d)}"
