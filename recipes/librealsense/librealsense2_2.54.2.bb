@@ -6,7 +6,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
-inherit cmake pkgconfig ccache robotics-package
+inherit cmake pkgconfig
 SRC_URI = "git://github.com/IntelRealSense/librealsense.git;protocol=https;branch=master;rev=2dbaaf5964490cb02f811cf2ed38c8a893f5c027"
 
 S = "${WORKDIR}/git"
@@ -21,7 +21,7 @@ EXTRA_OECMAKE += " \
     -DBUILD_WITH_OPENMP=true \
     -DCMAKE_BUILD_TYPE=Release"
 
-DEPENDS = "udev libusb1 ccache-native"
+DEPENDS = "udev libusb1"
 
 RDEPENDS:${PN}-tests += "${PN}"
 
@@ -45,4 +45,5 @@ do_install:append() {
 }
 
 INSANE_SKIP:${PN} += "installed-vs-shipped"
-PACKAGEFUNCS:remove = "${@bb.utils.contains('BASEMACHINE', 'qcm6490', 'read_shlibdeps', '', d)}"
+
+inherit robotics-package

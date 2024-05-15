@@ -15,7 +15,7 @@ do_move_opt() {
 
 do_install[postfuncs] += "do_move_opt"
 
-PACKAGES += "qirf-${PN}"
+PACKAGES = "qirf-${PN}"
 
 FILES:qirf-${PN} = "${pkg_dest}"
 
@@ -24,8 +24,10 @@ PROVIDES += "qirf-${PN}"
 RPROVIDES:qirf-${PN} += "${PN}"
 ROS_EXEC_DEPENDS ?= " "
 
-RDEPENDS:qirf-${PN} += " ${ROS_EXEC_DEPENDS}"
+RDEPENDS:qirf-${PN} = "${@bb.utils.contains('MACHINE', 'kalama', '', '${ROS_EXEC_DEPENDS}', d)}"
 
-do_package_qa[noexec] = "1"
+do_package_qa[noexec] = "${@bb.utils.contains('MACHINE', 'kalama', "1", "0", d)}"
 
 INSANE_SKIP:${PN} += "installed-vs-shipped"
+
+PACKAGEFUNCS:remove = "${@bb.utils.contains('MACHINE', 'kalama', 'package_do_shlibs', '', d)}"

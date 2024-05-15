@@ -40,7 +40,7 @@ DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 # don't) so that they're guaranteed to have been staged should this package appear in another's DEPENDS.
 DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
-RDEPENDS:${PN} += "${@bb.utils.contains('BASEMACHINE', 'qcm6490', '${ROS_EXEC_DEPENDS}', '', d)}"
+RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
 ROS_BRANCH ?= "branch=ros2-devel"
 SRC_URI = "git://github.com/Slamtec/rplidar_ros;${ROS_BRANCH};protocol=https"
@@ -49,9 +49,4 @@ S = "${WORKDIR}/git"
 
 ROS_BUILD_TYPE = "ament_cmake"
 
-inherit ros_${ROS_BUILD_TYPE} robotics-package
-
-do_package_qa[noexec] = "${@bb.utils.contains('BASEMACHINE', 'qcm6490', "1", "0", d)}"
-PACKAGEFUNCS:remove = "${@bb.utils.contains('BASEMACHINE', 'qcm6490', 'read_shlibdeps', "", d)}"
-
-PACKAGES = "qirf-${PN}"
+inherit ros_${ROS_BUILD_TYPE}
