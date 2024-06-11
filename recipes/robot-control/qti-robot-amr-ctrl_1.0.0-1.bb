@@ -19,11 +19,13 @@ DEPENDS += " \
     nav2-msgs \
     rosidl-default-generators \
     joint-state-publisher \
+    libqrc-udriver \
 "
 
 ROS_EXEC_DEPENDS = " \
     rosidl-default-runtime \
     joint-state-publisher \
+    libqrc-udriver \
 "
 
 RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "${ROS_EXEC_DEPENDS}", "", d)}"
