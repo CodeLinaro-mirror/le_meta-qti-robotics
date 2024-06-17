@@ -5,15 +5,11 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/BSD-3-Clause;m
 LIC_FILES_CHKSUM += "file://${COREBASE}/meta-qti-bsp/files/common-licenses/\
 BSD-3-Clause-Clear;md5=3771d4920bd6cdb8cbdf1e8344489ee0"
 
-#inherit cmake
-
 PR = "r0"
 PV = "1.0"
 
-
 FILESPATH =+ "${WORKSPACE}/external:"
 S = "${WORKDIR}/nuttx"
-#S += "${WORKDIR}/nuttx-apps"
 
 SRC_URI = "file://nuttx"
 SRC_URI += "file://nuttx-apps"
@@ -30,9 +26,12 @@ do_compile(){
    /usr/bin/make
 }
 
-
 do_install() {
     dest=/data/misc/mcb/
     install -d ${D}${dest}
     install -m 755 ${WORKDIR}/nuttx/nuttx.bin -D ${D}${dest}
 }
+
+INSANE_SKIP:${PN} += "installed-vs-shipped"
+
+inherit robotics-package

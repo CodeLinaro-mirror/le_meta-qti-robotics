@@ -11,17 +11,18 @@ inherit cmake
 PR = "r0"
 PV = "1.0"
 
-
-FILESPATH =+ "${WORKSPACE}/vendor/qcom/opensource/robotics-oss:"
+FILESPATH =+ "${WORKSPACE}/robotics/robotics-capacity:"
 S = "${WORKDIR}/mcb-flash"
 SRC_URI = "file://mcb-flash"
 
 FILES_${PN} += "/"
-
-PACKAGES = "${PN}"
 
 do_install() {
     install -m 0755 -d ${D}${bindir}
     install -m 0755 ${S}/../build/mcbflash ${D}${bindir}
 }
 do_package_qa[noexec] = "1"
+
+INSANE_SKIP:${PN} += "installed-vs-shipped"
+
+inherit robotics-package
