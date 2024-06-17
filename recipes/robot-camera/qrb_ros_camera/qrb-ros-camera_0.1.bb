@@ -1,16 +1,16 @@
 inherit ros_distro_humble
-inherit ros_component robotics-package
+inherit ros_component
 
 LICENSE  = "BSD-3-Clause-Clear"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
-FILESPATH =+ "${WORKSPACE}/robotics/robot-camera:"
+FILESPATH =+ "${WORKSPACE}/robotics/robotics-capacity/robot-camera:"
 SRC_URI   =  "file://qrb_ros_camera/"
 S         =  "${WORKDIR}/qrb_ros_camera/"
 
 # Dependencies
 CAMERA_ROS2_NODE_DEPENDS = " \
-    camera-server \
+    qmmf-sdk \
     dmabuf-transport \
 "
 
@@ -35,7 +35,7 @@ ROS_EXEC_DEPENDS = " \
     rclcpp \
     rclcpp-components \
     sensor-msgs \
-    camera-server \
+    qmmf-sdk \
     dmabuf-transport \
 "
 ROS_TEST_DEPENDS = " \
@@ -62,9 +62,9 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS} ${ROS_TEST_DEP
 EXTRA_OECMAKE  += "-DSYSROOT_INCDIR=${RECIPE_SYSROOT}/usr/include"
 EXTRA_OECMAKE  += "-DSYSROOT_LIBDIR=${RECIPE_SYSROOT}/usr/lib"
 
-RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
-
-PACKAGES = "qirf-${PN}"
-
 ROS_BUILD_TYPE = "ament_cmake"
 inherit ros_${ROS_BUILD_TYPE}
+
+inherit robotics-package
+
+RDEPENDS:qirf-${PN} += "dmabuf-transport"
