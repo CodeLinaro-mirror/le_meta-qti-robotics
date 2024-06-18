@@ -11,6 +11,15 @@ PV = "2.0.0"
 SETUP_PATH = "${FILE_DIRNAME}/files/qirf-setup.sh \
               ${FILE_DIRNAME}/files/*install.sh"
 
+SRC_URI += "file://qirf-setup.sh"
+FILES:${PN}  = "/opt/qcom/qirf-sdk/share/*"
+S = "${WORKDIR}"
+
+do_install(){
+    install -d ${D}/opt/qcom//qirf-sdk/share/
+    cp ${S}/qirf-setup.sh ${D}/opt/qcom/qirf-sdk/share/
+}
+
 # ROBOTICS_ARCH default with PACKAGE_ARCH, debain : aarch64 -> arm64
 # IMAGE_PKGTYPE : debian : deb , yocto default : ipk
 # Add the packages into qirf sdk
