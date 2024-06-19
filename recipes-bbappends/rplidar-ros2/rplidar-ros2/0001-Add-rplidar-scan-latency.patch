@@ -10,29 +10,101 @@ Subject: [PATCH] Add rplidar scan latency
 
 Signed-off-by: zhengjia zhu <quic_zhezhu@quicinc.com>
 ---
- src/rplidar_client.cpp | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ CMakeLists.txt               |  2 +-
+ launch/rplidar_a3_launch.py  |  2 +-
+ scripts/create_udev_rules.sh |  8 +++-----
+ scripts/delete_udev_rules.sh |  8 ++++----
+ src/rplidar_client.cpp       | 13 ++++---------
+ 5 files changed, 13 insertions(+), 20 deletions(-)
 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3a7ddef..7af8b04 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -60,7 +60,7 @@ ament_target_dependencies(rplidar_client
+ ################################################################################
+ # Install
+ ################################################################################
+-install(DIRECTORY launch rviz
++install(DIRECTORY launch rviz scripts
+   DESTINATION share/${PROJECT_NAME}
+ )
+ 
+diff --git a/launch/rplidar_a3_launch.py b/launch/rplidar_a3_launch.py
+index 0ad9d2e..53bea43 100644
+--- a/launch/rplidar_a3_launch.py
++++ b/launch/rplidar_a3_launch.py
+@@ -12,7 +12,7 @@ from launch_ros.actions import Node
+ 
+ def generate_launch_description():
+     channel_type =  LaunchConfiguration('channel_type', default='serial')
+-    serial_port = LaunchConfiguration('serial_port', default='/dev/ttyUSB0')
++    serial_port = LaunchConfiguration('serial_port', default='/dev/rplidar')
+     serial_baudrate = LaunchConfiguration('serial_baudrate', default='256000') #for A3 is 256000
+     frame_id = LaunchConfiguration('frame_id', default='laser')
+     inverted = LaunchConfiguration('inverted', default='false')
+diff --git a/scripts/create_udev_rules.sh b/scripts/create_udev_rules.sh
+index daed8a5..0534bf4 100644
+--- a/scripts/create_udev_rules.sh
++++ b/scripts/create_udev_rules.sh
+@@ -3,10 +3,8 @@
+ echo "remap the device serial port(ttyUSBX) to rplidar"
+ echo "rplidar usb connection as /dev/rplidar, check it using the command : ls -l /dev | grep ttyUSB"
+ echo "start copy rplidar.rules to /etc/udev/rules.d/"
+-source /usr/share/colcon_cd/function/colcon_cd.sh
+-colcon_cd rplidar_ros
+-sudo cp scripts/rplidar.rules  /etc/udev/rules.d
++cp rplidar.rules  /etc/udev/rules.d
+ echo -e "\nRestarting udev\n"
+-sudo systemctl restart udev
+-sudo udevadm control --reload && sudo udevadm trigger
++systemctl restart systemd-udevd
++udevadm control --reload && udevadm trigger
+ echo "finish"
+diff --git a/scripts/delete_udev_rules.sh b/scripts/delete_udev_rules.sh
+index 05c77f8..3a5f577 100644
+--- a/scripts/delete_udev_rules.sh
++++ b/scripts/delete_udev_rules.sh
+@@ -1,11 +1,11 @@
+ #!/bin/bash
+ 
+ echo "delete remap the device serial port(ttyUSBX) to  rplidar"
+-echo "sudo rm   /etc/udev/rules.d/rplidar.rules"
+-sudo rm   /etc/udev/rules.d/rplidar.rules
++echo "rm   /etc/udev/rules.d/rplidar.rules"
++rm   /etc/udev/rules.d/rplidar.rules
+ echo " "
+ echo "Restarting udev"
+ echo ""
+-sudo service udev reload
+-sudo service udev restart
++udevadm control --reload
++systemctl restart systemd-udevd
+ echo "finish  delete"
 diff --git a/src/rplidar_client.cpp b/src/rplidar_client.cpp
-index 6441939..4310cb2 100644
+index 6441939..4dc929e 100644
 --- a/src/rplidar_client.cpp
 +++ b/src/rplidar_client.cpp
-@@ -16,13 +16,11 @@
+@@ -15,15 +15,10 @@
+ #define RAD2DEG(x) ((x)*180./M_PI)
  
  static void scanCb(sensor_msgs::msg::LaserScan::SharedPtr scan) {
-   int count = scan->scan_time / scan->time_increment;
+-  int count = scan->scan_time / scan->time_increment;
 -  printf("[SLLIDAR INFO]: I heard a laser scan %s[%d]:\n", scan->header.frame_id.c_str(), count);
 -  printf("[SLLIDAR INFO]: angle_range : [%f, %f]\n", RAD2DEG(scan->angle_min),
 -         RAD2DEG(scan->angle_max));
- 
-   for (int i = 0; i < count; i++) {
+-
+-  for (int i = 0; i < count; i++) {
 -    float degree = RAD2DEG(scan->angle_min + scan->angle_increment * i);
 -    printf("[SLLIDAR INFO]: angle-distance : [%f, %f]\n", degree, scan->ranges[i]);
+-  }
 +    long start_time = (long)(scan->header.stamp.sec) * 1000000000 + (scan->header.stamp.nanosec);
 +    long sub_time = (rclcpp::Clock().now()).nanoseconds();
++
 +    printf("[%ld]: receive rplidar scan data latency: %ld ns\n", sub_time, sub_time - start_time);
-   }
  }
  
+ int main(int argc, char **argv) {
 -- 
-2.17.1
+2.34.1
+
