@@ -8,6 +8,8 @@ BSD-3-Clause-Clear;md5=3771d4920bd6cdb8cbdf1e8344489ee0"
 
 inherit cmake
 
+DEPENDS = "libqrc-udriver"
+
 PR = "r0"
 PV = "1.0"
 

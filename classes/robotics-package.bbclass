@@ -12,22 +12,29 @@ do_move_opt() {
         fi
     done
 }
-
 do_install[postfuncs] += "do_move_opt"
 
+# define the qirf-${PN} package to replace ${PN}
+# package all the file to qirf-${PN}
+# add provide for qirf-${PN} , keep ${PN} as provider too
+# add Rprovider qirf-${PN} , keep ${PN} as provider too
 PACKAGES = "qirf-${PN}"
-
 FILES:qirf-${PN} = "${pkg_dest}"
-
 PROVIDES += "qirf-${PN}"
-
 RPROVIDES:qirf-${PN} += "${PN}"
+
+RDEPNDS:qirf-${PN} = "${@get_runtime_depends('${PN}',d)}"
+
 ROS_EXEC_DEPENDS ?= " "
+EXEC_DEPENDS ?= " "
 
-RDEPENDS:qirf-${PN} = "${@bb.utils.contains('MACHINE', 'kalama', '', '${ROS_EXEC_DEPENDS}', d)}"
-
-do_package_qa[noexec] = "${@bb.utils.contains('MACHINE', 'kalama', "1", "0", d)}"
-
+RDEPENDS:qirf-${PN}:remove = "${@bb.utils.contains_any("UBUNTU_VERSION", "jammy focal bionic", '${ROS_EXEC_DEPENDS}', '', d)}"
+do_package_qa[noexec] = "${@bb.utils.contains_any("UBUNTU_VERSION", "jammy focal bionic", "1", "0", d)}"
 INSANE_SKIP:${PN} += "installed-vs-shipped"
 
-PACKAGEFUNCS:remove = "${@bb.utils.contains('MACHINE', 'kalama', 'package_do_shlibs', '', d)}"
+# while enable ubuntu target compilation ,stop the shlibs
+PACKAGEFUNCS:remove = "${@bb.utils.contains_any("UBUNTU_VERSION", "jammy focal bionic", "package_do_shlibs", " ", d)}"
+
+def get_runtime_depends(PN,d):
+    # Your code here
+    return d.getVar('RDEPENDS:'+PN, True)
