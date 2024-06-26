@@ -9,8 +9,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a4
 
 # local file part
 FILESPATH =+ "${WORKSPACE}/robotics/robotics-capacity:"
-SRC_URI = "file://qrb_resize_acceleration_lib"
-S = "${WORKDIR}/qrb_resize_acceleration_lib"
+SRC_URI = "file://qrb_image_resize_lib"
+S = "${WORKDIR}/qrb_image_resize_lib"
 
 # build time dependency
 DEPENDS = " \
