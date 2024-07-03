@@ -1,0 +1,948 @@
+#This patch file is from Qualcomm Innovation Center, Inc. and is provided under the following license:
+#
+#Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
+
+From 9cf1db7212be61b78e8cd3b612e5d33bd8326042 Mon Sep 17 00:00:00 2001
+From: jionzhao <quic_jionzhao@quicinc.com>
+Date: Fri, 9 Aug 2024 14:14:55 +0800
+Subject: [PATCH] add-gripper-moveit2-config-files
+
+Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
+---
+ .../rm_63_gripper_config/.setup_assistant     |  25 ++++
+ .../rm_63_gripper_config/CMakeLists.txt       |  11 ++
+ .../config/initial_positions.yaml             |  13 ++
+ .../config/joint_limits.yaml                  |  60 +++++++++
+ .../config/kinematics.yaml                    |  20 +++
+ .../rm_63_gripper_config/config/moveit.rviz   |  54 ++++++++
+ .../config/moveit_controllers.yaml            |  31 +++++
+ .../config/pilz_cartesian_limits.yaml         |   6 +
+ ..._63_gripper_description.ros2_control.xacro |  88 ++++++++++++
+ .../config/rml_63_gripper_description.srdf    | 108 +++++++++++++++
+ .../rml_63_gripper_description.urdf.xacro     |  19 +++
+ .../config/ros2_controllers.yaml              |  37 +++++
+ .../config/sensors_3d.yaml                    |  11 ++
+ .../launch/demo.launch.py                     |  10 ++
+ .../launch/move_group.launch.py               |  10 ++
+ .../launch/moveit_rviz.launch.py              |  10 ++
+ .../launch/real_moveit_demo.launch.py         | 126 ++++++++++++++++++
+ .../rm_63_gripper_config/launch/rsp.launch.py |  10 ++
+ .../launch/setup_assistant.launch.py          |  10 ++
+ .../launch/spawn_controllers.launch.py        |  10 ++
+ .../launch/static_virtual_joint_tfs.launch.py |  10 ++
+ .../launch/warehouse_db.launch.py             |  10 ++
+ .../rm_63_gripper_config/package.xml          |  52 ++++++++
+ 23 files changed, 741 insertions(+)
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/.setup_assistant
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/CMakeLists.txt
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/initial_positions.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/joint_limits.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/kinematics.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/moveit.rviz
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/moveit_controllers.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/pilz_cartesian_limits.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.ros2_control.xacro
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.srdf
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.urdf.xacro
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/ros2_controllers.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/move_group.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/moveit_rviz.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/real_moveit_demo.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/rsp.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/setup_assistant.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/spawn_controllers.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/static_virtual_joint_tfs.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/launch/warehouse_db.launch.py
+ create mode 100644 rm_moveit2_config/rm_63_gripper_config/package.xml
+
+diff --git a/rm_moveit2_config/rm_63_gripper_config/.setup_assistant b/rm_moveit2_config/rm_63_gripper_config/.setup_assistant
+new file mode 100644
+index 0000000..e706b5b
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/.setup_assistant
+@@ -0,0 +1,25 @@
++moveit_setup_assistant_config:
++  urdf:
++    package: rm_description
++    relative_path: urdf/rml_63_gripper.urdf
++  srdf:
++    relative_path: config/rml_63_gripper_description.srdf
++  package_settings:
++    author_name: yongyi zhou
++    author_email: 916333607@qq.com
++    generated_timestamp: 1719914408
++  control_xacro:
++    command:
++      - position
++    state:
++      - position
++      - velocity
++  modified_urdf:
++    xacros:
++      - control_xacro
++  control_xacro:
++    command:
++      - position
++    state:
++      - position
++      - velocity
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_gripper_config/CMakeLists.txt b/rm_moveit2_config/rm_63_gripper_config/CMakeLists.txt
+new file mode 100644
+index 0000000..0d4b7e1
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/CMakeLists.txt
+@@ -0,0 +1,11 @@
++cmake_minimum_required(VERSION 3.22)
++project(rm_63_gripper_config)
++
++find_package(ament_cmake REQUIRED)
++
++ament_package()
++
++install(DIRECTORY launch DESTINATION share/${PROJECT_NAME}
++  PATTERN "setup_assistant.launch" EXCLUDE)
++install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
++install(FILES .setup_assistant DESTINATION share/${PROJECT_NAME})
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/initial_positions.yaml b/rm_moveit2_config/rm_63_gripper_config/config/initial_positions.yaml
+new file mode 100644
+index 0000000..985ab01
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/initial_positions.yaml
+@@ -0,0 +1,13 @@
++# Default initial positions for rml_63_gripper_description's ros2_control fake system
++
++initial_positions:
++  Link01: 0
++  Link02: 0
++  Link11: 0
++  Link22: 0
++  joint1: 0
++  joint2: 0
++  joint3: 0
++  joint4: 0
++  joint5: 0
++  joint6: 0
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/joint_limits.yaml b/rm_moveit2_config/rm_63_gripper_config/config/joint_limits.yaml
+new file mode 100644
+index 0000000..9d74bfa
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/joint_limits.yaml
+@@ -0,0 +1,60 @@
++# joint_limits.yaml allows the dynamics properties specified in the URDF to be overwritten or augmented as needed
++
++# For beginners, we downscale velocity and acceleration limits.
++# You can always specify higher scaling factors (<= 1.0) in your motion requests.  # Increase the values below to 1.0 to always move at maximum speed.
++default_velocity_scaling_factor: 0.1
++default_acceleration_scaling_factor: 0.1
++
++# Specific joint properties can be changed with the keys [max_position, min_position, max_velocity, max_acceleration]
++# Joint limits can be turned off with [has_velocity_limits, has_acceleration_limits]
++joint_limits:
++  Link01:
++    has_velocity_limits: true
++    max_velocity: 3.1400000000000001
++    has_acceleration_limits: false
++    max_acceleration: 0
++  Link02:
++    has_velocity_limits: true
++    max_velocity: 3.1400000000000001
++    has_acceleration_limits: false
++    max_acceleration: 0
++  Link11:
++    has_velocity_limits: true
++    max_velocity: 3.1400000000000001
++    has_acceleration_limits: false
++    max_acceleration: 0
++  Link22:
++    has_velocity_limits: true
++    max_velocity: 3.1400000000000001
++    has_acceleration_limits: false
++    max_acceleration: 0
++  joint1:
++    has_velocity_limits: true
++    max_velocity: 3.1400000000000001
++    has_acceleration_limits: false
++    max_acceleration: 0
++  joint2:
++    has_velocity_limits: true
++    max_velocity: 3.1400000000000001
++    has_acceleration_limits: false
++    max_acceleration: 0
++  joint3:
++    has_velocity_limits: true
++    max_velocity: 3.9199999999999999
++    has_acceleration_limits: false
++    max_acceleration: 0
++  joint4:
++    has_velocity_limits: true
++    max_velocity: 3.9199999999999999
++    has_acceleration_limits: false
++    max_acceleration: 0
++  joint5:
++    has_velocity_limits: true
++    max_velocity: 3.9199999999999999
++    has_acceleration_limits: false
++    max_acceleration: 0
++  joint6:
++    has_velocity_limits: true
++    max_velocity: 3.9199999999999999
++    has_acceleration_limits: false
++    max_acceleration: 0
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/kinematics.yaml b/rm_moveit2_config/rm_63_gripper_config/config/kinematics.yaml
+new file mode 100644
+index 0000000..d60cd1a
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/kinematics.yaml
+@@ -0,0 +1,20 @@
++arm:
++  # kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
++  # kinematics_solver_search_resolution: 0.0050000000000000001
++  # kinematics_solver_timeout: 0.0050000000000000001
++  kinematics_solver: trac_ik_kinematics_plugin/TRAC_IKKinematicsPlugin
++  kinematics_solver_attempts: 3
++  solve_type: Distance
++  kinematics_solver_search_resolution: 0.0050000000000000001
++  kinematics_solver_timeout: 0.050000000000000001
++  # kinematics_solver: pick_ik/PickIkPlugin
++  # kinematics_solver_timeout: 0.05
++  # kinematics_solver_attempts: 3
++  # mode: global
++  # position_scale: 1.0
++  # rotation_scale: 0.5
++  # position_threshold: 0.001
++  # orientation_threshold: 0.01
++  # cost_threshold: 0.001
++  # minimal_displacement_weight: 0.0
++  # gd_step_size: 0.0001
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/moveit.rviz b/rm_moveit2_config/rm_63_gripper_config/config/moveit.rviz
+new file mode 100644
+index 0000000..0f28a83
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/moveit.rviz
+@@ -0,0 +1,54 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++Panels:
++  - Class: rviz_common/Displays
++    Name: Displays
++    Property Tree Widget:
++      Expanded:
++        - /MotionPlanning1
++  - Class: rviz_common/Help
++    Name: Help
++  - Class: rviz_common/Views
++    Name: Views
++Visualization Manager:
++  Displays:
++    - Class: rviz_default_plugins/Grid
++      Name: Grid
++      Value: true
++    - Class: moveit_rviz_plugin/MotionPlanning
++      Name: MotionPlanning
++      Planned Path:
++        Loop Animation: true
++        State Display Time: 0.05 s
++        Trajectory Topic: display_planned_path
++      Planning Scene Topic: monitored_planning_scene
++      Robot Description: robot_description
++      Scene Geometry:
++        Scene Alpha: 1
++      Scene Robot:
++        Robot Alpha: 0.5
++      Value: true
++  Global Options:
++    Fixed Frame: arm_base_link
++  Tools:
++    - Class: rviz_default_plugins/Interact
++    - Class: rviz_default_plugins/MoveCamera
++    - Class: rviz_default_plugins/Select
++  Value: true
++  Views:
++    Current:
++      Class: rviz_default_plugins/Orbit
++      Distance: 2.0
++      Focal Point:
++        X: -0.1
++        Y: 0.25
++        Z: 0.30
++      Name: Current View
++      Pitch: 0.5
++      Target Frame: arm_base_link
++      Yaw: -0.623
++Window Geometry:
++  Height: 975
++  QMainWindow State: 000000ff00000000fd0000000100000000000002b400000375fc0200000005fb00000044004d006f00740069006f006e0050006c0061006e006e0069006e00670020002d0020005400720061006a006500630074006f0072007900200053006c00690064006500720000000000ffffffff0000004100fffffffb000000100044006900730070006c006100790073010000003d00000123000000c900fffffffb0000001c004d006f00740069006f006e0050006c0061006e006e0069006e00670100000166000001910000018800fffffffb0000000800480065006c0070000000029a0000006e0000006e00fffffffb0000000a0056006900650077007301000002fd000000b5000000a400ffffff000001f60000037500000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
++  Width: 1200
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/moveit_controllers.yaml b/rm_moveit2_config/rm_63_gripper_config/config/moveit_controllers.yaml
+new file mode 100644
+index 0000000..dab1a6d
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/moveit_controllers.yaml
+@@ -0,0 +1,31 @@
++# MoveIt uses this configuration for controller management
++
++moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
++
++moveit_simple_controller_manager:
++  controller_names:
++    - rm_group_controller
++    - hand_controller
++
++  rm_group_controller:
++    type: FollowJointTrajectory
++    action_ns: follow_joint_trajectory
++    default: true
++    joints:
++      - joint1
++      - joint2
++      - joint3
++      - joint4
++      - joint5
++      - joint6
++    action_ns: follow_joint_trajectory
++    default: true
++  hand_controller:
++    type: GripperCommand
++    joints:
++      - Link01
++      - Link11
++      - Link02
++      - Link22
++    action_ns: gripper_cmd
++    default: true
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/pilz_cartesian_limits.yaml b/rm_moveit2_config/rm_63_gripper_config/config/pilz_cartesian_limits.yaml
+new file mode 100644
+index 0000000..b2997ca
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/pilz_cartesian_limits.yaml
+@@ -0,0 +1,6 @@
++# Limits for the Pilz planner
++cartesian_limits:
++  max_trans_vel: 1.0
++  max_trans_acc: 2.25
++  max_trans_dec: -5.0
++  max_rot_vel: 1.57
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.ros2_control.xacro b/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.ros2_control.xacro
+new file mode 100644
+index 0000000..ce06b5b
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.ros2_control.xacro
+@@ -0,0 +1,88 @@
++<?xml version="1.0"?>
++<!--
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++-->
++<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
++    <xacro:macro name="rml_63_gripper_description_ros2_control" params="name initial_positions_file">
++        <xacro:property name="initial_positions" value="${load_yaml(initial_positions_file)['initial_positions']}"/>
++
++        <ros2_control name="${name}" type="system">
++            <hardware>
++                <!-- By default, set up controllers for simulation. This won't work on real hardware -->
++                <plugin>mock_components/GenericSystem</plugin>
++            </hardware>
++            <joint name="joint1">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['joint1']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="joint2">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['joint2']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="joint3">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['joint3']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="joint4">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['joint4']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="joint5">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['joint5']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="joint6">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['joint6']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="Link01">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['Link01']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="Link11">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['Link11']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="Link02">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['Link02']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++            <joint name="Link22">
++                <command_interface name="position"/>
++                <state_interface name="position">
++                  <param name="initial_value">${initial_positions['Link22']}</param>
++                </state_interface>
++                <state_interface name="velocity"/>
++            </joint>
++
++        </ros2_control>
++    </xacro:macro>
++</robot>
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.srdf b/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.srdf
+new file mode 100644
+index 0000000..fb6ee93
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.srdf
+@@ -0,0 +1,108 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++-->
++<!--This does not replace URDF, and is not an extension of URDF.
++    This is a format for representing semantic information about the robot structure.
++    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
++-->
++<robot name="rml_63_gripper_description">
++    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
++    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
++    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
++    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
++    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
++    <group name="arm">
++        <joint name="virtual_joint"/>
++        <joint name="joint1"/>
++        <joint name="joint2"/>
++        <joint name="joint3"/>
++        <joint name="joint4"/>
++        <joint name="joint5"/>
++        <joint name="joint6"/>
++        <joint name="joint7"/>
++        <joint name="joint8"/>
++    </group>
++    <group name="hand">
++        <link name="Link00"/>
++        <link name="Link01"/>
++        <link name="Link11"/>
++        <link name="Link02"/>
++        <link name="Link22"/>
++    </group>
++    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
++    <group_state name="zero" group="arm">
++        <joint name="joint1" value="0"/>
++        <joint name="joint2" value="0"/>
++        <joint name="joint3" value="0"/>
++        <joint name="joint4" value="0"/>
++        <joint name="joint5" value="0"/>
++        <joint name="joint6" value="0"/>
++    </group_state>
++    <group_state name="forward" group="arm">
++        <joint name="joint1" value="0"/>
++        <joint name="joint2" value="-0.8409"/>
++        <joint name="joint3" value="1.2844"/>
++        <joint name="joint4" value="0"/>
++        <joint name="joint5" value="1.5959"/>
++        <joint name="joint6" value="0"/>
++    </group_state>
++    <group_state name="open" group="hand">
++        <joint name="Link01" value="0"/>
++        <joint name="Link02" value="0"/>
++        <joint name="Link11" value="0"/>
++        <joint name="Link22" value="0"/>
++    </group_state>
++    <group_state name="close" group="hand">
++        <joint name="Link01" value="0.8177"/>
++        <joint name="Link02" value="-0.7569"/>
++        <joint name="Link11" value="-0.8287"/>
++        <joint name="Link22" value="0.7901"/>
++    </group_state>
++    <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
++    <end_effector name="hand" parent_link="link8" group="hand"/>
++    <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
++    <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="arm_base_link"/>
++    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
++    <disable_collisions link1="Link00" link2="Link01" reason="Adjacent"/>
++    <disable_collisions link1="Link00" link2="Link02" reason="Adjacent"/>
++    <disable_collisions link1="Link00" link2="link3" reason="Never"/>
++    <disable_collisions link1="Link00" link2="link5" reason="Never"/>
++    <disable_collisions link1="Link00" link2="link6" reason="Default"/>
++    <disable_collisions link1="Link00" link2="link7" reason="Adjacent"/>
++    <disable_collisions link1="Link01" link2="Link02" reason="Never"/>
++    <disable_collisions link1="Link01" link2="Link11" reason="Adjacent"/>
++    <disable_collisions link1="Link01" link2="link3" reason="Never"/>
++    <disable_collisions link1="Link01" link2="link5" reason="Never"/>
++    <disable_collisions link1="Link01" link2="link6" reason="Never"/>
++    <disable_collisions link1="Link01" link2="link7" reason="Never"/>
++    <disable_collisions link1="Link02" link2="Link22" reason="Adjacent"/>
++    <disable_collisions link1="Link02" link2="link3" reason="Never"/>
++    <disable_collisions link1="Link02" link2="link5" reason="Never"/>
++    <disable_collisions link1="Link02" link2="link6" reason="Never"/>
++    <disable_collisions link1="Link02" link2="link7" reason="Never"/>
++    <disable_collisions link1="Link11" link2="link3" reason="Never"/>
++    <disable_collisions link1="Link11" link2="link5" reason="Never"/>
++    <disable_collisions link1="Link11" link2="link6" reason="Never"/>
++    <disable_collisions link1="Link11" link2="link7" reason="Never"/>
++    <disable_collisions link1="Link22" link2="link3" reason="Never"/>
++    <disable_collisions link1="Link22" link2="link5" reason="Never"/>
++    <disable_collisions link1="Link22" link2="link6" reason="Never"/>
++    <disable_collisions link1="Link22" link2="link7" reason="Never"/>
++    <disable_collisions link1="arm_base_link" link2="link1" reason="Adjacent"/>
++    <disable_collisions link1="arm_base_link" link2="link2" reason="Never"/>
++    <disable_collisions link1="arm_base_link" link2="link3" reason="Never"/>
++    <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
++    <disable_collisions link1="link1" link2="link3" reason="Never"/>
++    <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
++    <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
++    <disable_collisions link1="link3" link2="link5" reason="Never"/>
++    <disable_collisions link1="link3" link2="link6" reason="Never"/>
++    <disable_collisions link1="link3" link2="link7" reason="Never"/>
++    <disable_collisions link1="link4" link2="link5" reason="Adjacent"/>
++    <disable_collisions link1="link4" link2="link6" reason="Never"/>
++    <disable_collisions link1="link5" link2="link6" reason="Adjacent"/>
++    <disable_collisions link1="link5" link2="link7" reason="Never"/>
++    <disable_collisions link1="link6" link2="link7" reason="Adjacent"/>
++</robot>
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.urdf.xacro b/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.urdf.xacro
+new file mode 100644
+index 0000000..0543b43
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/rml_63_gripper_description.urdf.xacro
+@@ -0,0 +1,19 @@
++
++<?xml version="1.0"?>
++<!--
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++-->
++<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rml_63_gripper_description">
++    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
++
++    <!-- Import rml_63_gripper_description urdf file -->
++    <xacro:include filename="$(find rm_description)/urdf/rml_63_gripper.urdf" />
++
++    <!-- Import control_xacro -->
++    <xacro:include filename="rml_63_gripper_description.ros2_control.xacro" />
++
++
++    <xacro:rml_63_gripper_description_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
++
++</robot>
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/ros2_controllers.yaml b/rm_moveit2_config/rm_63_gripper_config/config/ros2_controllers.yaml
+new file mode 100644
+index 0000000..fe0aecc
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/ros2_controllers.yaml
+@@ -0,0 +1,37 @@
++# This config file is used by ros2_control
++controller_manager:
++  ros__parameters:
++    update_rate: 100  # Hz
++
++    rm_group_controller:
++      type: joint_trajectory_controller/JointTrajectoryController
++
++
++    hand_controller:
++      type: position_controllers/GripperActionController
++
++
++    joint_state_broadcaster:
++      type: joint_state_broadcaster/JointStateBroadcaster
++
++rm_group_controller:
++  ros__parameters:
++    joints:
++      - joint1
++      - joint2
++      - joint3
++      - joint4
++      - joint5
++      - joint6
++    command_interfaces:
++      - position
++    state_interfaces:
++      - position
++      - velocity
++hand_controller:
++  ros__parameters:
++    joints:
++      - Link01
++      - Link11
++      - Link02
++      - Link22
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml b/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
+new file mode 100644
+index 0000000..38b7dd8
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
+@@ -0,0 +1,11 @@
++sensors:
++  - default_sensor
++default_sensor:
++  filtered_cloud_topic: filtered_cloud
++  max_range: 5.0
++  max_update_rate: 1.0
++  padding_offset: 0.1
++  padding_scale: 1.0
++  point_cloud_topic: /arm_camera/depth/color/points
++  point_subsample: 1
++  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py
+new file mode 100644
+index 0000000..9dab7ea
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_demo_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_demo_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/move_group.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/move_group.launch.py
+new file mode 100644
+index 0000000..c3fbb37
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/move_group.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_move_group_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_move_group_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/moveit_rviz.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/moveit_rviz.launch.py
+new file mode 100644
+index 0000000..446bfdf
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/moveit_rviz.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_moveit_rviz_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_moveit_rviz_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/real_moveit_demo.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/real_moveit_demo.launch.py
+new file mode 100644
+index 0000000..1e323fc
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/real_moveit_demo.launch.py
+@@ -0,0 +1,126 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_moveit_rviz_launch
++
++from launch import LaunchDescription
++from launch.actions import (
++    DeclareLaunchArgument,
++    IncludeLaunchDescription,
++)
++from moveit_configs_utils.launch_utils import (
++    add_debuggable_node,
++    DeclareBooleanLaunchArg,
++)
++from launch.substitutions import LaunchConfiguration
++from launch_ros.parameter_descriptions import ParameterValue
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs() 
++
++    ld = LaunchDescription()
++
++    # 启动move_group
++    my_generate_move_group_launch(ld, moveit_config)
++    # 启动rviz
++    my_generate_moveit_rviz_launch(ld, moveit_config)
++
++    # generate_rsp_launch(ld, moveit_config)
++
++    return ld
++
++
++def my_generate_move_group_launch(ld, moveit_config):
++
++    ld.add_action(DeclareBooleanLaunchArg("debug", default_value=False))
++    ld.add_action(
++        DeclareBooleanLaunchArg("allow_trajectory_execution", default_value=True)
++    )
++    ld.add_action(
++        DeclareBooleanLaunchArg("publish_monitored_planning_scene", default_value=True)
++    )
++    # load non-default MoveGroup capabilities (space separated)
++    ld.add_action(DeclareLaunchArgument("capabilities", default_value=""))
++    # inhibit these default MoveGroup capabilities (space separated)
++    ld.add_action(DeclareLaunchArgument("disable_capabilities", default_value=""))
++
++    # do not copy dynamics information from /joint_states to internal robot monitoring
++    # default to false, because almost nothing in move_group relies on this information
++    ld.add_action(DeclareBooleanLaunchArg("monitor_dynamics", default_value=False))
++
++    should_publish = LaunchConfiguration("publish_monitored_planning_scene")
++
++    move_group_configuration = {
++        "publish_robot_description_semantic": True,
++        "allow_trajectory_execution": LaunchConfiguration("allow_trajectory_execution"),
++        # Note: Wrapping the following values is necessary so that the parameter value can be the empty string
++        "capabilities": ParameterValue(
++            LaunchConfiguration("capabilities"), value_type=str
++        ),
++        "disable_capabilities": ParameterValue(
++            LaunchConfiguration("disable_capabilities"), value_type=str
++        ),
++        # Publish the planning scene of the physical robot so that rviz plugin can know actual robot
++        "publish_planning_scene": should_publish,
++        "publish_geometry_updates": should_publish,
++        "publish_state_updates": should_publish,
++        "publish_transforms_updates": should_publish,
++        "monitor_dynamics": False,
++    }
++
++    trajectory_execution = {
++        "moveit_manage_controllers": False,
++        "trajectory_execution.allowed_execution_duration_scaling": 1.2,
++        "trajectory_execution.allowed_goal_duration_margin": 0.5,
++        "trajectory_execution.allowed_start_tolerance": 0.15,
++    }
++
++    move_group_params = [
++        moveit_config.to_dict(),
++        move_group_configuration,
++        trajectory_execution,
++    ]
++
++    add_debuggable_node(
++        ld,
++        package="moveit_ros_move_group",
++        executable="move_group",
++        commands_file=str(moveit_config.package_path / "launch" / "gdb_settings.gdb"),
++        output="screen",
++        parameters=move_group_params,
++        extra_debug_args=["--debug"],
++        # Set the display variable, in case OpenGL code is used internally
++        additional_env={"DISPLAY": ":0"},
++    )
++    return ld
++
++def my_generate_moveit_rviz_launch(ld, moveit_config):
++    """Launch file for rviz"""
++
++    ld.add_action(DeclareBooleanLaunchArg("debug", default_value=False))
++    ld.add_action(
++        DeclareLaunchArgument(
++            "rviz_config",
++            default_value=str(moveit_config.package_path / "config/moveit.rviz"),
++        )
++    )
++
++    rviz_parameters = [
++        moveit_config.planning_pipelines,
++        moveit_config.robot_description_kinematics,
++    ]
++
++    add_debuggable_node(
++        ld,
++        package="rviz2",
++        executable="rviz2",
++        output="log",
++        respawn=False,
++        arguments=["-d", LaunchConfiguration("rviz_config")],
++        parameters=rviz_parameters,
++    )
++
++    return ld
++
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/rsp.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/rsp.launch.py
+new file mode 100644
+index 0000000..41d5d99
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/rsp.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_rsp_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_rsp_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/setup_assistant.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/setup_assistant.launch.py
+new file mode 100644
+index 0000000..efd95dd
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/setup_assistant.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_setup_assistant_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_setup_assistant_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/spawn_controllers.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/spawn_controllers.launch.py
+new file mode 100644
+index 0000000..4c27164
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/spawn_controllers.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_spawn_controllers_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_spawn_controllers_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/static_virtual_joint_tfs.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/static_virtual_joint_tfs.launch.py
+new file mode 100644
+index 0000000..7c13a31
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/static_virtual_joint_tfs.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_static_virtual_joint_tfs_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_static_virtual_joint_tfs_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/warehouse_db.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/warehouse_db.launch.py
+new file mode 100644
+index 0000000..537a8e8
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/launch/warehouse_db.launch.py
+@@ -0,0 +1,10 @@
++# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++# SPDX-License-Identifier: BSD-3-Clause-Clear
++
++from moveit_configs_utils import MoveItConfigsBuilder
++from moveit_configs_utils.launches import generate_warehouse_db_launch
++
++
++def generate_launch_description():
++    moveit_config = MoveItConfigsBuilder("rml_63_gripper_description", package_name="rm_63_gripper_config").to_moveit_configs()
++    return generate_warehouse_db_launch(moveit_config)
+diff --git a/rm_moveit2_config/rm_63_gripper_config/package.xml b/rm_moveit2_config/rm_63_gripper_config/package.xml
+new file mode 100644
+index 0000000..08b85fc
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_gripper_config/package.xml
+@@ -0,0 +1,52 @@
++<?xml version="1.0"?>
++<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
++<package format="3">
++  <name>rm_63_gripper_config</name>
++  <version>0.3.0</version>
++  <description>
++     An automatically generated package with all the configuration and launch files for using the rml_63_gripper_description with the MoveIt Motion Planning Framework
++  </description>
++  <maintainer email="quic_jionzhao@quicinc.com">Jiong Zhao</maintainer>
++
++  <license>BSD-3-Clause-Clear</license>
++
++  <url type="website">http://moveit.ros.org/</url>
++  <url type="bugtracker">https://github.com/ros-planning/moveit2/issues</url>
++  <url type="repository">https://github.com/ros-planning/moveit2</url>
++
++  <author email="quic_jionzhao@quicinc.com">Jiong Zhao</author>
++
++  <buildtool_depend>ament_cmake</buildtool_depend>
++
++  <exec_depend>moveit_ros_move_group</exec_depend>
++  <exec_depend>moveit_kinematics</exec_depend>
++  <exec_depend>moveit_planners</exec_depend>
++  <exec_depend>moveit_simple_controller_manager</exec_depend>
++  <exec_depend>joint_state_publisher</exec_depend>
++  <exec_depend>joint_state_publisher_gui</exec_depend>
++  <exec_depend>tf2_ros</exec_depend>
++  <exec_depend>xacro</exec_depend>
++  <!-- The next 2 packages are required for the gazebo simulation.
++       We don't include them by default to prevent installing gazebo and all its dependencies. -->
++  <!-- <exec_depend>joint_trajectory_controller</exec_depend> -->
++  <!-- <exec_depend>gazebo_ros_control</exec_depend> -->
++  <exec_depend>controller_manager</exec_depend>
++  <exec_depend>moveit_configs_utils</exec_depend>
++  <exec_depend>moveit_ros_move_group</exec_depend>
++  <exec_depend>moveit_ros_visualization</exec_depend>
++  <exec_depend>moveit_ros_warehouse</exec_depend>
++  <exec_depend>moveit_setup_assistant</exec_depend>
++  <exec_depend>rm_description</exec_depend>
++  <exec_depend>robot_state_publisher</exec_depend>
++  <exec_depend>rviz2</exec_depend>
++  <exec_depend>rviz_common</exec_depend>
++  <exec_depend>rviz_default_plugins</exec_depend>
++  <exec_depend>tf2_ros</exec_depend>
++  <exec_depend>warehouse_ros_mongo</exec_depend>
++  <exec_depend>xacro</exec_depend>
++
++
++  <export>
++      <build_type>ament_cmake</build_type>
++  </export>
++</package>
+-- 
+2.34.1
+
