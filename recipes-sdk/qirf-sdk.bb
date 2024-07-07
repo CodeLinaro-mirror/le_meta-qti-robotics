@@ -41,6 +41,8 @@ PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-nuttx_1.0-r0_$
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-mcb-flash_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-qrb-ros-camera_0.1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
 PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-dmabuf-transport_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-lib-mem-dmabuf_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-transport_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
 
 # Add the runtime dependence for qirf sdk
 RDEPENDS:qirf-sdk = "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-librealsense2', "", d)}"
@@ -62,6 +64,8 @@ RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-nuttx'
 RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-mcb-flash', "", d)}"
 RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-qrb-ros-camera', "", d)}"
 RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-dmabuf-transport', "", d)}"
+RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-lib-mem-dmabuf', "", d)}"
+RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-transport', "", d)}"
 
 # Add the dependence for generate sdk
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'librealsense2:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
@@ -82,3 +86,5 @@ do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalam
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'sensor-client:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qrb-ros-camera:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
 do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'dmabuf-transport:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
+do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'lib-mem-dmabuf:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
+do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qrb-ros-transport:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
