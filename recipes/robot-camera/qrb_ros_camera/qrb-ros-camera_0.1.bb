@@ -5,13 +5,14 @@ LICENSE  = "BSD-3-Clause-Clear"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 FILESPATH =+ "${WORKSPACE}/robotics/robotics-capacity/robot-camera:"
-SRC_URI   =  "file://qrb_ros_camera/"
-S         =  "${WORKDIR}/qrb_ros_camera/"
+SRC_URI   =  "file://qrb_ros_camera"
+S         =  "${WORKDIR}/qrb_ros_camera"
 
 # Dependencies
 CAMERA_ROS2_NODE_DEPENDS = " \
     qmmf-sdk \
-    dmabuf-transport \
+    lib-mem-dmabuf \
+    qrb-ros-transport \
 "
 
 ROS_BUILD_DEPENDS = " \
@@ -29,14 +30,13 @@ ROS_BUILDTOOL_DEPENDS = " \
     ament-cmake-auto-native \
 "
 
-DEPENDS = "${CAMERA_ROS2_NODE_DEPENDS} ${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
-
 ROS_EXEC_DEPENDS = " \
     rclcpp \
     rclcpp-components \
     sensor-msgs \
     qmmf-sdk \
-    dmabuf-transport \
+    lib-mem-dmabuf \
+    qrb-ros-transport \
 "
 ROS_TEST_DEPENDS = " \
     ament-lint-auto \
@@ -59,12 +59,10 @@ ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 DEPENDS = "${CAMERA_ROS2_NODE_DEPENDS} ${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS} ${ROS_TEST_DEPENDS}"
 
-EXTRA_OECMAKE  += "-DSYSROOT_INCDIR=${RECIPE_SYSROOT}/usr/include"
-EXTRA_OECMAKE  += "-DSYSROOT_LIBDIR=${RECIPE_SYSROOT}/usr/lib"
-
 ROS_BUILD_TYPE = "ament_cmake"
 inherit ros_${ROS_BUILD_TYPE}
 
 inherit robotics-package
 
-RDEPENDS:qirf-${PN} += "dmabuf-transport"
+RDEPENDS:${PN} += "lib-mem-dmabuf"
+RDEPENDS:${PN} += "qrb-ros-transport"
