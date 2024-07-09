@@ -46,6 +46,8 @@ FUNCTION:append:kalama = " \
     qirf-mcb-flash \
     qirf-lib-mem-dmabuf \
     qirf-qrb-ros-transport \
+    qirf-qrb-image-resize-lib \
+    qirf-qrb-ros-image-resize \
 "
 
 FCUNTION:append:qcm6490 = " \
