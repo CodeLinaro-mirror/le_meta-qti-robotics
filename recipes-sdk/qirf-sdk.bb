@@ -48,6 +48,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-transport \
     qirf-qrb-image-resize-lib \
     qirf-qrb-ros-image-resize \
+    qirf-qrb-colorspace-convert-lib \
+    qirf-qrb-ros-colorspace-convert \
 "
 
 FCUNTION:append:qcm6490 = " \
