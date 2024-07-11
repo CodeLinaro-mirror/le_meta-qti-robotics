@@ -25,7 +25,7 @@ do_generate_robotics_sdk[cleandirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_
 do_generate_robotics_sdk[stamp-extra-info] = "${MACHINE_ARCH}"
 do_generate_robotics_sdk[depends] = "${@depends_funcs(d)}"
 
-PKG_LIST += "${@pkg_list(d)}"
+PKG_LISTS += "${@pkg_list(d)}"
 
 def pkg_list(d):
     recipe_name = d.getVar("PN")
