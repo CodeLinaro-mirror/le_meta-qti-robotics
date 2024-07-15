@@ -53,6 +53,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-system-monitor \
     qirf-qrb-offline-jpeg-lib \
     qirf-qrb-ros-compressed-image-transport \
+    qirf-cartographer \
+    qirf-cartographer-ros-msgs \
+    qirf-cartographer-ros \
 "
 
 FCUNTION:append:qcm6490 = " \

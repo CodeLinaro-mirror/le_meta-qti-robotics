@@ -47,7 +47,7 @@ ROS_EXPORT_DEPENDS = " \
 
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 
-ROS_EXEC_DEPENDS = " \
+NON_ROS_EXEC_DEPENDS = " \
     abseil-cpp \
     boost \
     cairo \
@@ -57,7 +57,6 @@ ROS_EXEC_DEPENDS = " \
     libeigen \
     lua \
     protobuf \
-    protobuf-native \
 "
 
 # Currently informational only -- see http://www.ros.org/reps/rep-0149.html#dependency-tags.
@@ -68,7 +67,7 @@ DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 # don't) so that they're guaranteed to have been staged should this package appear in another's DEPENDS.
 DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
-RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
+RDEPENDS:${PN} += "${NON_ROS_EXEC_DEPENDS}"
 
 FILESPATH =+ "${WORKSPACE}/external:"
 SRC_URI = "file://cartographer/"

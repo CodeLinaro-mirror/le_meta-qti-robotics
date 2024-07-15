@@ -75,18 +75,11 @@ ROS_EXPORT_DEPENDS = " \
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 
 ROS_EXEC_DEPENDS = " \
-    abseil-cpp \
     builtin-interfaces \
-    cartographer \
     cartographer-ros-msgs \
     geometry-msgs \
-    gflags \
-    glog \
     launch \
-    libeigen \
     nav-msgs \
-    pcl \
-    pcl-conversions \
     rclcpp \
     robot-state-publisher \
     rosbag2-cpp \
@@ -101,15 +94,22 @@ ROS_EXEC_DEPENDS = " \
     visualization-msgs \
 "
 
-# Currently informational only -- see http://www.ros.org/reps/rep-0149.html#dependency-tags.
-ROS_TEST_DEPENDS = ""
+NON_ROS_EXEC_DEPENDS = " \
+    abseil-cpp \
+    cartographer \
+    gflags \
+    glog \
+    libeigen \
+    pcl \
+    pcl-conversions \
+"
 
 DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 # Bitbake doesn't support the "export" concept, so build them as if we needed them to build this package (even though we actually
 # don't) so that they're guaranteed to have been staged should this package appear in another's DEPENDS.
 DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
-RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
+RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS} ${NON_ROS_EXEC_DEPENDS}"
 
 FILESPATH =+ "${WORKSPACE}/external/cartographer_ros:"
 SRC_URI = "file://cartographer_ros/"
@@ -118,3 +118,8 @@ S = "${WORKDIR}/cartographer_ros/"
 ROS_BUILD_TYPE = "ament_cmake"
 
 inherit ros_${ROS_BUILD_TYPE} robotics-package
+
+do_install:append() {
+   install -d "${D}/${pkg_dest}/${datadir}/${ROS_CN}/configuration_files/"
+   install -m 0644 ${WORKSPACE}/external/cartographer/configuration_files/* -D ${D}/${pkg_dest}/${datadir}/${ROS_CN}/configuration_files/
+}
