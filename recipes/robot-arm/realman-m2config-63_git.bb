@@ -53,9 +53,11 @@ DEPENDS += " \
     ${ROS_BUILDTOOL_DEPENDS} \
 "
 
-RDEPENDS:${PN} += " \
-    ament-cmake-native \
-    ament-cmake \
+ROS_EXEC_DEPENDS = " \
+"
+
+RDEPENDS:${PN} = " \
+    ${ROS_EXEC_DEPENDS} \
 "
 
 inherit ros_${ROS_BUILD_TYPE}

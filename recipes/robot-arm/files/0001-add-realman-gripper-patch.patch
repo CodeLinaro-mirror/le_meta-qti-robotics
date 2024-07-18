@@ -5,14 +5,14 @@
 #SPDX-License-Identifier: BSD-3-Clause-Clear
 #####################################################################################################
 
-From 5a66e9c825050015db8d38c90e98fe253c7d9ea4 Mon Sep 17 00:00:00 2001
+From 754d24ff0b3635f3c6e349493cbdfd409fec0700 Mon Sep 17 00:00:00 2001
 From: jionzhao <quic_jionzhao@quicinc.com>
-Date: Thu, 4 Jul 2024 19:23:22 +0800
+Date: Tue, 16 Jul 2024 19:36:05 +0800
 Subject: [PATCH 1/2] add-realman-gripper-patch
 
 Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
 ---
- .../launch/rm_63_gripper_bringup.launch.py    |  52 ++
+ .../launch/rm_63_gripper_bringup.launch.py    |  64 ++
  rm_control/include/rm_control.h               |   8 +
  rm_control/src/rm_control.cpp                 |  45 ++
  .../launch/rm_63_gripper_display.launch.py    |  43 ++
@@ -20,7 +20,7 @@ Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
  rm_driver/src/rm_driver.cpp                   |   8 +-
  .../rm_63_config/config/sensors_3d.yaml       |  14 +
  .../launch/gazebo_moveit_demo.launch.py       |   6 +-
- 8 files changed, 777 insertions(+), 3 deletions(-)
+ 8 files changed, 789 insertions(+), 3 deletions(-)
  create mode 100644 rm_bringup/launch/rm_63_gripper_bringup.launch.py
  create mode 100644 rm_description/launch/rm_63_gripper_display.launch.py
  create mode 100644 rm_description/urdf/rml_63_gripper.urdf
@@ -28,10 +28,10 @@ Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
 
 diff --git a/rm_bringup/launch/rm_63_gripper_bringup.launch.py b/rm_bringup/launch/rm_63_gripper_bringup.launch.py
 new file mode 100644
-index 0000000..43dd363
+index 0000000..0cc440a
 --- /dev/null
 +++ b/rm_bringup/launch/rm_63_gripper_bringup.launch.py
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,64 @@
 +##########################################################################
 +#Copyright 2024 realman-robotics
 +#
@@ -78,11 +78,23 @@ index 0000000..43dd363
 +            PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(('rm_63_gripper_config')),'launch', 'real_moveit_demo.launch.py'))
 +    )
 +
++    
++
 +    return LaunchDescription([
 +    rm_63_gripper_driver,
 +    rm_63_gripper_description,
 +    rm_63_gripper_control,
-+    rm_63_gripper_moveit_config
++    rm_63_gripper_moveit_config,
++    Node(
++        package='tf2_ros',
++        executable='static_transform_publisher',
++        arguments = ['-0.097', '0.040', '0.035', '0', '0', '-0.7071', '0.7071', 'link6', 'fixed_arm_camera_link']
++    ),
++    Node(
++        package='tf2_ros',
++        executable='static_transform_publisher',
++        arguments = ['-0.097', '0.015', '0.035', '0', '-0.7071', '0', '0.7071', 'link6', 'arm_camera_link']
++    )
 +    ])
 \ No newline at end of file
 diff --git a/rm_control/include/rm_control.h b/rm_control/include/rm_control.h
@@ -919,5 +931,5 @@ index c0ab696..7b079c8 100644
          moveit_config.planning_pipelines,
          moveit_config.robot_description_kinematics,
 -- 
-2.25.1
+2.34.1
 
