@@ -50,6 +50,7 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-image-resize \
     qirf-qrb-colorspace-convert-lib \
     qirf-qrb-ros-colorspace-convert \
+    qirf-qrb-ros-system-monitor \
 "
 
 FCUNTION:append:qcm6490 = " \
