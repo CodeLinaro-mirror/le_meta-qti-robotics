@@ -45,6 +45,12 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-robot-base-keyboard \
     qirf-qrb-ros-robot-base-urdf \
     qirf-nuttx \
+    qirf-realman-bringup \
+    qirf-realman-desc \
+    qirf-realman-interface \
+    qirf-realman-control \
+    qirf-realman-driver \
+    qirf-realman-m2config-63 \
     qirf-mcb-flash \
     qirf-lib-mem-dmabuf \
     qirf-qrb-ros-transport \
