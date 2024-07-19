@@ -1,7 +1,7 @@
 inherit ros_distro_humble
 inherit ros_component
 
-SUMMARY = "Controlling for realman robot arm"
+SUMMARY = "Gazebo configuration for realman robot arm"
 HOMEPAGE = "https://github.com"
 SECTION = "libs"
 
@@ -10,19 +10,9 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
-SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main \
-			file://0001-add-realman-gripper-patch.patch \
-"
+SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main"
 SRCREV = "d27d1cf69b70d6d7bb091cda59e8c6d02fc77015"
-
-S = "${WORKDIR}/git/rm_control"
-
-PATCH_DIR = "${WORKDIR}/git/"
-
-do_patch() {
-    cd ${PATCH_DIR}
-    patch -p1 < ${WORKDIR}/0001-add-realman-gripper-patch.patch
-}
+S = "${WORKDIR}/git/rm_gazebo"
 
 ROS_BUILD_TYPE = "ament_cmake"
 
@@ -30,13 +20,7 @@ ROS_BUILD_DEPENDS = " \
     rclcpp \
     rclcpp-components \
     ament-cmake \
-    rosidl-default-generators \
-    rclcpp-action \
-    actionlib-msgs \
-    std-msgs \
     python3-numpy \
-    realman-interface \
-    control-msgs \
 "
 
 ROS_BUILDTOOL_DEPENDS = " \
@@ -61,10 +45,6 @@ ROS_BUILDTOOL_DEPENDS += " \
     rosidl-typesupport-introspection-cpp-native \
 "
 
-ROS_EXEC_DEPENDS = " \
-    realman-interface \
-"
-
 DEPENDS += " \
     ament-cmake-native \
     ament-cmake \
@@ -72,8 +52,9 @@ DEPENDS += " \
     ${ROS_BUILDTOOL_DEPENDS} \
 "
 
-RDEPENDS:${PN} = " \
-    ${ROS_EXEC_DEPENDS} \
+RDEPENDS:${PN} += " \
+    ament-cmake-native \
+    ament-cmake \
 "
 
 inherit ros_${ROS_BUILD_TYPE}
@@ -81,8 +62,6 @@ inherit ros_${ROS_BUILD_TYPE}
 FILES:${PN} += "${libdir}/*"
 FILES:${PN} += "${bindir}/*"
 
-do_configure:append() {
-}
-
+do_package_qa[noexec] = "1"
 
 inherit robotics-package

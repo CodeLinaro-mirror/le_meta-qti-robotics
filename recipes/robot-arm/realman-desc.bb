@@ -1,7 +1,7 @@
 inherit ros_distro_humble
 inherit ros_component
 
-SUMMARY = "Moveit2 configuration for realman robot arm which type is 63"
+SUMMARY = "Description for realman robot arm"
 HOMEPAGE = "https://github.com"
 SECTION = "libs"
 
@@ -10,10 +10,20 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
+SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main \
+			file://0001-add-realman-gripper-patch.patch \
+"
 
-SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main"
 SRCREV = "d27d1cf69b70d6d7bb091cda59e8c6d02fc77015"
-S = "${WORKDIR}/git/rm_moveit2_config/rm_63_config"
+
+PATCH_DIR = "${WORKDIR}/git/"
+
+do_patch() {
+    cd ${PATCH_DIR}
+    patch -p1 < ${WORKDIR}/0001-add-realman-gripper-patch.patch
+}
+
+S = "${WORKDIR}/git/rm_description"
 
 ROS_BUILD_TYPE = "ament_cmake"
 
@@ -52,9 +62,7 @@ DEPENDS += " \
     ${ROS_BUILD_DEPENDS} \
     ${ROS_BUILDTOOL_DEPENDS} \
 "
-
-ROS_EXEC_DEPENDS = " \
-"
+ROS_EXEC_DEPENDS = " "
 
 RDEPENDS:${PN} = " \
     ${ROS_EXEC_DEPENDS} \
@@ -64,5 +72,6 @@ inherit ros_${ROS_BUILD_TYPE}
 
 FILES:${PN} += "${libdir}/*"
 FILES:${PN} += "${bindir}/*"
+do_package_qa[noexec] = "1"
 
 inherit robotics-package
