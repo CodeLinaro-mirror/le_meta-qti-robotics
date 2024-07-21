@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a4
 
 FILESPATH =+ "${WORKSPACE}/robotics/robotics-capacity:"
 SRC_URI  = "file://qrb_offline_jpeg_lib/"
-S = "${WORKDIR}/qrb-offline-jpeg-lib"
+S = "${WORKDIR}/qrb_offline_jpeg_lib"
 
 DEPENDS = " \
     qmmf-sdk \
