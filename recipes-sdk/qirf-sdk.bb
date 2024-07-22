@@ -51,6 +51,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-colorspace-convert-lib \
     qirf-qrb-ros-colorspace-convert \
     qirf-qrb-ros-system-monitor \
+    qirf-qrb-offline-jpeg-lib \
+    qirf-qrb-ros-compressed-image-transport \
 "
 
 FCUNTION:append:qcm6490 = " \
