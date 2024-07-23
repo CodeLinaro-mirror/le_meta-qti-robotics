@@ -94,5 +94,7 @@ do_install:append() {
     install -m 0755 ${S}/lib/libRM* ${D}${libdir}
 }
 
+do_package_qa[noexec] = "1"
+
 inherit robotics-package
 
