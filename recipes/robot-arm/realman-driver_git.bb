@@ -11,9 +11,20 @@ ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
 
-SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main \
+		file://0001-add-realman-gripper-patch.patch \
+"
+
 SRCREV = "d27d1cf69b70d6d7bb091cda59e8c6d02fc77015"
 S = "${WORKDIR}/git/rm_driver"
+
+PATCH_DIR = "${WORKDIR}/git/"
+
+do_patch() {
+    cd ${PATCH_DIR}
+    patch -p1 < ${WORKDIR}/0001-add-realman-gripper-patch.patch
+}
+
 
 ROS_BUILD_TYPE = "ament_cmake"
 
@@ -63,10 +74,8 @@ DEPENDS += " \
     ${ROS_BUILDTOOL_DEPENDS} \
 "
 
-RDEPENDS:${PN} += " \
-    ament-cmake-native \
-    ament-cmake \
-    ${ROS_EXEC_DEPENDS} \
+RDEPENDS:${PN} = " \
+    realman-interface \
 "
 
 inherit ros_${ROS_BUILD_TYPE}
@@ -86,3 +95,4 @@ do_install:append() {
 }
 
 inherit robotics-package
+

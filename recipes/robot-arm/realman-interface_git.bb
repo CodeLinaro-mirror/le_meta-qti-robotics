@@ -1,5 +1,6 @@
 inherit ros_distro_humble
 inherit ros_component
+inherit robotics-package
 
 SUMMARY = "Interface for realman robot arm"
 HOMEPAGE = "https://github.com"
@@ -32,7 +33,13 @@ ROS_BUILD_DEPENDS = " \
 ROS_BUILDTOOL_DEPENDS = " \
     ament-cmake-auto-native \
     ament-cmake-ros-native \
-    rosidl-adapter-native \
+    rosidl-generator-py-native \
+    rosidl-generator-c-native \
+    rosidl-generator-cpp-native \
+    rosidl-typesupport-cpp-native \
+    rosidl-typesupport-fastrtps-c-native \
+    rosidl-typesupport-fastrtps-cpp-native \
+    rosidl-typesupport-introspection-cpp-native \
 "
 
 ROS_BUILDTOOL_DEPENDS += " \
@@ -41,14 +48,6 @@ ROS_BUILDTOOL_DEPENDS += " \
     ament-cmake-pytest \
     ament-cmake-ros \
     python3-numpy-native \
-    rosidl-adapter-native \
-    rosidl-generator-c-native \
-    rosidl-generator-cpp-native \
-    rosidl-generator-py-native \
-    rosidl-typesupport-cpp-native \
-    rosidl-typesupport-fastrtps-c-native \
-    rosidl-typesupport-fastrtps-cpp-native \
-    rosidl-typesupport-introspection-cpp-native \
 "
 
 DEPENDS += " \
@@ -58,9 +57,26 @@ DEPENDS += " \
     ${ROS_BUILDTOOL_DEPENDS} \
 "
 
-RDEPENDS:${PN} += " \
-    ament-cmake-native \
-    ament-cmake \
+ROS_EXEC_DEPENDS = " \
+    std-msgs \
+"
+
+RDEPENDS:${PN} = " \
+    ${ROS_EXEC_DEPENDS} \
+"
+
+RDEPENDS:${PN}:remove = " \
+    gcc \
+    libfastcdr1 \
+    libgcc-s1 \
+    rcutils \
+    rosidl-runtime-c \
+    rosidl-typesupport-c \
+    rosidl-typesupport-cpp \
+    rosidl-typesupport-fastrtps-c \
+    rosidl-typesupport-fastrtps-cpp \
+    rosidl-typesupport-introspection-c \
+    rosidl-typesupport-introspection-cpp \
 "
 
 inherit ros_${ROS_BUILD_TYPE}
@@ -68,8 +84,3 @@ inherit ros_${ROS_BUILD_TYPE}
 FILES:${PN} += "${libdir}/*"
 FILES:${PN} += "${bindir}/*"
 
-do_configure:append() {
-}
-
-
-inherit robotics-package
