@@ -7,13 +7,29 @@ TOOLCHAIN_PATH ?= "NULL"
 TOOLS_PATH ?= "NULL"
 README_PATH ?= "NULL"
 SETUP_PATH ?= "NULL"
+SDK_PREFIX = "qirf-"
 
 python __anonymous () {
+    import oe.packagedata
     package_type = d.getVar("IMAGE_PKGTYPE", True)
     recipe_name = d.getVar("PN")
     bb.build.addtask('do_package_write_{}'.format(package_type), 'do_populate_sysroot', 'do_packagedata', d)
     bb.build.addtask('do_generate_robotics_sdk', 'do_populate_sysroot', 'do_package_write_{}'.format(package_type), d)
     d.appendVarFlag('do_package_write_{}'.format(package_type), 'prefuncs', ' do_reorganize_pkg_dir')
+    for pkg in d.getVar('RDEPENDS:{}'.format(recipe_name)).split():
+        sdata = oe.packagedata.read_subpkgdata(pkg, d)
+        package_name = pkg
+        recipe_name_var = ""
+        sdk_name = d.getVar("SDK_PREFIX")
+        if 'PKGV' not in sdata.keys() or 'PKGR' not in sdata.keys():
+            bb.warn("{} not in database".format(package_name))
+            if package_name.startswith(sdk_name):
+                recipe_name_var = package_name.replace(sdk_name,"")
+            else:
+                recipe_name_var = package_name
+        else:
+            recipe_name_var = sdata['PN']
+        d.appendVarFlag('do_generate_robotics_sdk', 'depends', ' {}:do_package_write_{} '.format(recipe_name_var,package_type))
 }
 
 addtask do_generate_robotics_sdk_setscene
@@ -23,7 +39,6 @@ do_generate_robotics_sdk[sstate-outputdirs] = "${SSTATE_OUT_DIR}"
 do_generate_robotics_sdk[dirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE_IN_DIR}"
 do_generate_robotics_sdk[cleandirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE_IN_DIR}"
 do_generate_robotics_sdk[stamp-extra-info] = "${MACHINE_ARCH}"
-do_generate_robotics_sdk[depends] = "${@depends_funcs(d)}"
 
 PKG_LISTS += "${@pkg_list(d)}"
 
@@ -34,7 +49,7 @@ def pkg_list(d):
     for pkg in d.getVar('RDEPENDS:{}'.format(recipe_name)).split():
         sdata = oe.packagedata.read_subpkgdata(pkg, d)
         package_name = pkg
-        if 'PKGV' not in sdata.keys() or 'PKGR' not in sdata.keys():
+        if 'PN' not in sdata.keys():
             continue
         package_version = sdata['PKGV']
         package_reversion = sdata['PKGR']
@@ -53,7 +68,7 @@ def depends_funcs(d):
     for pkg in d.getVar('RDEPENDS:{}'.format(recipe_name)).split():
         sdata = oe.packagedata.read_subpkgdata(pkg, d)
         package_name = pkg
-        if 'PKGV' not in sdata.keys() or 'PKGR' not in sdata.keys():
+        if 'PN' not in sdata.keys():
             continue
         recipe_name_var = sdata['PN']
         package_arch = d.getVar("ROBOTICS_ARCH")
