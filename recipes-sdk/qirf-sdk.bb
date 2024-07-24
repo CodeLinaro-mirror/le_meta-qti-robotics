@@ -58,6 +58,9 @@ FUNCTION:append:kalama = " \
     qirf-cartographer \
     qirf-cartographer-ros-msgs \
     qirf-cartographer-ros \
+    qirf-qrb-inference-manager \
+    qirf-qrb-ros-tensor-list-msgs \
+    qirf-qrb-ros-nn-inference \
 "
 
 FCUNTION:append:qcm6490 = " \
