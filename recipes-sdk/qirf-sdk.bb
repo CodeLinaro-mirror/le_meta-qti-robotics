@@ -39,6 +39,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-pms-service \
     qirf-libqrc-udriver \
     qirf-libqrc \
+    qirf-qrb-ros-manipulator \
+    qirf-lebai-sdk \
     qirf-qrb-robot-base-manager \
     qirf-qrb-ros-robot-base \
     qirf-qrb-ros-robot-base-msgs \
