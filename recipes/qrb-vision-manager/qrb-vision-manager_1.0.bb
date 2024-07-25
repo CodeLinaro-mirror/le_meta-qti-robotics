@@ -19,3 +19,6 @@ FILES:${PN} += "${libdir}"
 FILES:${PN} += "${includedir}"
 
 FILES:${PN}-dbg += "${libdir}/.debug"
+
+inherit robotics-package
+

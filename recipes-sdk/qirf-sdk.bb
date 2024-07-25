@@ -64,6 +64,9 @@ FUNCTION:append:kalama = " \
     qirf-ros2-benchmark-interfaces \
     qirf-ros2-benchmark \
     qirf-qrb-ros-benchmark \
+    qirf-qrb-ros-vision-service \
+    qirf-qrb-ros-vision-service-msgs \
+    qirf-qrb-vision-manager \
 "
 
 FCUNTION:append:qcm6490 = " \
