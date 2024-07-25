@@ -1,4 +1,5 @@
 inherit pkgconfig cmake
+inherit robotics-package
 PV = "1.0"
 PR = "0"
 
