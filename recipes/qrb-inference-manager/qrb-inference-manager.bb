@@ -21,6 +21,9 @@ EXTRA_OECMAKE  += " \
     -DQNN_SDK=${RECIPE_SYSROOT}/qti-qnn \
 "
 
+# just for work around QA check
+ROS_EXEC_DEPENDS = "rclcpp"
+
 #Disable the split of debug information into -dbg files
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 
