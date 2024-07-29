@@ -73,6 +73,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-vision-service \
     qirf-qrb-ros-vision-service-msgs \
     qirf-qrb-vision-manager \
+    qirf-qrb-audio-common-lib \
+    qirf-qrb-ros-audio-common-msgs \
+    qirf-qrb-ros-audio-common \
 "
 
 FCUNTION:append:qcm6490 = " \
