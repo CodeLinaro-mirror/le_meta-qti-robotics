@@ -1,0 +1,39 @@
+inherit ros_distro_humble
+inherit ros_component
+
+DESCRIPTION = "Orbbec Camera package"
+LICENSE = "Apache-2.0"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
+
+ROS_CN = "orbbec_camera"
+ROS_BPN = "orbbec_description"
+
+ROS_BUILD_DEPENDS = " \
+    ament-cmake-libraries \
+"
+
+ROS_BUILDTOOL_DEPENDS = " \
+    ament-cmake-native \
+"
+
+ROS_EXEC_DEPENDS = " \
+    ament-cmake-libraries \
+"
+
+ROS_TEST_DEPENDS = " \
+    ament-lint-auto \
+    ament-lint-common \
+"
+
+DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
+
+RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
+
+ROS_BRANCH ?= "branch=main"
+SRC_URI = "git://github.com/orbbec/OrbbecSDK_ROS2.git;${ROS_BRANCH};protocol=https"
+SRCREV = "0ade2fa3fb2b47b77774de5d4be98a184e30b78a"
+S = "${WORKDIR}/git/orbbec_description"
+
+ROS_BUILD_TYPE = "ament_cmake"
+
+inherit ros_${ROS_BUILD_TYPE} robotics-package
