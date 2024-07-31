@@ -8,11 +8,11 @@ LICENSE          = "BSD-3-Clause-Clear"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a472ca93716d01033a"
 
 FILESPATH =+ "${WORKSPACE}/robotics/robot-tools:"
-SRC_URI   =  "file://qrb_laser_odom_calibrator"
-S         =  "${WORKDIR}//qrb_laser_odom_calibrator/src/qrb_laser_odom_calibrator/"
+SRC_URI   =  "file://qrb_ros_laser_odom_calibrator"
+S         =  "${WORKDIR}//qrb_ros_laser_odom_calibrator/src/"
 
-ROS_CN = "qrb_laser_odom_calibrator"
-ROS_BPN = "qrb_laser_odom_calibrator"
+ROS_CN = "qrb_ros_laser_odom_calibrator"
+ROS_BPN = "qrb_ros_laser_odom_calibrator"
 
 ROS_BUILD_DEPENDS = " \
     rclcpp \
