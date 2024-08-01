@@ -10,6 +10,10 @@ do_populate_artifacts[depends] +=  ' \
     gst-ros2node:do_package_write_ipk \
     realsense2-camera-msgs:do_package_write_ipk \
     realsense2-camera:do_package_write_ipk \
+    dmabuf-transport:do_package_write_ipk \
+    qrb-ros-camera:do_package_write_ipk \
+    libgpiod:do_package_write_ipk \
+    libqrc-udriver:do_package_write_ipk \
 '
 
 INCRIMANTAL_ARTIFACTS = "robotics_function_sdk"
@@ -29,7 +33,13 @@ python do_populate_artifacts(){
     'realsense2-camera-msgs_4.51.1-1-r0_aarch64.ipk', \
     'realsense2-camera-msgs-dev_4.51.1-1-r0_aarch64.ipk', \
     'realsense2-camera_4.51.1-1-r0_aarch64.ipk', \
-    'realsense2-camera-dev_4.51.1-1-r0_aarch64.ipk']
+    'realsense2-camera-dev_4.51.1-1-r0_aarch64.ipk', \
+    'dmabuf-transport_1.0-r0_aarch64.ipk', \
+    'dmabuf-transport-dev_1.0-r0_aarch64.ipk', \
+    'qrb-ros-camera_0.1-r0_aarch64.ipk', \
+    'qrb-ros-camera-dev_0.1-r0_aarch64.ipk', \
+    'libgpiod2_1.6.3-r0_aarch64.ipk', \
+    'libqrc-udriver_1.0-r0_aarch64.ipk']
 
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
