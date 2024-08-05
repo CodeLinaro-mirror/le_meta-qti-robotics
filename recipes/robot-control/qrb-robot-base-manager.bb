@@ -12,3 +12,11 @@ S = "${WORKDIR}/robot-control/qrb_robot_base_manager"
 DEPENDS = "libqrc"
 
 RDEPENDS:${PN} += "libqrc"
+
+def config_debug_flag(d):
+    distro = d.getVar("DISTRO")
+    if "debug" in distro :
+        return "-DENABLE_TEST=1"
+    return ""
+
+EXTRA_OECMAKE += "${@config_debug_flag(d)}"
