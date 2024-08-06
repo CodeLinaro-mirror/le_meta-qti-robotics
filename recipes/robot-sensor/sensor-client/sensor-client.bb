@@ -17,6 +17,10 @@ S = "${WORKDIR}/sensor-client"
 
 EXTRA_OECONF += " --enable-sns-direct-channel"
 
+FILES:${PN} += "${includedir} ${FILES_SOLIBSDEV}"
+PACKAGES = "${PN} ${PN}-dbg"
+INSANE_SKIP:${PN} += "dev-so"
+
 do_install:append() {
     install -d ${D}/usr/include/
     install -m 0755 ${S}/inc/*.h -D ${D}${includedir}
