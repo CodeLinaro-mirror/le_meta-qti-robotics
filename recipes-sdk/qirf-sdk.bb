@@ -45,6 +45,7 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-robot-base-keyboard \
     qirf-qrb-ros-robot-base-urdf \
     qirf-qrb-laser-odom-calibrator \
+    qirf-qrb-ros-slam-msgs \
     qirf-nuttx \
     qirf-realman-bringup \
     qirf-realman-desc \
