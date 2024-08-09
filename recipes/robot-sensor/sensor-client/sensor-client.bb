@@ -1,4 +1,4 @@
-inherit pkgconfig qprebuilt autotools-brokensep
+inherit pkgconfig qprebuilt cmake
 
 DESCRIPTION = "sensor client"
 LICENSE          = "BSD-3-Clause-Clear"
@@ -15,13 +15,9 @@ SRC_URI  = "file://sensor-client/"
 
 S = "${WORKDIR}/sensor-client"
 
-EXTRA_OECONF += " --enable-sns-direct-channel"
-
 FILES:${PN} += "${includedir} ${FILES_SOLIBSDEV}"
 PACKAGES = "${PN} ${PN}-dbg"
 INSANE_SKIP:${PN} += "dev-so"
 
-do_install:append() {
-    install -d ${D}/usr/include/
-    install -m 0755 ${S}/inc/*.h -D ${D}${includedir}
-}
+EXTRA_OECMAKE:qcm6490 += "-DSUPPORT_SNS_DIRECT_CHANNEL=ON"
+EXTRA_OECMAKE:kalama += "-DSUPPORT_SNS_DIRECT_CHANNEL=ON"
