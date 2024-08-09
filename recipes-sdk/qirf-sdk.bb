@@ -61,6 +61,7 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-colorspace-convert \
     qirf-qrb-yolo-processor-lib \
     qirf-qrb-ros-yolo-processor \
+    qirf-qrb-ros-vision-msgs \
     qirf-qrb-ros-system-monitor \
     qirf-qrb-offline-jpeg-lib \
     qirf-qrb-ros-compressed-image-transport \
