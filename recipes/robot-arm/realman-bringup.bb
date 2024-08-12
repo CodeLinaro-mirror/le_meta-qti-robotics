@@ -1,0 +1,84 @@
+inherit ros_distro_humble
+inherit ros_component
+
+SUMMARY = "Bringup for realman robot arm"
+HOMEPAGE = "https://github.com"
+SECTION = "libs"
+
+LICENSE = "Apache-2.0"
+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
+${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
+
+inherit cmake pkgconfig ccache
+
+SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main \
+			file://0001-add-realman-gripper-patch.patch \
+"
+S = "${WORKDIR}/git/rm_bringup"
+
+PATCH_DIR = "${WORKDIR}/git/"
+
+do_patch() {
+    cd ${PATCH_DIR}
+    patch -p1 < ${WORKDIR}/0001-add-realman-gripper-patch.patch
+}
+
+SRCREV = "d27d1cf69b70d6d7bb091cda59e8c6d02fc77015"
+
+ROS_BUILD_TYPE = "ament_cmake"
+
+ROS_BUILD_DEPENDS = " \
+    rclcpp \
+    rclcpp-components \
+    ament-cmake \
+    python3-numpy \
+"
+
+ROS_BUILDTOOL_DEPENDS = " \
+    ament-cmake-auto-native \
+    ament-cmake-ros-native \
+    rosidl-adapter-native \
+"
+
+ROS_BUILDTOOL_DEPENDS += " \
+    ament-cmake-gmock \
+    ament-cmake-gtest \
+    ament-cmake-pytest \
+    ament-cmake-ros \
+    python3-numpy-native \
+    rosidl-adapter-native \
+    rosidl-generator-c-native \
+    rosidl-generator-cpp-native \
+    rosidl-generator-py-native \
+    rosidl-typesupport-cpp-native \
+    rosidl-typesupport-fastrtps-c-native \
+    rosidl-typesupport-fastrtps-cpp-native \
+    rosidl-typesupport-introspection-cpp-native \
+"
+
+DEPENDS += " \
+    ament-cmake-native \
+    ament-cmake \
+    ${ROS_BUILD_DEPENDS} \
+    ${ROS_BUILDTOOL_DEPENDS} \
+"
+ROS_EXEC_DEPENDS = " \
+    realman-interface \
+"
+
+RDEPENDS:${PN} = " \
+    ${ROS_EXEC_DEPENDS} \
+    realman-driver \
+    realman-control \
+    realman-desc \
+    realman-m2config-63 \
+"
+
+inherit ros_${ROS_BUILD_TYPE}
+
+FILES:${PN} += "${libdir}/*"
+FILES:${PN} += "${bindir}/*"
+
+do_package_qa[noexec] = "1"
+
+inherit robotics-package

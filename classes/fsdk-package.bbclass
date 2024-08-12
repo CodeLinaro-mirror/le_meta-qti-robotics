@@ -7,17 +7,29 @@ TOOLCHAIN_PATH ?= "NULL"
 TOOLS_PATH ?= "NULL"
 README_PATH ?= "NULL"
 SETUP_PATH ?= "NULL"
+SDK_PREFIX = "qirf-"
 
 python __anonymous () {
+    import oe.packagedata
     package_type = d.getVar("IMAGE_PKGTYPE", True)
-    if package_type == "ipk":
-        bb.build.addtask('do_package_write_ipk', 'do_populate_sysroot', 'do_packagedata', d)
-        bb.build.addtask('do_generate_robotics_sdk', 'do_populate_sysroot', 'do_package_write_ipk', d)
-        d.appendVarFlag('do_package_write_ipk', 'prefuncs', ' do_reorganize_pkg_dir')
-    elif package_type == "deb":
-        bb.build.addtask('do_package_write_deb', 'do_populate_sysroot', 'do_packagedata', d)
-        bb.build.addtask('do_generate_robotics_sdk', 'do_populate_sysroot', 'do_package_write_deb', d)
-        d.appendVarFlag('do_package_write_deb', 'prefuncs', ' do_reorganize_pkg_dir')
+    recipe_name = d.getVar("PN")
+    bb.build.addtask('do_package_write_{}'.format(package_type), 'do_populate_sysroot', 'do_packagedata', d)
+    bb.build.addtask('do_generate_robotics_sdk', 'do_populate_sysroot', 'do_package_write_{}'.format(package_type), d)
+    d.appendVarFlag('do_package_write_{}'.format(package_type), 'prefuncs', ' do_reorganize_pkg_dir')
+    for pkg in d.getVar('RDEPENDS:{}'.format(recipe_name)).split():
+        sdata = oe.packagedata.read_subpkgdata(pkg, d)
+        package_name = pkg
+        recipe_name_var = ""
+        sdk_name = d.getVar("SDK_PREFIX")
+        if 'PKGV' not in sdata.keys() or 'PKGR' not in sdata.keys():
+            bb.warn("{} not in database".format(package_name))
+            if package_name.startswith(sdk_name):
+                recipe_name_var = package_name.replace(sdk_name,"")
+            else:
+                recipe_name_var = package_name
+        else:
+            recipe_name_var = sdata['PN']
+        d.appendVarFlag('do_generate_robotics_sdk', 'depends', ' {}:do_package_write_{} '.format(recipe_name_var,package_type))
 }
 
 addtask do_generate_robotics_sdk_setscene
@@ -28,18 +40,58 @@ do_generate_robotics_sdk[dirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTAT
 do_generate_robotics_sdk[cleandirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE_IN_DIR}"
 do_generate_robotics_sdk[stamp-extra-info] = "${MACHINE_ARCH}"
 
+PKG_LISTS += "${@pkg_list(d)}"
+
+def pkg_list(d):
+    recipe_name = d.getVar("PN")
+    import oe.packagedata
+    pkglist = str()
+    for pkg in d.getVar('RDEPENDS:{}'.format(recipe_name)).split():
+        sdata = oe.packagedata.read_subpkgdata(pkg, d)
+        package_name = pkg
+        if 'PN' not in sdata.keys():
+            continue
+        package_version = sdata['PKGV']
+        package_reversion = sdata['PKGR']
+        recipe_name = sdata['PN']
+        package_arch = d.getVar("ROBOTICS_ARCH")
+        package_type = d.getVar("IMAGE_PKGTYPE")
+        package = "{}_{}-{}_{}.{} ".format(package_name,package_version,package_reversion,package_arch,package_type)
+        pkglist += package
+    return pkglist
+
+def depends_funcs(d):
+    import oe.packagedata
+    package_type = d.getVar("IMAGE_PKGTYPE", True)
+    recipe_name = d.getVar("PN")
+    depends = ""
+    for pkg in d.getVar('RDEPENDS:{}'.format(recipe_name)).split():
+        sdata = oe.packagedata.read_subpkgdata(pkg, d)
+        package_name = pkg
+        if 'PN' not in sdata.keys():
+            continue
+        recipe_name_var = sdata['PN']
+        package_arch = d.getVar("ROBOTICS_ARCH")
+        depends += ' {}:do_package_write_{} '.format(recipe_name_var,package_type)
+    return depends
+
+
 # Add a task to generate robotics sdk
 do_generate_robotics_sdk () {
     # generate Robotics SDK package
     if [ ! -d ${TMP_SSTATE_IN_DIR}/${SDK_PN} ]; then
+        bbnote "create directory ${TMP_SSTATE_IN_DIR}/${SDK_PN}"
         mkdir -p ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     fi
+    bbnote "copy file from ${SETUP_PATH} to ${TMP_SSTATE_IN_DIR}/${SDK_PN}"
     cp -r ${SETUP_PATH} ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     for pkg in ${PKG_LISTS}
     do
+        bbnote "copy file from ${DEPLOY_DIR}/${IMAGE_PKGTYPE}/${PACKAGE_ARCH}/${pkg} to ${TMP_SSTATE_IN_DIR}/${SDK_PN}"
         cp ${DEPLOY_DIR}/${IMAGE_PKGTYPE}/${PACKAGE_ARCH}/${pkg} ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     done
     cd ${TMP_SSTATE_IN_DIR}
+    bbnote "make tarball ${SDK_PN}.tar.gz from ${TMP_SSTATE_IN_DIR}/${SDK_PN}"
     tar -zcf ${SSTATE_IN_DIR}/${SDK_PN}.tar.gz ./${SDK_PN}/*
 }
 

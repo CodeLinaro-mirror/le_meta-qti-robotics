@@ -23,59 +23,71 @@ do_install(){
 # ROBOTICS_ARCH default with PACKAGE_ARCH, debain : aarch64 -> arm64
 # IMAGE_PKGTYPE : debian : deb , yocto default : ipk
 # Add the packages into qirf sdk
-PKG_LISTS = "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-librealsense2_2.54.2-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-rplidar-ros2_2.1.2-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera_4.51.1-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera-msgs_4.51.1-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-nav2-bringup_1.1.5-1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-qrb-ros-imu_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'sensor-client_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-camera_0.1-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-libqrc-udriver_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-libqrc_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-robot-base-manager_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base-msgs_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base-keyboard_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base-urdf_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-nuttx_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
-PKG_LISTS += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-mcb-flash_1.0-r0_${ROBOTICS_ARCH}.${IMAGE_PKGTYPE}', "", d)}"
+FUNCTION = " \
+    qirf-librealsense2 \
+    qirf-rplidar-ros2 \
+    qirf-realsense2-camera \
+    qirf-realsense2-camera-msgs \
+    qirf-qrb-ros-imu \
+    sensor-client \
+    qirf-dmabuf-transport \
+    qirf-qrb-ros-camera \
+"
 
-# Add the runtime dependence for qirf sdk
-RDEPENDS:qirf-sdk = "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-librealsense2', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-rplidar-ros2', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-realsense2-camera-msgs', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-nav2-bringup', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qirf-qrb-ros-imu', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'sensor-client', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-camera', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qirf-qrb-ros-battery', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-libqrc-udriver', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-libqrc', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-robot-base-manager', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base-msgs', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base-keyboard', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-qrb-ros-robot-base-urdf', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-nuttx', "", d)}"
-RDEPENDS:qirf-sdk += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qirf-mcb-flash', "", d)}"
+FUNCTION:append:kalama = " \
+    qirf-qrb-ros-pms-interface \
+    qirf-qrb-ros-pms-service \
+    qirf-libqrc-udriver \
+    qirf-libqrc \
+    qirf-qrb-robot-base-manager \
+    qirf-qrb-ros-robot-base \
+    qirf-qrb-ros-robot-base-msgs \
+    qirf-qrb-ros-robot-base-keyboard \
+    qirf-qrb-ros-robot-base-urdf \
+    qirf-qrb-laser-odom-calibrator \
+    qirf-nuttx \
+    qirf-realman-bringup \
+    qirf-realman-desc \
+    qirf-realman-interface \
+    qirf-realman-control \
+    qirf-realman-driver \
+    qirf-realman-m2config-63 \
+    qirf-mcb-flash \
+    qirf-lib-mem-dmabuf \
+    qirf-qrb-ros-transport \
+    qirf-qrb-image-resize-lib \
+    qirf-qrb-ros-image-resize \
+    qirf-qrb-colorspace-convert-lib \
+    qirf-qrb-ros-colorspace-convert \
+    qirf-qrb-yolo-processor-lib \
+    qirf-qrb-ros-yolo-processor \
+    qirf-qrb-ros-system-monitor \
+    qirf-qrb-offline-jpeg-lib \
+    qirf-qrb-ros-compressed-image-transport \
+    qirf-cartographer \
+    qirf-cartographer-ros-msgs \
+    qirf-cartographer-ros \
+    qirf-qrb-ros-amr-msgs \
+    qirf-qrb-ros-navigation-msgs \
+    qirf-qrb-ros-navigation \
+    qirf-qrb-navigation-manager \
+    qirf-qrb-inference-manager \
+    qirf-qrb-ros-tensor-list-msgs \
+    qirf-qrb-ros-nn-inference \
+    qirf-ros2-benchmark-interfaces \
+    qirf-ros2-benchmark \
+    qirf-qrb-ros-benchmark \
+    qirf-qrb-ros-vision-service \
+    qirf-qrb-ros-vision-service-msgs \
+    qirf-qrb-vision-manager \
+    qirf-qrb-audio-common-lib \
+    qirf-qrb-ros-audio-common-msgs \
+    qirf-qrb-ros-audio-common \
+"
 
-# Add the dependence for generate sdk
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'librealsense2:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'rplidar-ros2:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'realsense2-camera:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'realsense2-camera-msgs:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'nav2-bringup:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qrb-ros-imu:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qrb-ros-camera:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'libqrc-udriver:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'libqrc:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qrb-robot-base-manager:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qrb-ros-robot-base:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qrb-ros-robot-base-msgs:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qrb-ros-robot-base-keyboard:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'qrb-ros-robot-base-urdf:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'nuttx:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'kalama', 'mcb-flash:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
-do_generate_robotics_sdk[depends] += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'sensor-client:do_package_write_${IMAGE_PKGTYPE}', "", d)}"
+FCUNTION:append:qcm6490 = " \
+    qirf-nav2-bringup \
+    qirf-qrb-ros-battery \
+"
+
+RDEPENDS:qirf-sdk = "${FUNCTION}"

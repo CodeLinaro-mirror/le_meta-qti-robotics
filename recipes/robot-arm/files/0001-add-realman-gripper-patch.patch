@@ -1,0 +1,935 @@
+######################################################################################################
+#This patch file is from Qualcomm Innovation Center, Inc. and is provided under the following license:
+#
+#Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
+#####################################################################################################
+
+From 754d24ff0b3635f3c6e349493cbdfd409fec0700 Mon Sep 17 00:00:00 2001
+From: jionzhao <quic_jionzhao@quicinc.com>
+Date: Tue, 16 Jul 2024 19:36:05 +0800
+Subject: [PATCH 1/2] add-realman-gripper-patch
+
+Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
+---
+ .../launch/rm_63_gripper_bringup.launch.py    |  64 ++
+ rm_control/include/rm_control.h               |   8 +
+ rm_control/src/rm_control.cpp                 |  45 ++
+ .../launch/rm_63_gripper_display.launch.py    |  43 ++
+ rm_description/urdf/rml_63_gripper.urdf       | 604 ++++++++++++++++++
+ rm_driver/src/rm_driver.cpp                   |   8 +-
+ .../rm_63_config/config/sensors_3d.yaml       |  14 +
+ .../launch/gazebo_moveit_demo.launch.py       |   6 +-
+ 8 files changed, 789 insertions(+), 3 deletions(-)
+ create mode 100644 rm_bringup/launch/rm_63_gripper_bringup.launch.py
+ create mode 100644 rm_description/launch/rm_63_gripper_display.launch.py
+ create mode 100644 rm_description/urdf/rml_63_gripper.urdf
+ create mode 100644 rm_moveit2_config/rm_63_config/config/sensors_3d.yaml
+
+diff --git a/rm_bringup/launch/rm_63_gripper_bringup.launch.py b/rm_bringup/launch/rm_63_gripper_bringup.launch.py
+new file mode 100644
+index 0000000..0cc440a
+--- /dev/null
++++ b/rm_bringup/launch/rm_63_gripper_bringup.launch.py
+@@ -0,0 +1,64 @@
++##########################################################################
++#Copyright 2024 realman-robotics
++#
++#Licensed under the Apache License, Version 2.0 (the "License");
++#you may not use this file except in compliance with the License.
++#You may obtain a copy of the License at
++#
++#    http://www.apache.org/licenses/LICENSE-2.0
++#
++#Unless required by applicable law or agreed to in writing, software
++#distributed under the License is distributed on an "AS IS" BASIS,
++#WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++#See the License for the specific language governing permissions and
++#limitations under the License.
++#########################################################################
++
++import os
++from  ament_index_python.packages import get_package_share_directory
++from launch import LaunchDescription
++from launch.actions import SetEnvironmentVariable
++from launch_ros.actions import Node
++from launch.substitutions import LaunchConfiguration
++from launch.actions import DeclareLaunchArgument
++from launch.conditions import IfCondition
++from launch.actions import (DeclareLaunchArgument, GroupAction,
++                            IncludeLaunchDescription, SetEnvironmentVariable)
++from launch.launch_description_sources import PythonLaunchDescriptionSource
++
++def generate_launch_description():
++
++    rm_63_gripper_driver = IncludeLaunchDescription(
++            PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(('rm_driver')),'launch', 'rm_63_driver.launch.py'))
++    )
++
++    rm_63_gripper_description = IncludeLaunchDescription(
++            PythonLaunchDescriptionSource(os.path.join(get_package_share_directory('rm_description'), 'launch', 'rm_63_gripper_display.launch.py')),
++    )
++
++    rm_63_gripper_control = IncludeLaunchDescription(
++            PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(('rm_control')),'launch', 'rm_63_control.launch.py'))
++    )
++
++    rm_63_gripper_moveit_config = IncludeLaunchDescription(
++            PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(('rm_63_gripper_config')),'launch', 'real_moveit_demo.launch.py'))
++    )
++
++    
++
++    return LaunchDescription([
++    rm_63_gripper_driver,
++    rm_63_gripper_description,
++    rm_63_gripper_control,
++    rm_63_gripper_moveit_config,
++    Node(
++        package='tf2_ros',
++        executable='static_transform_publisher',
++        arguments = ['-0.097', '0.040', '0.035', '0', '0', '-0.7071', '0.7071', 'link6', 'fixed_arm_camera_link']
++    ),
++    Node(
++        package='tf2_ros',
++        executable='static_transform_publisher',
++        arguments = ['-0.097', '0.015', '0.035', '0', '-0.7071', '0', '0.7071', 'link6', 'arm_camera_link']
++    )
++    ])
+\ No newline at end of file
+diff --git a/rm_control/include/rm_control.h b/rm_control/include/rm_control.h
+index 4024261..cc243c7 100644
+--- a/rm_control/include/rm_control.h
++++ b/rm_control/include/rm_control.h
+@@ -6,6 +6,7 @@
+ 
+ #include <iostream>
+ #include "control_msgs/action/follow_joint_trajectory.hpp"
++#include "control_msgs/action/gripper_command.hpp"
+ #include <sensor_msgs/msg/joint_state.hpp>
+ 
+ //RM Robot msg
+@@ -22,7 +23,9 @@ class Rm_Control : public rclcpp::Node
+ {
+ public:
+     using FollowJointTrajectory = control_msgs::action::FollowJointTrajectory;
++    using GripperCommand = control_msgs::action::GripperCommand;
+     using GoalHandleFJT = rclcpp_action::ServerGoalHandle<FollowJointTrajectory>;
++    using GoalHandleGripper = rclcpp_action::ServerGoalHandle<GripperCommand>;
+ 
+     explicit Rm_Control(std::string name);
+     ~Rm_Control(){}
+@@ -36,6 +39,7 @@ private:
+     bool follow_ = false;
+     // 实例化样条
+     rclcpp_action::Server<FollowJointTrajectory>::SharedPtr action_server_;
++    rclcpp_action::Server<GripperCommand>::SharedPtr gripper_action_server_;
+ 
+     // 声明话题发布者
+     rclcpp::Publisher<rm_ros_interfaces::msg::Jointpos>::SharedPtr joint_pos_publisher;
+@@ -47,6 +51,10 @@ private:
+     rclcpp_action::CancelResponse handle_cancel(const std::shared_ptr<GoalHandleFJT> goal_handle);
+     void execute_move(const std::shared_ptr<GoalHandleFJT> goal_handle);
+     void handle_accepted(const std::shared_ptr<GoalHandleFJT> goal_handle);
++    rclcpp_action::GoalResponse handle_gripper_goal(const rclcpp_action::GoalUUID &uuid, std::shared_ptr<const GripperCommand::Goal> goal);
++    rclcpp_action::CancelResponse handle_gripper_cancel(const std::shared_ptr<GoalHandleGripper> goal_handle);
++    void execute_gripper_move(const std::shared_ptr<GoalHandleGripper> goal_handle);
++    void handle_gripper_accepted(const std::shared_ptr<GoalHandleGripper> goal_handle);
+ };
+ 
+ #endif // Rm_Control_H
+diff --git a/rm_control/src/rm_control.cpp b/rm_control/src/rm_control.cpp
+index 0a3523d..80363c1 100644
+--- a/rm_control/src/rm_control.cpp
++++ b/rm_control/src/rm_control.cpp
+@@ -281,6 +281,11 @@ Rm_Control::Rm_Control(std::string name) : Node(name)
+                 std::bind(&Rm_Control::handle_cancel, this, _1),
+                 std::bind(&Rm_Control::handle_accepted, this, _1));
+ 
++    this->gripper_action_server_ = rclcpp_action::create_server<GripperCommand>(
++                this, "/hand_controller/gripper_cmd",
++                std::bind(&Rm_Control::handle_gripper_goal, this, _1, _2),
++                std::bind(&Rm_Control::handle_gripper_cancel, this, _1),
++                std::bind(&Rm_Control::handle_gripper_accepted, this, _1));
+     rclcpp::QoS qos(10);
+ 
+     joint_pos_publisher = this->create_publisher<rm_ros_interfaces::msg::Jointpos>("/rm_driver/movej_canfd_cmd", qos);
+@@ -648,6 +653,46 @@ void Rm_Control::execute_move(const std::shared_ptr<GoalHandleFJT> goal_handle)
+     RCLCPP_INFO(this->get_logger(), "Goal Succeeded");
+ }
+ 
++rclcpp_action::GoalResponse Rm_Control::handle_gripper_goal(const rclcpp_action::GoalUUID &uuid, std::shared_ptr<const GripperCommand::Goal> goal)
++{
++    std::cout << "---handle gripper max_effort:" << goal->command.max_effort << std::endl;
++    std::cout << "---handle gripper position:" << goal->command.position << std::endl;
++
++    (void)uuid;
++    
++    return rclcpp_action::GoalResponse::ACCEPT_AND_EXECUTE;
++}
++
++rclcpp_action::CancelResponse Rm_Control::handle_gripper_cancel(const std::shared_ptr<GoalHandleGripper> goal_handle)
++{
++    RCLCPP_INFO(this->get_logger(), "Received request to cancel gripper goal");
++
++    return rclcpp_action::CancelResponse::ACCEPT;
++}
++
++void Rm_Control::handle_gripper_accepted(const std::shared_ptr<GoalHandleGripper> goal_handle) 
++{
++    using std::placeholders::_1;
++
++    std::thread{std::bind(&Rm_Control::execute_gripper_move, this, _1), goal_handle}
++    .detach();
++}
++
++void Rm_Control::execute_gripper_move(const std::shared_ptr<GoalHandleGripper> goal_handle)
++{
++    int i = 0;
++    const auto goal = goal_handle->get_goal();
++    auto result = std::make_shared<GripperCommand::Result>();
++    double girpper_position = goal->command.position;
++    double girpper_max_effort = goal->command.max_effort;
++    RCLCPP_INFO(this->get_logger(), "First Move_group give gripper position: %f, max effort: %f", girpper_position, girpper_max_effort);
++
++    result->reached_goal = true;
++
++    goal_handle->succeed(result);
++    RCLCPP_INFO(this->get_logger(), "Goal Succeeded");
++}
++
+ void Rm_Control::timer_callback()
+ {
+     
+diff --git a/rm_description/launch/rm_63_gripper_display.launch.py b/rm_description/launch/rm_63_gripper_display.launch.py
+new file mode 100644
+index 0000000..3ac6dbc
+--- /dev/null
++++ b/rm_description/launch/rm_63_gripper_display.launch.py
+@@ -0,0 +1,43 @@
++##########################################################################
++#Copyright 2024 realman-robotics
++#
++#Licensed under the Apache License, Version 2.0 (the "License");
++#you may not use this file except in compliance with the License.
++#You may obtain a copy of the License at
++#
++#    http://www.apache.org/licenses/LICENSE-2.0
++#
++#Unless required by applicable law or agreed to in writing, software
++#distributed under the License is distributed on an "AS IS" BASIS,
++#WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++#See the License for the specific language governing permissions and
++#limitations under the License.
++#########################################################################
++
++
++import os
++from ament_index_python.packages import get_package_share_directory
++from launch import LaunchDescription
++from launch.actions import DeclareLaunchArgument
++from launch_ros.actions import Node
++from launch.substitutions import Command, FindExecutable, LaunchConfiguration
++
++import xacro
++
++def generate_launch_description():
++
++    realman_xacro_file = os.path.join(get_package_share_directory('rm_description'), 'urdf',
++                                        'rml_63_gripper.urdf')
++    robot_description = Command(
++        [FindExecutable(name='xacro'), ' ', realman_xacro_file])
++
++    return LaunchDescription([
++            Node(
++                package='robot_state_publisher',
++                executable='robot_state_publisher',
++                name='robot_state_publisher',
++                respawn=True,
++                parameters=[{'robot_description': robot_description}],
++                output='screen'
++            )
++        ])
+diff --git a/rm_description/urdf/rml_63_gripper.urdf b/rm_description/urdf/rml_63_gripper.urdf
+new file mode 100644
+index 0000000..3f84bf2
+--- /dev/null
++++ b/rm_description/urdf/rml_63_gripper.urdf
+@@ -0,0 +1,604 @@
++<!--
++# Copyright 2024 realman-robotics
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#    http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++-->
++
++<?xml version="1.0" encoding="utf-8"?>
++<robot
++  name="rml_63_gripper_description">
++  <link
++    name="arm_base_link">
++    <inertial>
++      <origin
++        xyz="0.0014231 -0.00010178 0.050147"
++        rpy="0 0 0" />
++      <mass
++        value="0.66171" />
++      <inertia
++        ixx="0.00099443"
++        ixy="3.282E-06"
++        ixz="-9.9964E-06"
++        iyy="0.0010144"
++        iyz="1.2811E-06"
++        izz="0.00067929" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/base_link.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/base_link.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <link
++    name="link1">
++    <inertial>
++      <origin
++        xyz="-0.043281 -0.0072256 -0.012694"
++        rpy="0 0 0" />
++      <mass
++        value="0.89496" />
++      <inertia
++        ixx="0.0010156"
++        ixy="-0.00026764"
++        ixz="0.00045014"
++        iyy="0.0024107"
++        iyz="6.0996E-05"
++        izz="0.0022755" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link1.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link1.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <joint
++    name="joint1"
++    type="revolute">
++    <origin
++      xyz="0 0 0.1720"
++      rpy="0 0 0" />
++    <parent
++      link="arm_base_link" />
++    <child
++      link="link1" />
++    <axis
++      xyz="0 0 1" />
++    <limit
++      lower="-3.106"
++      upper="3.106"
++      effort="60"
++      velocity="3.14" />
++  </joint>
++  <link
++    name="link2">
++    <inertial>
++      <origin
++        xyz="0.17388 3.639E-07 -0.089966"
++        rpy="0 0 0" />
++      <mass
++        value="1.5679" />
++      <inertia
++        ixx="0.0010615"
++        ixy="-7.3371E-08"
++        ixz="-0.00025488"
++        iyy="0.03035"
++        iyz="-1.6148E-08"
++        izz="0.030485" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link2.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link2.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <joint
++    name="joint2"
++    type="revolute">
++    <origin
++      xyz="-0.086 0 0"
++      rpy="0 -1.5708 -1.5708" />
++    <parent
++      link="link1" />
++    <child
++      link="link2" />
++    <axis
++      xyz="0 0 1" />
++    <limit
++      lower="-3.106"
++      upper="3.106"
++      effort="60"
++      velocity="3.14" />
++  </joint>
++  <link
++    name="link3">
++    <inertial>
++      <origin
++        xyz="0.035968 -0.020568 -0.0048526"
++        rpy="0 0 0" />
++      <mass
++        value="0.67539" />
++      <inertia
++        ixx="0.00091144"
++        ixy="0.00043238"
++        ixz="-0.0001205"
++        iyy="0.0012128"
++        iyz="6.6376E-05"
++        izz="0.0015231" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link3.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link3.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <joint
++    name="joint3"
++    type="revolute">
++    <origin
++      xyz="0.38 0 -0.00030011"
++      rpy="0 0 1.5708" />
++    <parent
++      link="link2" />
++    <child
++      link="link3" />
++    <axis
++      xyz="0 0 1" />
++    <limit
++      lower="-3.106"
++      upper="2.53"
++      effort="30"
++      velocity="3.92" />
++  </joint>
++  <link
++    name="link4">
++    <inertial>
++      <origin
++        xyz="-2.0098E-06 -0.033559 -0.18296"
++        rpy="0 0 0" />
++      <mass
++        value="0.69687" />
++      <inertia
++        ixx="0.0085449"
++        ixy="4.7796E-08"
++        ixz="-1.0943E-08"
++        iyy="0.0080043"
++        iyz="0.0020032"
++        izz="0.00084216" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link4.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link4.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <joint
++    name="joint4"
++    type="revolute">
++    <origin
++      xyz="0.069 -0.405 0.00029958"
++      rpy="1.5708 0 0" />
++    <parent
++      link="link3" />
++    <child
++      link="link4" />
++    <axis
++      xyz="0 0 1" />
++    <limit
++      lower="-3.106"
++      upper="3.106"
++      effort="10"
++      velocity="3.92" />
++  </joint>
++  <link
++    name="link5">
++    <inertial>
++      <origin
++        xyz="-1.5679E-07 0.02862 -0.0062118"
++        rpy="0 0 0" />
++      <mass
++        value="0.34759" />
++      <inertia
++        ixx="0.00049457"
++        ixy="-1.0235E-08"
++        ixz="-1.8949E-09"
++        iyy="0.00019706"
++        iyz="-6.3439E-05"
++        izz="0.00044565" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link5.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link5.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <joint
++    name="joint5"
++    type="revolute">
++    <origin
++      xyz="0 0 0"
++      rpy="1.5708 0 3.1416" />
++    <parent
++      link="link4" />
++    <child
++      link="link5" />
++    <axis
++      xyz="0 0 1" />
++    <limit
++      lower="-3.106"
++      upper="3.106"
++      effort="10"
++      velocity="3.92" />
++  </joint>
++  <link
++    name="link6">
++    <inertial>
++      <origin
++        xyz="-0.0006163 0.00034085 -0.01449"
++        rpy="0 0 0" />
++      <mass
++        value="0.077104" />
++      <inertia
++        ixx="2.2947E-05"
++        ixy="-1.3061E-06"
++        ixz="1.1202E-07"
++        iyy="2.1475E-05"
++        iyz="-5.1151E-08"
++        izz="3.4243E-05" />
++    </inertial>
++    <visual>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link6.STL" />
++      </geometry>
++      <material
++        name="">
++        <color
++          rgba="1 1 1 1" />
++      </material>
++    </visual>
++    <collision>
++      <origin
++        xyz="0 0 0"
++        rpy="0 0 0" />
++      <geometry>
++        <mesh
++          filename="package://rm_description/meshes/rm_63_arm/link6.STL" />
++      </geometry>
++    </collision>
++  </link>
++  <joint
++    name="joint6"
++    type="revolute">
++    <origin
++      xyz="0 0.115 0"
++      rpy="1.5708 0 3.1416" />
++    <parent
++      link="link5" />
++    <child
++      link="link6" />
++    <axis
++      xyz="0 0 1" />
++    <limit
++      lower="-6.28"
++      upper="6.28"
++      effort="10"
++      velocity="3.92" />
++  </joint>
++  <link
++      name="link7">
++      <inertial>
++        <origin
++            xyz="0.04582 -2.3076E-07 -0.005454"
++            rpy="0 0 0" />
++        <mass
++            value="0.051307" />
++        <inertia
++            ixx="1.5914E-05"
++            ixy="4.818E-10"
++            ixz="1.4306E-07"
++            iyy="8.6532E-05"
++            iyz="-1.6535E-11"
++            izz="0.00010189" />
++      </inertial>
++      <visual>
++        <origin
++            xyz="0 0 0"
++            rpy="0 0 3.1416" />
++        <geometry>
++            <mesh
++            filename="package://rm_description/meshes/rm_63_gripper_arm/link7.STL" />
++        </geometry>
++        <material
++            name="">
++            <color
++            rgba="1 1 1 1" />
++        </material>
++      </visual>
++      <collision>
++        <origin
++            xyz="0 0 0"
++            rpy="0 0 3.1416" />
++        <geometry>
++            <mesh
++            filename="package://rm_description/meshes/rm_63_gripper_arm/link7.STL" />
++        </geometry>
++      </collision>
++  </link>
++  <joint name="joint7" type="fixed">
++      <origin rpy="0 0 0" xyz="0 0 0"/>
++      <parent link="link6"/>
++      <child link="link7"/>
++      <axis xyz="0 0 0"/>
++  </joint>
++  <link name="link8"/>
++  <joint name="joint8" type="fixed">
++      <origin rpy="0 0 0" xyz="-0.01 0 0.043"/>
++      <parent link="link7"/>
++      <child link="link8"/>
++      <axis xyz="0 0 0"/>
++  </joint>
++  <joint name="joint00" type="fixed">
++      <parent link="link8"/>
++      <child link="Link00"/>
++      <origin rpy="0 -1.5708 0" xyz="0 0 0"/>
++  </joint>
++  <link name="Link00">
++      <inertial>
++          <origin xyz="0.00339303654278191 -2.1205433560656E-05 -0.0099185365078758" rpy="0 0 0" />
++          <mass value="0.105853592307918" />
++          <inertia ixx="3.93795927851199E-05" ixy="-8.7395226509728E-08" ixz="5.91928672040786E-07" iyy="0.000106376720416166" iyz="-1.82858764303774E-10" izz="0.000125852616063213" />
++      </inertial>
++      <visual>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link00.STL" />
++          </geometry>
++          <material name="">
++              <color rgba="0.894117647058823 0.913725490196078 0.929411764705882 1" />
++          </material>
++      </visual>
++      <collision>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link00.STL" />
++          </geometry>
++      </collision>
++  </link>
++  <link name="Link01">
++      <inertial>
++          <origin xyz="0.0164149658242926 9.75754915755189E-09 0.00898193900447147" rpy="0 0 0" />
++          <mass value="0.00647716099397792" />
++          <inertia ixx="2.95068972140683E-07" ixy="8.63208170411155E-13" ixz="-1.92008628754607E-09" iyy="1.69979619476872E-06" iyz="-1.99232397395103E-13" izz="1.45016449434989E-06" />
++      </inertial>
++      <visual>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link01.STL" />
++          </geometry>
++          <material name="">
++              <color rgba="0.894117647058823 0.913725490196078 0.929411764705882 1" />
++          </material>
++      </visual>
++      <collision>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link01.STL" />
++          </geometry>
++      </collision>
++  </link>
++  <joint name="Link01" type="revolute">
++      <origin xyz="0.036 -0.04 -0.019" rpy="-3.0158E-16 -7.1586E-16 -0.30719" />
++      <parent link="Link00" />
++      <child link="Link01" />
++      <axis xyz="0 0 1" />
++      <limit lower="0" upper="1" effort="1" velocity="3.14" />
++  </joint>
++  <link name="Link11">
++      <inertial>
++          <origin xyz="0.011366555972498 0.0118642725662323 0.0060000073930068" rpy="0 0 0" />
++          <mass value="0.0127543420299361" />
++          <inertia ixx="5.68538478020233E-07" ixy="-2.68012262729007E-07" ixz="9.34125984931838E-13" iyy="1.45145776457487E-06" iyz="9.34355360561326E-13" izz="1.50564598220449E-06" />
++      </inertial>
++      <visual>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link11.STL" />
++          </geometry>
++          <material name="">
++              <color rgba="0.894117647058823 0.913725490196078 0.929411764705882 1" />
++          </material>
++      </visual>
++      <collision>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link11.STL" />
++          </geometry>
++      </collision>
++  </link>
++  <joint name="Link11" type="revolute">
++      <origin xyz="0.042 0 0.003" rpy="5.0393E-16 5.6225E-16 0.30719" />
++      <parent link="Link01" />
++      <child link="Link11" />
++      <axis xyz="0 0 1" />
++      <limit lower="-1" upper="0" effort="1" velocity="3.14" />
++  </joint>
++  <link name="Link02">
++      <inertial>
++          <origin xyz="0.0164149658242926 9.75754915755189E-09 0.00898193900447147" rpy="0 0 0" />
++          <mass value="0.00647716099397793" />
++          <inertia ixx="2.95068972140683E-07" ixy="8.63208169650113E-13" ixz="-1.92008628755341E-09" iyy="1.69979619476872E-06" iyz="-1.99232397320157E-13" izz="1.45016449434989E-06" />
++      </inertial>
++      <visual>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link02.STL" />
++          </geometry>
++          <material name="">
++              <color rgba="0.894117647058823 0.913725490196078 0.929411764705882 1" />
++          </material>
++      </visual>
++      <collision>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link02.STL" />
++          </geometry>
++      </collision>
++  </link>
++  <joint name="Link02" type="revolute">
++      <origin xyz="0.036 0.04 -0.019" rpy="-2.6397E-16 3.7199E-16 0.30719" />
++      <parent link="Link00" />
++      <child link="Link02" />
++      <axis xyz="0 0 1" />
++      <limit lower="-1" upper="0" effort="1" velocity="3.14" />
++  </joint>
++  <link name="Link22">
++      <inertial>
++          <origin xyz="-0.011366555972498 0.0118642725662323 -0.0060000073930068" rpy="0 0 0" />
++          <mass value="0.0127543420299362" />
++          <inertia ixx="5.68538478020238E-07" ixy="2.6801226272901E-07" ixz="9.34125986250171E-13" iyy="1.45145776457489E-06" iyz="-9.34355361631596E-13" izz="1.5056459822045E-06" />
++      </inertial>
++      <visual>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link22.STL" />
++          </geometry>
++          <material name="">
++              <color rgba="0.894117647058823 0.913725490196078 0.929411764705882 1" />
++          </material>
++      </visual>
++      <collision>
++          <origin xyz="0 0 0" rpy="0 0 0" />
++          <geometry>
++              <mesh filename="package://rm_description/meshes/rm_63_gripper_arm/Link22.STL" />
++          </geometry>
++      </collision>
++  </link>
++  <joint name="Link22" type="revolute">
++      <origin xyz="0.042 0 0.015" rpy="-3.641E-16 2.4584E-16 2.8344" />
++      <parent link="Link02" />
++      <child link="Link22" />
++      <axis xyz="0 0 1" />
++      <limit lower="0" upper="1" effort="1" velocity="3.14" />
++  </joint>
++</robot>
+diff --git a/rm_driver/src/rm_driver.cpp b/rm_driver/src/rm_driver.cpp
+index 448719a..a89d107 100755
+--- a/rm_driver/src/rm_driver.cpp
++++ b/rm_driver/src/rm_driver.cpp
+@@ -1458,14 +1458,18 @@ RmArm::RmArm():
+     }
+     else
+     {
+-        udp_real_joint_.name.resize(6);
+-        udp_real_joint_.position.resize(6);
++        udp_real_joint_.name.resize(10);
++        udp_real_joint_.position.resize(10);
+         udp_real_joint_.name[0] = "joint1";
+         udp_real_joint_.name[1] = "joint2";
+         udp_real_joint_.name[2] = "joint3";
+         udp_real_joint_.name[3] = "joint4";
+         udp_real_joint_.name[4] = "joint5";
+         udp_real_joint_.name[5] = "joint6";
++        udp_real_joint_.name[6] = "Link01";
++        udp_real_joint_.name[7] = "Link11";
++        udp_real_joint_.name[8] = "Link02";
++        udp_real_joint_.name[9] = "Link22";
+         udp_joint_error_code_.joint_error.resize(6);
+         Arm_original_state.joint.resize(6);
+         Arm_state.joint.resize(6);
+diff --git a/rm_moveit2_config/rm_63_config/config/sensors_3d.yaml b/rm_moveit2_config/rm_63_config/config/sensors_3d.yaml
+new file mode 100644
+index 0000000..f857aa1
+--- /dev/null
++++ b/rm_moveit2_config/rm_63_config/config/sensors_3d.yaml
+@@ -0,0 +1,14 @@
++#Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++#SPDX-License-Identifier: BSD-3-Clause-Clear
++
++sensors:
++  - default_sensor
++default_sensor:
++  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
++  point_cloud_topic: /camera/depth/color/points
++  max_range: 5.0
++  point_subsample: 1
++  padding_offset: 0.1
++  padding_scale: 1.0
++  max_update_rate: 1.0
++  filtered_cloud_topic: filtered_cloud
+\ No newline at end of file
+diff --git a/rm_moveit2_config/rm_63_config/launch/gazebo_moveit_demo.launch.py b/rm_moveit2_config/rm_63_config/launch/gazebo_moveit_demo.launch.py
+index c0ab696..7b079c8 100644
+--- a/rm_moveit2_config/rm_63_config/launch/gazebo_moveit_demo.launch.py
++++ b/rm_moveit2_config/rm_63_config/launch/gazebo_moveit_demo.launch.py
+@@ -1,6 +1,6 @@
+ from moveit_configs_utils import MoveItConfigsBuilder
+ from moveit_configs_utils.launches import generate_moveit_rviz_launch
+-
++from launch_ros.actions import Node
+ from launch import LaunchDescription
+ from launch.actions import (
+     DeclareLaunchArgument,
+@@ -94,7 +94,11 @@ def my_generate_moveit_rviz_launch(ld, moveit_config):
+             default_value=str(moveit_config.package_path / "config/moveit.rviz"),
+         )
+     )
++    node = Node(package = "tf2_ros", 
++                executable = "static_transform_publisher",
++                arguments = ["-0.097", "0.0175", "0.035", "0", "0", "0", "link6", "camera_link"])
+ 
++    ld.add_action(node)
+     rviz_parameters = [
+         moveit_config.planning_pipelines,
+         moveit_config.robot_description_kinematics,
+-- 
+2.34.1
+
