@@ -7,13 +7,10 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
-SRC_URI = "git://github.com/lebai-robotics/lebai-sdk.git;protocol=https;branch=master \
-	   file://0001-Modify-cmake-version-to-fit-ubuntu20-build.patch \
-"
+SRC_URI = "git://github.com/lebai-robotics/lebai-sdk.git;protocol=https;branch=master;tag=v1.1.27"
 
 S = "${WORKDIR}/git"
 
-SRCREV = "${AUTOREV}"
-
 OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM_class-target:qrb5165-rb5 = "BOTH"
 
+do_install[dirs] += "${B}/html"
