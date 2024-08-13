@@ -1,12 +1,14 @@
+######################################################################################################
 #This patch file is from Qualcomm Innovation Center, Inc. and is provided under the following license:
 #
 #Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
 #SPDX-License-Identifier: BSD-3-Clause-Clear
+#####################################################################################################
 
-From 9cf1db7212be61b78e8cd3b612e5d33bd8326042 Mon Sep 17 00:00:00 2001
+From eab22c234feec36b118368fd35932f79bb6c6071 Mon Sep 17 00:00:00 2001
 From: jionzhao <quic_jionzhao@quicinc.com>
-Date: Fri, 9 Aug 2024 14:14:55 +0800
-Subject: [PATCH] add-gripper-moveit2-config-files
+Date: Tue, 13 Aug 2024 14:02:38 +0800
+Subject: [PATCH 2/2] add-gripper-moveit2-config-files
 
 Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
 ---
@@ -22,7 +24,7 @@ Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
  .../config/rml_63_gripper_description.srdf    | 108 +++++++++++++++
  .../rml_63_gripper_description.urdf.xacro     |  19 +++
  .../config/ros2_controllers.yaml              |  37 +++++
- .../config/sensors_3d.yaml                    |  11 ++
+ .../config/sensors_3d.yaml                    |  15 +++
  .../launch/demo.launch.py                     |  10 ++
  .../launch/move_group.launch.py               |  10 ++
  .../launch/moveit_rviz.launch.py              |  10 ++
@@ -33,7 +35,7 @@ Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
  .../launch/static_virtual_joint_tfs.launch.py |  10 ++
  .../launch/warehouse_db.launch.py             |  10 ++
  .../rm_63_gripper_config/package.xml          |  52 ++++++++
- 23 files changed, 741 insertions(+)
+ 23 files changed, 745 insertions(+)
  create mode 100644 rm_moveit2_config/rm_63_gripper_config/.setup_assistant
  create mode 100644 rm_moveit2_config/rm_63_gripper_config/CMakeLists.txt
  create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/initial_positions.yaml
@@ -609,21 +611,25 @@ index 0000000..fe0aecc
 \ No newline at end of file
 diff --git a/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml b/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
 new file mode 100644
-index 0000000..38b7dd8
+index 0000000..b966a29
 --- /dev/null
 +++ b/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,15 @@
 +sensors:
 +  - default_sensor
 +default_sensor:
 +  filtered_cloud_topic: filtered_cloud
++  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
++  # point_cloud_topic: /arm_camera/depth_registered/points
++  # point_cloud_topic: /arm_camera/filtered_pointcloud
++  # point_cloud_topic: /arm_camera/depth/points
++  point_cloud_topic: filtered_pointcloud
++
 +  max_range: 5.0
 +  max_update_rate: 1.0
 +  padding_offset: 0.1
 +  padding_scale: 1.0
-+  point_cloud_topic: /arm_camera/depth/color/points
 +  point_subsample: 1
-+  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
 \ No newline at end of file
 diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py
 new file mode 100644
