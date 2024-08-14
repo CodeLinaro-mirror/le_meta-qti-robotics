@@ -21,6 +21,7 @@ ROS_BUILD_DEPENDS = " \
     builtin-interfaces \
     cartographer \
     cartographer-ros-msgs \
+    qrb-ros-slam-msgs \
     geometry-msgs \
     gflags \
     glog \
