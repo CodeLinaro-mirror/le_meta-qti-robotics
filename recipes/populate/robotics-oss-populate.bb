@@ -14,6 +14,9 @@ do_populate_artifacts[depends] +=  ' \
     qrb-ros-camera:do_package_write_ipk \
     libgpiod:do_package_write_ipk \
     libqrc-udriver:do_package_write_ipk \
+    qti-robot-amr-ctrl:do_package_write_ipk \
+    qti-robot-keyboard:do_package_write_ipk \
+    qti-robot-urdf:do_package_write_ipk \
 '
 
 INCRIMANTAL_ARTIFACTS = "robotics_function_sdk"
@@ -39,7 +42,10 @@ python do_populate_artifacts(){
     'qrb-ros-camera_0.1-r0_aarch64.ipk', \
     'qrb-ros-camera-dev_0.1-r0_aarch64.ipk', \
     'libgpiod2_1.6.3-r0_aarch64.ipk', \
-    'libqrc-udriver_1.0-r0_aarch64.ipk']
+    'libqrc-udriver_1.0-r0_aarch64.ipk', \
+    'qti-robot-amr-ctrl_1.0.0-1-r0_aarch64.ipk', \
+    'qti-robot-keyboard_1.0.0-1-r0_aarch64.ipk', \
+    'qti-robot-urdf_1.0.0-1-r0_aarch64.ipk']
 
     tarball_file_oss = os.path.join(d.getVar('DEPLOY_DIR'), 'artifacts', 'robotics_function_sdk_oss.tar.gz')
 
