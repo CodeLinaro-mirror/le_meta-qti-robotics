@@ -88,6 +88,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-audio-common-lib \
     qirf-qrb-ros-audio-common-msgs \
     qirf-qrb-ros-audio-common \
+    qirf-qrb-ros-sensor-service-interfaces \
+    qirf-qrb-ros-sensor-service \
 "
 
 FCUNTION:append:qcm6490 = " \
