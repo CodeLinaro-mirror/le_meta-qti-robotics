@@ -25,12 +25,13 @@ ROS_BUILD_DEPENDS = " \
     tf2 \
     tf2-ros \
     tf2-geometry-msgs \
-	sensor-msgs \
-	jsoncpp \
+    sensor-msgs \
+    jsoncpp \
     qrb-ros-amr-msgs \
     qrb-ros-navigation-msgs \
     qrb-amr-manager \
-	qrb-ros-robot-base-msgs \
+    qrb-ros-robot-base-msgs \
+    qrb-ros-slam-msgs \
 "
 
 ROS_BUILDTOOL_DEPENDS = " \
@@ -48,7 +49,7 @@ ROS_EXEC_DEPENDS = " \
     tf2 \
     tf2-ros \
     tf2-geometry-msgs \
-	sensor-msgs \
+    sensor-msgs \
 "
 
 ROS_EXPORT_DEPENDS = " \
@@ -62,15 +63,16 @@ ROS_EXPORT_DEPENDS = " \
     tf2 \
     tf2-ros \
     tf2-geometry-msgs \
-	sensor-msgs \
+    sensor-msgs \
 "
 
 NON_ROS_EXEC_DEPENDS = " \
-	jsoncpp \
+    jsoncpp \
     qrb-ros-amr-msgs \
     qrb-ros-navigation-msgs \
     qrb-amr-manager \
-	qrb-ros-robot-base-msgs \
+    qrb-ros-robot-base-msgs \
+    qrb-ros-slam-msgs \
 "
 
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
