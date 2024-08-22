@@ -90,6 +90,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-audio-common \
     qirf-qrb-ros-sensor-service-interfaces \
     qirf-qrb-ros-sensor-service \
+    qirf-inventory-scan-msgs \
+    qirf-inventory-scan \
 "
 
 FCUNTION:append:qcm6490 = " \
