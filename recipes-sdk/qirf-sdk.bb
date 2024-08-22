@@ -53,6 +53,7 @@ FUNCTION:append:kalama = " \
     qirf-realman-control \
     qirf-realman-driver \
     qirf-realman-m2config-63 \
+    qirf-nlopt \
     qirf-mcb-flash \
     qirf-lib-mem-dmabuf \
     qirf-qrb-ros-transport \
