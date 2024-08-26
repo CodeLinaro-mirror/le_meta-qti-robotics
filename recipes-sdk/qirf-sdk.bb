@@ -70,6 +70,8 @@ FUNCTION:append:kalama = " \
     qirf-cartographer-ros-msgs \
     qirf-cartographer-ros \
     qirf-qrb-ros-amr-msgs \
+    qirf-qrb-ros-amr \
+    qirf-qrb-amr-manager \
     qirf-qrb-ros-navigation-msgs \
     qirf-qrb-ros-navigation \
     qirf-qrb-navigation-manager \
