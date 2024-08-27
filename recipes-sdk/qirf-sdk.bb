@@ -92,6 +92,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-sensor-service \
     qirf-inventory-scan-msgs \
     qirf-inventory-scan \
+    qirf-battery-service \
+    qirf-battery-client \
+    qirf-qrb-ros-battery \
 "
 
 FCUNTION:append:qcm6490 = " \
