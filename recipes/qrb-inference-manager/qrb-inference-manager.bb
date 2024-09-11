@@ -14,6 +14,10 @@ BUILD_DEPENDS = " \
     tensorflow-lite \
 "
 
+RDEPENDS:${PN} += " \
+    tensorflow-lite \
+"
+
 DEPENDS = "${BUILD_DEPENDS}"
 
 EXTRA_OECMAKE  += " \
