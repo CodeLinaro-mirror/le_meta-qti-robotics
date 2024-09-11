@@ -15,3 +15,4 @@ DEPENDS += "gtest"
 do_install[dirs] += "${B}/html"
 
 INSANE_SKIP:${PN} += "installed-vs-shipped"
+inherit robotics-package

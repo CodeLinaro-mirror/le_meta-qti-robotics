@@ -53,6 +53,7 @@ FUNCTION:append:kalama = " \
     qirf-realman-control \
     qirf-realman-driver \
     qirf-realman-m2config-63 \
+    qirf-nlopt \
     qirf-mcb-flash \
     qirf-lib-mem-dmabuf \
     qirf-qrb-ros-transport \
@@ -62,6 +63,7 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-colorspace-convert \
     qirf-qrb-yolo-processor-lib \
     qirf-qrb-ros-yolo-processor \
+    qirf-qrb-ros-vision-msgs \
     qirf-qrb-ros-system-monitor \
     qirf-qrb-offline-jpeg-lib \
     qirf-qrb-ros-compressed-image-transport \
@@ -69,6 +71,8 @@ FUNCTION:append:kalama = " \
     qirf-cartographer-ros-msgs \
     qirf-cartographer-ros \
     qirf-qrb-ros-amr-msgs \
+    qirf-qrb-ros-amr \
+    qirf-qrb-amr-manager \
     qirf-qrb-ros-navigation-msgs \
     qirf-qrb-ros-navigation \
     qirf-qrb-navigation-manager \
@@ -81,9 +85,16 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-vision-service \
     qirf-qrb-ros-vision-service-msgs \
     qirf-qrb-vision-manager \
+    qirf-qrb-audio-manager \
+    qirf-qrb-ros-audio-service-msgs \
+    qirf-qrb-ros-audio-service \
     qirf-qrb-audio-common-lib \
     qirf-qrb-ros-audio-common-msgs \
     qirf-qrb-ros-audio-common \
+    qirf-qrb-ros-sensor-service-interfaces \
+    qirf-qrb-ros-sensor-service \
+    qirf-inventory-scan-msgs \
+    qirf-inventory-scan \
 "
 
 FCUNTION:append:qcm6490 = " \

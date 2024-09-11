@@ -17,6 +17,7 @@ DEPENDS = " \
     libdmabufheap \
     libvmmem \
     eva-noship \
+    lib-mem-dmabuf \
 "
 
 # run time dependency
@@ -24,6 +25,7 @@ EXEC_DEPENDS = " \
     libdmabufheap \
     libvmmem \
     eva-noship \
+    lib-mem-dmabuf \
 "
 
 RDEPENDS:${PN} += "${EXEC_DEPENDS}"

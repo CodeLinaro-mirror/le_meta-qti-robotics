@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch
 			file://0001-add-realman-gripper-patch.patch \
 "
 
-SRCREV = "d27d1cf69b70d6d7bb091cda59e8c6d02fc77015"
+SRCREV = "dbbe6ba66a30dc60d405a5ead3ff5214aa0952f8"
 
 PATCH_DIR = "${WORKDIR}/git/"
 

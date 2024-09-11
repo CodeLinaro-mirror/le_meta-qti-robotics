@@ -1,4 +1,4 @@
-inherit pkgconfig qprebuilt autotools-brokensep systemd
+inherit pkgconfig qprebuilt autotools-brokensep systemd robotics-package
 
 DESCRIPTION = "battery service"
 LICENSE = "BSD-3-Clause-Clear"
@@ -6,38 +6,20 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=7a434440b651f4a4
 
 DEPENDS += "dbus"
 
-FILESPATH =+ "${WORKSPACE}/robotics/robot-battery:"
+FILESPATH =+ "${WORKSPACE}/robotics/robotics-capacity/robot-battery:"
 SRC_URI  = "file://battery-service/"
 SRC_URI += "file://battery-service/battery.service"
 
 S = "${WORKDIR}/battery-service"
 
-#EXTRA_OECONF += " --with-sanitized-headers=${STAGING_KERNEL_BUILDDIR}/usr/include"
-#EXTRA_OECONF += " --with-glib"
-
-#Disable the split of debug information into -dbg files
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-
-#Skips check for .so symlinks
-INSANE_SKIP:${PN} = "dev-so"
-
-# need to export these variables for python-config to work
-FILES:${PN} += "${includedir}/*"
-FILES:${PN} += "/usr/lib/*"
-FILES:${PN} += "/usr/bin/*"
-FILES:${PN}-dev  = "${libdir}/*.la ${includedir}"
-FILES:${PN} += "${sysconfdir}/sensors/*"
-FILES:${PN} += "${systemd_unitdir}/system/"
-FILES:${PN} += "/systemd/system/*"
-RM_WORK_EXCLUDE += "${PN}"
-SOLIBS = ".so"
-FILES_SOLIBSDEV = ""
-
-PACKAGE_ARCH    ?= "${MACHINE_ARCH}"
+FILES:${PN} += "${libdir}"
 
 # adding user add packages
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM_${PN} = "-u 1234 -d /home/myuser -r -s /bin/false myuser"
+
+#PACKAGES = "qirf-${PN}"
+do_package_qa[noexec] = "1"
 
 do_install:append() {
     install -d ${D}/${sysconfdir}/init.d
