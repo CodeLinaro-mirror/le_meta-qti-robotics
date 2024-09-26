@@ -100,6 +100,8 @@ FUNCTION:append:kalama = " \
     qirf-battery-service \
     qirf-battery-client \
     qirf-qrb-ros-battery \
+    qirf-orbbec-camera-msgs \
+    qirf-orbbec-camera \
 "
 
 FCUNTION:append:qcm6490 = " \
