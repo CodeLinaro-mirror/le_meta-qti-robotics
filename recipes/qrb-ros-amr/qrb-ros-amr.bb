@@ -20,6 +20,7 @@ ROS_BUILD_DEPENDS = " \
     rclcpp-components \
     nav-msgs \
     nav2-msgs \
+    nav-2d-msgs \
     geometry-msgs \
     rclcpp-action \
     tf2 \
@@ -44,6 +45,7 @@ ROS_EXEC_DEPENDS = " \
     rclcpp-components \
     nav-msgs \
     nav2-msgs \
+    nav-2d-msgs \
     geometry-msgs \
     rclcpp-action \
     tf2 \
@@ -58,6 +60,7 @@ ROS_EXPORT_DEPENDS = " \
     rclcpp-components \
     nav-msgs \
     nav2-msgs \
+    nav-2d-msgs \
     geometry-msgs \
     rclcpp-action \
     tf2 \
