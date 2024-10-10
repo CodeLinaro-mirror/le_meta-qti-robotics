@@ -11,7 +11,7 @@ ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
 
-SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main \
+SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=humble \
 			file://0001-add-realman-gripper-patch.patch \
 "
 S = "${WORKDIR}/git/rm_bringup"
@@ -23,7 +23,7 @@ do_patch() {
     patch -p1 < ${WORKDIR}/0001-add-realman-gripper-patch.patch
 }
 
-SRCREV = "dbbe6ba66a30dc60d405a5ead3ff5214aa0952f8"
+SRCREV = "bc4c5259cc5ccd2558a0e128a5bd7b96c64b0199"
 
 ROS_BUILD_TYPE = "ament_cmake"
 
