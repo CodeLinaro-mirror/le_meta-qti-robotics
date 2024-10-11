@@ -16,3 +16,5 @@ DEPENDS = " \
 FILES:${PN} += "${libdir}"
 
 FILES:${PN}-dbg += "${libdir}/.debug"
+
+inherit robotics-package
