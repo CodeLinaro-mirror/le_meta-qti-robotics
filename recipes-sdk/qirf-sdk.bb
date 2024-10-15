@@ -105,6 +105,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-motion-manager \
     qirf-qrb-ros-motion-msgs \
     qirf-qrb-ros-motion-service \
+    qirf-qrb-robot-arm-manager \
+    qirf-qrb-ros-robot-arm-service \
+    qirf-qrb-ros-robot-arm-service-msgs \
 "
 
 FCUNTION:append:qcm6490 = " \
