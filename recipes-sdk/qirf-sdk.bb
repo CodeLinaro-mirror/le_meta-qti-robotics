@@ -102,6 +102,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-battery \
     qirf-orbbec-camera-msgs \
     qirf-orbbec-camera \
+    qirf-qrb-motion-manager \
+    qirf-qrb-ros-motion-msgs \
+    qirf-qrb-ros-motion-service \
 "
 
 FCUNTION:append:qcm6490 = " \
