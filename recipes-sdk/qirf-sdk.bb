@@ -29,7 +29,6 @@ FUNCTION = " \
     qirf-realsense2-camera \
     qirf-realsense2-camera-msgs \
     qirf-qrb-ros-imu \
-    sensor-client \
     qirf-dmabuf-transport \
     qirf-qrb-ros-camera \
 "
@@ -102,8 +101,6 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-manipulator-interface \
     qirf-qrb-ros-semantic-navigation-service-msgs \
     qirf-qrb-ros-semantic-navigation \
-    qirf-battery-service \
-    qirf-battery-client \
     qirf-qrb-ros-battery \
     qirf-orbbec-camera-msgs \
     qirf-orbbec-camera \
