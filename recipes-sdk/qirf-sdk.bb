@@ -81,9 +81,6 @@ FUNCTION:append:kalama = " \
     qirf-qrb-inference-manager \
     qirf-qrb-ros-tensor-list-msgs \
     qirf-qrb-ros-nn-inference \
-    qirf-ros2-benchmark-interfaces \
-    qirf-ros2-benchmark \
-    qirf-qrb-ros-benchmark \
     qirf-qrb-ros-vision-service \
     qirf-qrb-ros-vision-service-msgs \
     qirf-qrb-vision-manager \
