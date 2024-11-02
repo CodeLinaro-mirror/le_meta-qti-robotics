@@ -94,6 +94,11 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-sensor-service \
     qirf-inventory-scan-msgs \
     qirf-inventory-scan \
+    qirf-qrb-ros-map-service-interface \
+    qirf-qrb-ros-map-service \
+    qirf-qrb-ros-manipulator-interface \
+    qirf-qrb-ros-semantic-navigation-service-msgs \
+    qirf-qrb-ros-semantic-navigation \
     qirf-battery-service \
     qirf-battery-client \
     qirf-qrb-ros-battery \
