@@ -89,6 +89,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-audio-common-lib \
     qirf-qrb-ros-audio-common-msgs \
     qirf-qrb-ros-audio-common \
+    qirf-qrb-video-v4l2-lib \
+    qirf-qrb-ros-video \
     qirf-qrb-ros-sensor-service-interfaces \
     qirf-qrb-ros-sensor-service \
     qirf-inventory-scan-msgs \
