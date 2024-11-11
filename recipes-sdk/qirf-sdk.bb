@@ -39,6 +39,8 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-pms-service \
     qirf-libqrc-udriver \
     qirf-libqrc \
+    qirf-qrb-ros-manipulator \
+    qirf-lebai-sdk \
     qirf-qrb-robot-base-manager \
     qirf-qrb-ros-robot-base \
     qirf-qrb-ros-robot-base-msgs \
@@ -79,9 +81,6 @@ FUNCTION:append:kalama = " \
     qirf-qrb-inference-manager \
     qirf-qrb-ros-tensor-list-msgs \
     qirf-qrb-ros-nn-inference \
-    qirf-ros2-benchmark-interfaces \
-    qirf-ros2-benchmark \
-    qirf-qrb-ros-benchmark \
     qirf-qrb-ros-vision-service \
     qirf-qrb-ros-vision-service-msgs \
     qirf-qrb-vision-manager \
@@ -95,6 +94,22 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-sensor-service \
     qirf-inventory-scan-msgs \
     qirf-inventory-scan \
+    qirf-qrb-ros-map-service-interface \
+    qirf-qrb-ros-map-service \
+    qirf-qrb-ros-manipulator-interface \
+    qirf-qrb-ros-semantic-navigation-service-msgs \
+    qirf-qrb-ros-semantic-navigation \
+    qirf-battery-service \
+    qirf-battery-client \
+    qirf-qrb-ros-battery \
+    qirf-orbbec-camera-msgs \
+    qirf-orbbec-camera \
+    qirf-qrb-motion-manager \
+    qirf-qrb-ros-motion-msgs \
+    qirf-qrb-ros-motion-service \
+    qirf-qrb-robot-arm-manager \
+    qirf-qrb-ros-robot-arm-service \
+    qirf-qrb-ros-robot-arm-service-msgs \
 "
 
 FCUNTION:append:qcm6490 = " \

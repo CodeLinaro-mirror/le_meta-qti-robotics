@@ -10,8 +10,8 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 inherit cmake pkgconfig ccache
-SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=main"
-SRCREV = "d27d1cf69b70d6d7bb091cda59e8c6d02fc77015"
+SRC_URI = "git://github.com/RealManRobot/ros2_rm_robot.git;protocol=https;branch=humble"
+SRCREV = "bc4c5259cc5ccd2558a0e128a5bd7b96c64b0199"
 S = "${WORKDIR}/git/rm_gazebo"
 
 ROS_BUILD_TYPE = "ament_cmake"

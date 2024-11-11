@@ -23,14 +23,15 @@ RDEPENDS:${SDK_NAME}-${PN} = "${@get_runtime_depends('${PN}',d)}"
 FILES:${SDK_NAME}-${PN}-dbg = "${pkg_dest}${libdir}/debug"
 
 ROS_EXEC_DEPENDS ?= " "
+ROS_BUILD_DEPENDS ?= " "
 EXEC_DEPENDS ?= " "
 
 RDEPENDS:${SDK_NAME}-${PN}:remove = "${@remove_rdepends(d)}"
 
-INSANE_SKIP:${PN} += "installed-vs-shipped"
 INSANE_SKIP:${PN} += "dev-so"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
 
-#INSANE_SKIP:${SDK_NAME}-${PN} += "already-stripped"
+INSANE_SKIP:${SDK_NAME}-${PN} += "already-stripped"
 INSANE_SKIP:${SDK_NAME}-${PN} += "staticdev"
 INSANE_SKIP:${SDK_NAME}-${PN} += "installed-vs-shipped"
 INSANE_SKIP:${SDK_NAME}-${PN} += "dev-so"
@@ -38,20 +39,28 @@ INSANE_SKIP:${SDK_NAME}-${PN} += "dev-so"
 # while enable ubuntu target compilation ,stop the shlibs
 PACKAGEFUNCS:remove = "${@packages_funcs(d)}"
 
+# prevent runtime dependency auto-added for ros package
 def packages_funcs(d):
     # Your code here
     ros_exec_depends = d.getVar("ROS_EXEC_DEPENDS")
+    ros_build_depends = d.getVar("ROS_BUILD_DEPENDS")
     ubuntu_version = d.getVar("UBUNTU_VERSION")
-    if len(ros_exec_depends.strip()) != 0 and len(ubuntu_version.strip()) != 0:
-        return "package_do_shlibs"
+    if len(ros_exec_depends.strip()) != 0 or len(ros_build_depends.strip()) != 0:
+        if len(ubuntu_version.strip()) != 0:
+            return "package_do_shlibs"
     return ""
+
+# auto remove the runtime dependency from ROS_EXEC_DEPENDS 
 def remove_rdepends(d):
     ros_exec_depends = d.getVar("ROS_EXEC_DEPENDS")
+    ros_build_depends = d.getVar("ROS_BUILD_DEPENDS")
     ubuntu_version = d.getVar("UBUNTU_VERSION")
     # if set ROS_EXEC_DEPENDS in Ubuntu build , return the ros_exec_deepends
-    if len(ros_exec_depends.strip()) != 0 and len(ubuntu_version.strip()) != 0:
-        return ros_exec_depends
+    if len(ros_exec_depends.strip()) != 0 or len(ros_build_depends.strip()) != 0:
+        if len(ubuntu_version.strip()) != 0:
+            return ros_exec_depends
     return ""
+
 def get_runtime_depends(PN,d):
     runtime_depends = d.getVar('RDEPENDS:{}'.format(PN), True)
     if runtime_depends :
@@ -74,7 +83,9 @@ python __anonymous(){
     d.setVar('PACKAGE_ARCH',target_arch)
 
     ros_exec_depends = d.getVar("ROS_EXEC_DEPENDS")
+    ros_build_depends = d.getVar("ROS_BUILD_DEPENDS")
     ubuntu_version = d.getVar("UBUNTU_VERSION")
-    if len(ros_exec_depends.strip()) != 0 and len(ubuntu_version.strip()) != 0:
-        d.setVarFlag('do_package_qa', 'noexec', '1')
+    if len(ros_exec_depends.strip()) != 0 or len(ros_build_depends.strip()) != 0:
+        if len(ubuntu_version.strip()) != 0:
+            d.setVarFlag('do_package_qa', 'noexec', '1')
 }

@@ -33,6 +33,7 @@ ROS_BUILD_DEPENDS = " \
     qrb-ros-amr-msgs \
     qrb-ros-navigation-msgs \
     qrb-navigation-manager \
+    qrb-ros-robot-base-msgs \
 "
 
 ROS_BUILDTOOL_DEPENDS = " \
@@ -78,6 +79,7 @@ NON_ROS_EXEC_DEPENDS = " \
     qrb-ros-amr-msgs \
     qrb-ros-navigation-msgs \
     qrb-navigation-manager \
+    qrb-ros-robot-base-msgs \
 "
 
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
