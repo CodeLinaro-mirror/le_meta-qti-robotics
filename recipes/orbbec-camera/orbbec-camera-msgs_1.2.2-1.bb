@@ -36,9 +36,9 @@ DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-ROS_BRANCH ?= "branch=main"
-SRC_URI = "git://github.com/orbbec/OrbbecSDK_ROS2.git;${ROS_BRANCH};protocol=https"
-SRCREV = "59b2ff4211de54cdd89ddc038fab3a78c9db5973"
+ROS_BRANCH ?= "branch=v2-main"
+SRC_URI = "git://github.com/orbbec/OrbbecSDK_ROS2.git;${ROS_BRANCH};protocol=https;depth=1"
+SRCREV = "5f231a8eb80d69f7c3672eec1eaf27bb04889785"
 S = "${WORKDIR}/git/orbbec_camera_msgs"
 
 PACKAGES = "qirf-${PN}"

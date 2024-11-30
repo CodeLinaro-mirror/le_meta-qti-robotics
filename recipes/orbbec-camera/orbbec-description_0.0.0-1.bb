@@ -29,9 +29,9 @@ DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-ROS_BRANCH ?= "branch=main"
+ROS_BRANCH ?= "branch=v2-main"
 SRC_URI = "git://github.com/orbbec/OrbbecSDK_ROS2.git;${ROS_BRANCH};protocol=https"
-SRCREV = "0ade2fa3fb2b47b77774de5d4be98a184e30b78a"
+SRCREV = "a6f74a23f7839f8b649ba698dc1eb2998edd9f6e"
 S = "${WORKDIR}/git/orbbec_description"
 
 ROS_BUILD_TYPE = "ament_cmake"

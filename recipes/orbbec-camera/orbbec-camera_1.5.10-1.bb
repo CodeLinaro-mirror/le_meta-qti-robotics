@@ -8,10 +8,10 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5
 ROS_CN = "orbbec_camera"
 ROS_BPN = "orbbec_camera"
 
-SRC_URI = "git://github.com/orbbec/OrbbecSDK_ROS2.git;protocol=https;branch=main \
+SRC_URI = "git://github.com/orbbec/OrbbecSDK_ROS2.git;protocol=https;branch=v2-main \
            file://0001-Fix-orbbec-camera-compilation-error.patch \
 "
-SRCREV = "c8c00ebc7f991e815c2037d19b6e3dc124a33f05"
+SRCREV = "0a22657f77d783650bffa446b4a1a6395b04bf76"
 S = "${WORKDIR}/git/orbbec_camera"
 
 PATCH_DIR = "${WORKDIR}/git/"
@@ -43,6 +43,7 @@ ROS_BUILD_DEPENDS = " \
     tf2-msgs \
     diagnostic-updater \
     diagnostic-msgs \
+    backward-ros \
     eigen3-cmake-module-native \
     nlohmann-json \
     gflags \
@@ -77,6 +78,7 @@ ROS_EXEC_DEPENDS = " \
     diagnostic-updater \
     diagnostic-msgs \
     nlohmann-json \
+    backward-ros \
 "
 
 NON_ROS_EXEC_DEPENDS = " \
