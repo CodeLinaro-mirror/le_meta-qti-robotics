@@ -1,4 +1,4 @@
-inherit pkgconfig qprebuilt autotools-brokensep systemd robotics-package
+inherit pkgconfig qprebuilt autotools-brokensep systemd
 
 DESCRIPTION = "battery service"
 LICENSE = "BSD-3-Clause-Clear"
@@ -18,8 +18,11 @@ FILES:${PN} += "${libdir}"
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM_${PN} = "-u 1234 -d /home/myuser -r -s /bin/false myuser"
 
-#PACKAGES = "qirf-${PN}"
-do_package_qa[noexec] = "1"
+# need to export these variables for python-config to work
+FILES:${PN} += "/sbin/*"
+FILES:${PN} += "${systemd_unitdir}/system/"
+FILES:${PN} += "/etc/*"
+FILES:${PN} += "${libdir}"
 
 do_install:append() {
     install -d ${D}/${sysconfdir}/init.d
