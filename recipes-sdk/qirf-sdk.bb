@@ -103,6 +103,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-battery \
     qirf-orbbec-camera-msgs \
     qirf-orbbec-camera \
+    qirf-ros2-benchmark-interfaces \
+    qirf-ros2-benchmark \
+    qirf-qrb-ros-benchmark \
     qirf-qrb-motion-manager \
     qirf-qrb-ros-motion-msgs \
     qirf-qrb-ros-motion-service \
