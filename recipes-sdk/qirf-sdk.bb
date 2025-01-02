@@ -117,6 +117,9 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-voice-activation \
     qirf-qrb-ros-voice-activation-msgs \
     qirf-qrb-voice-activation \
+    qirf-qrb-ros-hierarchical-constructing \
+    qirf-qrb-ros-hierarchical-msgs \
+    qirf-qrb-ros-semantic-mapping \
 "
 
 FCUNTION:append:qcm6490 = " \
