@@ -103,12 +103,20 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-battery \
     qirf-orbbec-camera-msgs \
     qirf-orbbec-camera \
+    qirf-ros2-benchmark-interfaces \
+    qirf-ros2-benchmark \
+    qirf-qrb-ros-benchmark \
     qirf-qrb-motion-manager \
     qirf-qrb-ros-motion-msgs \
     qirf-qrb-ros-motion-service \
     qirf-qrb-robot-arm-manager \
     qirf-qrb-ros-robot-arm-service \
     qirf-qrb-ros-robot-arm-service-msgs \
+    qirf-qrb-laser-cam-calibrator-lib \
+    qirf-qrb-ros-laser-cam-calibr \
+    qirf-qrb-ros-voice-activation \
+    qirf-qrb-ros-voice-activation-msgs \
+    qirf-qrb-voice-activation \
 "
 
 FCUNTION:append:qcm6490 = " \
