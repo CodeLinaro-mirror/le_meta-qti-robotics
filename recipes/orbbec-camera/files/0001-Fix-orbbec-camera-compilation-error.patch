@@ -1,12 +1,13 @@
-From 6fae6cce5cdfbc5e4491c43ec56c15b52792f0a5 Mon Sep 17 00:00:00 2001
+From f7a582df038753b31ae4e1da69069a17f1ad41f8 Mon Sep 17 00:00:00 2001
 From: zhengjia zhu <quic_zhezhu@quicinc.com>
-Date: Wed, 27 Nov 2024 10:36:10 +0800
-Subject: [PATCH] bbbbb
+Date: Wed, 15 Jan 2025 10:21:51 +0800
+Subject: [PATCH] aaa
 
 Signed-off-by: zhengjia zhu <quic_zhezhu@quicinc.com>
 ---
- orbbec_camera/CMakeLists.txt | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ orbbec_camera/CMakeLists.txt                |  5 +++-
+ orbbec_camera/launch/multi_camera.launch.py | 33 +++++----------------
+ 2 files changed, 11 insertions(+), 27 deletions(-)
 
 diff --git a/orbbec_camera/CMakeLists.txt b/orbbec_camera/CMakeLists.txt
 index 207d6bb..2fbed21 100644
@@ -38,5 +39,65 @@ index 207d6bb..2fbed21 100644
  install(DIRECTORY ${ORBBEC_INCLUDE_DIR} DESTINATION include)
  install(DIRECTORY ${ORBBEC_LIBS_DIR}/ DESTINATION lib/ FILES_MATCHING PATTERN "*.so*")
  install(DIRECTORY ${ORBBEC_LIBS_DIR}/extensions DESTINATION lib/)
+diff --git a/orbbec_camera/launch/multi_camera.launch.py b/orbbec_camera/launch/multi_camera.launch.py
+index 22a0f07..d7f3162 100644
+--- a/orbbec_camera/launch/multi_camera.launch.py
++++ b/orbbec_camera/launch/multi_camera.launch.py
+@@ -16,39 +16,21 @@ def generate_launch_description():
+         ),
+         launch_arguments={
+             'camera_name': 'camera_01',
+-            'usb_port': 'gmsl2-1',
++            'usb_port': '2-1.2',
+             'device_num': '2',
+-            'sync_mode': 'standalone',
+-            'enable_left_ir': 'true',
+-            'enable_right_ir': 'true',
++            'sync_mode': 'standalone'
+         }.items()
+     )
+ 
+-    # launch2_include = IncludeLaunchDescription(
+-    #     PythonLaunchDescriptionSource(
+-    #         os.path.join(launch_file_dir, 'gemini_330_series.launch.py')
+-    #     ),
+-    #     launch_arguments={
+-    #         'camera_name': 'camera_02',
+-    #         'usb_port': 'gmsl2-2',
+-    #         'device_num': '3',
+-    #         'sync_mode': 'standalone',
+-    #         'enable_left_ir': 'false',
+-    #         'enable_right_ir': 'false',
+-    #     }.items()
+-    # )
+-
+-    launch3_include = IncludeLaunchDescription(
++    launch2_include = IncludeLaunchDescription(
+         PythonLaunchDescriptionSource(
+             os.path.join(launch_file_dir, 'gemini_330_series.launch.py')
+         ),
+         launch_arguments={
+-            'camera_name': 'camera_03',
+-            'usb_port': 'gmsl2-3',
++            'camera_name': 'camera_02',
++            'usb_port': '2-1.3',
+             'device_num': '2',
+-            'sync_mode': 'standalone',
+-            'enable_left_ir': 'true',
+-            'enable_right_ir': 'true',
++            'sync_mode': 'standalone'
+         }.items()
+     )
+ 
+@@ -57,8 +39,7 @@ def generate_launch_description():
+     # Launch description
+     ld = LaunchDescription([
+         GroupAction([launch1_include]),
+-        # GroupAction([launch2_include]),
+-        GroupAction([launch3_include]),
++        GroupAction([launch2_include]),
+     ])
+ 
+     return ld
 -- 
 2.34.1
