@@ -114,7 +114,6 @@ FUNCTION:append:kalama = " \
     qirf-qrb-ros-robot-arm-service-msgs \
     qirf-qrb-ros-llm-genie \
     qirf-qrb-ros-llm-genie-interface \
-    qirf-qrb-object-manipulation-service \
     qirf-qrb-laser-cam-calibrator-lib \
     qirf-qrb-ros-laser-cam-calibr \
     qirf-qrb-ros-voice-activation \
