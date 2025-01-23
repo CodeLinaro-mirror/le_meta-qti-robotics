@@ -7,7 +7,6 @@ do_populate_artifacts[depends] +=  ' \
     path-planning:do_package_write_ipk \
     rplidar-ros2:do_package_write_ipk \
     ncnn:do_package_write_ipk \
-    gst-ros2node:do_package_write_ipk \
     realsense2-camera-msgs:do_package_write_ipk \
     realsense2-camera:do_package_write_ipk \
     dmabuf-transport:do_package_write_ipk \
@@ -32,7 +31,6 @@ python do_populate_artifacts(){
     'rplidar-ros2_2.1.2-1-r0_aarch64.ipk', \
     'rplidar-ros2-dev_2.1.2-1-r0_aarch64.ipk', \
     'ncnn_1.0-r0_aarch64.ipk', \
-    'gst-ros2node_0.1-r0_aarch64.ipk', \
     'realsense2-camera-msgs_4.51.1-1-r0_aarch64.ipk', \
     'realsense2-camera-msgs-dev_4.51.1-1-r0_aarch64.ipk', \
     'realsense2-camera_4.51.1-1-r0_aarch64.ipk', \
