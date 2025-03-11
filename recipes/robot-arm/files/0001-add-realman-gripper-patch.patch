@@ -5,12 +5,11 @@
 #SPDX-License-Identifier: BSD-3-Clause-Clear
 #####################################################################################################
 
-From b9bc4ad2e2f86f330ce01cff2251697a6c2bd6a6 Mon Sep 17 00:00:00 2001
-From: jionzhao <quic_jionzhao@quicinc.com>
-Date: Mon, 26 Aug 2024 17:34:04 +0800
-Subject: [PATCH] add-realman-gripper-patch
+From 3dd0f70a5e8674ec7bdaf0dc56121ed67a820d72 Mon Sep 17 00:00:00 2001
+From: yongyiz <quic_yongyiz@quicinc.com>
+Date: Thu, 6 Mar 2025 19:08:13 +0800
+Subject: [PATCH 1/2] add-realman-gripper-patch
 
-Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
 ---
  .../launch/rm_63_gripper_bringup.launch.py    |  69 ++
  rm_control/include/rm_control.h               |   8 +
@@ -144,10 +143,10 @@ index 4024261..cc243c7 100644
  
  #endif // Rm_Control_H
 diff --git a/rm_control/src/rm_control.cpp b/rm_control/src/rm_control.cpp
-index 979fe42..962d624 100644
+index 9f65bc2..7dc3d24 100644
 --- a/rm_control/src/rm_control.cpp
 +++ b/rm_control/src/rm_control.cpp
-@@ -281,6 +281,11 @@ Rm_Control::Rm_Control(std::string name) : Node(name)
+@@ -282,6 +282,11 @@ Rm_Control::Rm_Control(std::string name) : Node(name)
                  std::bind(&Rm_Control::handle_cancel, this, _1),
                  std::bind(&Rm_Control::handle_accepted, this, _1));
  
@@ -159,7 +158,7 @@ index 979fe42..962d624 100644
      rclcpp::QoS qos(10);
  
      joint_pos_publisher = this->create_publisher<rm_ros_interfaces::msg::Jointpos>("/rm_driver/movej_canfd_cmd", qos);
-@@ -648,6 +653,46 @@ void Rm_Control::execute_move(const std::shared_ptr<GoalHandleFJT> goal_handle)
+@@ -649,6 +654,46 @@ void Rm_Control::execute_move(const std::shared_ptr<GoalHandleFJT> goal_handle)
      RCLCPP_INFO(this->get_logger(), "Goal Succeeded");
  }
  
@@ -865,10 +864,10 @@ index 0000000..e6c1ba2
 +  </joint>
 +</robot>
 diff --git a/rm_driver/src/rm_driver.cpp b/rm_driver/src/rm_driver.cpp
-index a5779d7..86f5f19 100755
+index 4fe5d94..58a0653 100755
 --- a/rm_driver/src/rm_driver.cpp
 +++ b/rm_driver/src/rm_driver.cpp
-@@ -1603,14 +1603,18 @@ RmArm::RmArm():
+@@ -1662,14 +1662,18 @@ RmArm::RmArm():
      }
      else
      {
