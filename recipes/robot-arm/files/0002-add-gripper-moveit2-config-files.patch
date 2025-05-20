@@ -5,17 +5,16 @@
 #SPDX-License-Identifier: BSD-3-Clause-Clear
 #####################################################################################################
 
-From b4cb8a06a92da455f65aa279e4e763f1d93d03ee Mon Sep 17 00:00:00 2001
-From: jionzhao <quic_jionzhao@quicinc.com>
-Date: Mon, 26 Aug 2024 17:34:31 +0800
-Subject: [PATCH] add-gripper-moveit2-config-files
+From 499fee52a110612aef64fadb3612d8bde713fd84 Mon Sep 17 00:00:00 2001
+From: yongyiz <quic_yongyiz@quicinc.com>
+Date: Thu, 6 Mar 2025 19:11:25 +0800
+Subject: [PATCH 2/2] add-gripper-moveit2-config-files
 
-Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
 ---
  .../rm_63_gripper_config/.setup_assistant     |  25 ++++
  .../rm_63_gripper_config/CMakeLists.txt       |  11 ++
  .../config/initial_positions.yaml             |  13 ++
- .../config/joint_limits.yaml                  |  60 +++++++++
+ .../config/joint_limits.yaml                  |  60 ++++++++
  .../config/kinematics.yaml                    |  20 +++
  .../rm_63_gripper_config/config/moveit.rviz   |  54 ++++++++
  .../config/moveit_controllers.yaml            |  31 +++++
@@ -24,18 +23,18 @@ Signed-off-by: jionzhao <quic_jionzhao@quicinc.com>
  .../config/rml_63_gripper_description.srdf    | 108 +++++++++++++++
  .../rml_63_gripper_description.urdf.xacro     |  18 +++
  .../config/ros2_controllers.yaml              |  37 +++++
- .../config/sensors_3d.yaml                    |  15 +++
+ .../config/sensors_3d.yaml                    |  15 ++
  .../launch/demo.launch.py                     |  10 ++
  .../launch/move_group.launch.py               |  10 ++
  .../launch/moveit_rviz.launch.py              |  10 ++
- .../launch/real_moveit_demo.launch.py         | 126 ++++++++++++++++++
+ .../launch/real_moveit_demo.launch.py         | 129 ++++++++++++++++++
  .../rm_63_gripper_config/launch/rsp.launch.py |  10 ++
  .../launch/setup_assistant.launch.py          |  10 ++
  .../launch/spawn_controllers.launch.py        |  10 ++
  .../launch/static_virtual_joint_tfs.launch.py |  10 ++
  .../launch/warehouse_db.launch.py             |  10 ++
- .../rm_63_gripper_config/package.xml          |  52 ++++++++
- 23 files changed, 744 insertions(+)
+ .../rm_63_gripper_config/package.xml          |  52 +++++++
+ 23 files changed, 747 insertions(+)
  create mode 100644 rm_moveit2_config/rm_63_gripper_config/.setup_assistant
  create mode 100644 rm_moveit2_config/rm_63_gripper_config/CMakeLists.txt
  create mode 100644 rm_moveit2_config/rm_63_gripper_config/config/initial_positions.yaml
@@ -610,7 +609,7 @@ index 0000000..fe0aecc
 \ No newline at end of file
 diff --git a/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml b/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
 new file mode 100644
-index 0000000..b966a29
+index 0000000..cb25037
 --- /dev/null
 +++ b/rm_moveit2_config/rm_63_gripper_config/config/sensors_3d.yaml
 @@ -0,0 +1,15 @@
@@ -621,14 +620,14 @@ index 0000000..b966a29
 +  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
 +  # point_cloud_topic: /arm_camera/depth_registered/points
 +  # point_cloud_topic: /arm_camera/filtered_pointcloud
-+  # point_cloud_topic: /arm_camera/depth/points
-+  point_cloud_topic: filtered_pointcloud
++  point_cloud_topic: /arm_camera/depth/points
++  # point_cloud_topic: filtered_pointcloud
 +
-+  max_range: 5.0
++  max_range: 1.0
 +  max_update_rate: 1.0
 +  padding_offset: 0.1
 +  padding_scale: 1.0
-+  point_subsample: 1
++  point_subsample: 2
 \ No newline at end of file
 diff --git a/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py b/rm_moveit2_config/rm_63_gripper_config/launch/demo.launch.py
 new file mode 100644
@@ -738,6 +737,8 @@ index 0000000..1e323fc
 +
 +    should_publish = LaunchConfiguration("publish_monitored_planning_scene")
 +
++    octomap_config = {'octomap_resolution': 0.03}
++
 +    move_group_configuration = {
 +        "publish_robot_description_semantic": True,
 +        "allow_trajectory_execution": LaunchConfiguration("allow_trajectory_execution"),
@@ -767,6 +768,7 @@ index 0000000..1e323fc
 +        moveit_config.to_dict(),
 +        move_group_configuration,
 +        trajectory_execution,
++        octomap_config,
 +    ]
 +
 +    add_debuggable_node(
